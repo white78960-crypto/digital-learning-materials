@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT 사용법 — 텍스트 질문 & 이미지 생성</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root {
+  --bg: #F7F8FA;
+  --fg: #111827;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --card: #FFFFFF;
+
+  --green:  #16A34A; --green-bg:  #F0FDF4;
+  --blue:   #2563EB; --blue-bg:   #EFF6FF;
+  --violet: #7C3AED; --violet-bg: #F5F3FF;
+  --orange: #EA580C; --orange-bg: #FFF7ED;
+  --teal:   #0D9488; --teal-bg:   #F0FDFA;
+  --pink:   #DB2777; --pink-bg:   #FDF2F8;
+  --yellow: #D97706; --yellow-bg: #FFFBEB;
+  --slate:  #475569; --slate-bg:  #F8FAFC;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;font-size:16px}
+
+.wrap{max-width:880px;margin:0 auto;padding:52px 24px 80px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0F172A 0%,#1E40AF 100%);color:#fff;border-radius:20px;padding:48px 44px;margin-bottom:40px;position:relative;overflow:hidden}
+.hero-label{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#93C5FD;margin-bottom:14px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;line-height:1.25;margin-bottom:14px}
+.hero p{font-size:16px;color:#CBD5E1;max-width:580px}
+.hero-deco{position:absolute;right:-40px;top:-40px;width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#8B5CF6);opacity:.15}
+.hero-deco2{position:absolute;right:60px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:linear-gradient(135deg,#10B981,#3B82F6);opacity:.12}
+
+/* overview cards */
+.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:44px}
+.ov-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:18px 14px;text-align:center}
+.ov-icon{font-size:28px;margin-bottom:6px}
+.ov-label{font-size:13px;font-weight:700;color:var(--muted)}
+.ov-value{font-size:15px;font-weight:500;margin-top:2px}
+
+/* section */
+.section{margin-bottom:48px}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+.sec-heading{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.sec-num{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#fff;flex-shrink:0}
+.sec-heading h2{font-size:22px;font-weight:700;line-height:1.3}
+.sec-heading .sec-sub{font-size:14px;color:var(--muted);margin-top:2px}
+
+/* step card */
+.step{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:22px 24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.step-badge{font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 12px;border-radius:100px;display:inline-block}
+.step-title{font-size:18px;font-weight:700}
+.step-body{font-size:15px;color:#374151;line-height:1.8}
+.step-body p{margin-bottom:10px}
+.step-body ol,.step-body ul{padding-left:1.4em;margin-bottom:10px}
+.step-body li{margin-bottom:6px}
+
+/* prompt demo */
+.demo{background:#F8FAFC;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin:14px 0}
+.demo-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 18px 6px;display:flex;align-items:center;gap:6px}
+.demo-label .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.demo-user{background:#EFF6FF;border-bottom:1px solid #DBEAFE;padding:14px 18px;font-size:15px;font-weight:500;line-height:1.65;color:#1E40AF}
+.demo-user::before{content:"🧑 나: ";font-weight:700}
+.demo-ai{background:#F0FDF4;border-top:1px solid #DCFCE7;padding:14px 18px;font-size:14px;line-height:1.7;color:#166534}
+.demo-ai::before{content:"🤖 ChatGPT: ";font-weight:700}
+.demo-ai p{margin-bottom:6px}
+.demo-ai p:last-child{margin-bottom:0}
+
+/* image prompt demo */
+.img-demo{background:var(--card);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin:14px 0}
+.img-prompt{padding:16px 20px;border-bottom:1.5px solid var(--border)}
+.img-prompt-label{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--violet);margin-bottom:6px}
+.img-prompt-text{font-size:15px;font-weight:500;color:#1A1A1A;background:#FAF5FF;border-left:4px solid var(--violet);padding:10px 14px;border-radius:0 6px 6px 0;white-space:pre-wrap}
+.img-result{padding:16px 20px;background:#FAFAFA}
+.img-result-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.img-placeholder{background:linear-gradient(135deg,#E0E7FF,#DDD6FE,#FBCFE8);border-radius:12px;height:180px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.img-placeholder span{position:absolute;bottom:10px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.8);padding:2px 10px;border-radius:6px}
+.img-tip{font-size:13px;color:var(--muted);margin-top:8px;padding-left:4px}
+.img-tip::before{content:"💡 "}
+
+/* tip box */
+.tip-box{border-radius:12px;padding:20px 24px;margin-bottom:20px;font-size:15px;line-height:1.75}
+.tip-box strong{display:block;margin-bottom:6px}
+.tip-box ul{padding-left:1.3em;margin-top:6px}
+.tip-box li{margin-bottom:4px}
+.tip-green{background:var(--green-bg);border:1.5px solid #BBF7D0}
+.tip-green strong{color:#166534}
+.tip-blue{background:var(--blue-bg);border:1.5px solid #BFDBFE}
+.tip-blue strong{color:#1E40AF}
+.tip-orange{background:var(--orange-bg);border:1.5px solid #FED7AA}
+.tip-orange strong{color:#9A3412}
+.tip-yellow{background:var(--yellow-bg);border:1.5px solid #FDE68A}
+.tip-yellow strong{color:#92400E}
+.tip-violet{background:var(--violet-bg);border:1.5px solid #DDD6FE}
+.tip-violet strong{color:#5B21B6}
+
+/* compare table */
+.compare{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+.compare th{background:#F1F5F9;font-size:13px;font-weight:700;text-align:left;padding:10px 14px;border-bottom:2px solid var(--border)}
+.compare td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.compare tr:last-child td{border-bottom:none}
+.compare .label-good{color:var(--green);font-weight:600}
+.compare .label-bad{color:#DC2626;font-weight:600}
+
+/* bottom cta */
+.bottom-cta{background:linear-gradient(135deg,#0F172A,#1E40AF);color:#fff;border-radius:16px;padding:36px 40px;margin-top:48px}
+.bottom-cta h2{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:16px;color:#93C5FD}
+.bottom-cta ol{padding-left:1.4em}
+.bottom-cta li{margin-bottom:10px;font-size:15px;color:#E2E8F0;line-height:1.7}
+.bottom-cta li strong{color:#fff}
+
+/* color helpers */
+.c-green .sec-num{background:var(--green)}
+.c-green .sec-heading h2{color:var(--green)}
+.c-green .step-badge{background:var(--green-bg);color:var(--green)}
+.c-green .step-title{color:var(--green)}
+
+.c-blue .sec-num{background:var(--blue)}
+.c-blue .sec-heading h2{color:var(--blue)}
+.c-blue .step-badge{background:var(--blue-bg);color:var(--blue)}
+.c-blue .step-title{color:var(--blue)}
+
+.c-violet .sec-num{background:var(--violet)}
+.c-violet .sec-heading h2{color:var(--violet)}
+.c-violet .step-badge{background:var(--violet-bg);color:var(--violet)}
+.c-violet .step-title{color:var(--violet)}
+
+.c-orange .sec-num{background:var(--orange)}
+.c-orange .sec-heading h2{color:var(--orange)}
+.c-orange .step-badge{background:var(--orange-bg);color:var(--orange)}
+.c-orange .step-title{color:var(--orange)}
+
+.c-teal .sec-num{background:var(--teal)}
+.c-teal .sec-heading h2{color:var(--teal)}
+.c-teal .step-badge{background:var(--teal-bg);color:var(--teal)}
+.c-teal .step-title{color:var(--teal)}
+
+@media(max-width:600px){
+  .overview{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:32px 20px}
+  .hero h1{font-size:24px}
+  .wrap{padding:32px 16px 60px}
+  .step{padding:18px 16px}
+  .bottom-cta{padding:28px 24px}
+  .compare{font-size:13px}
+  .compare th,.compare td{padding:8px 10px}
+}
+@media print{
+  body{font-size:13px;background:#fff}
+  .wrap{padding:20px;max-width:100%}
+  .hero{background:#1E40AF!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .step,.demo,.img-demo{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-deco2"></div>
+  <div class="hero-label">ChatGPT 완전 가이드</div>
+  <h1>ChatGPT 사용법<br>텍스트 질문 &amp; 이미지 생성</h1>
+  <p>ChatGPT에 가입하는 방법부터 텍스트로 대화하고, AI로 이미지를 만드는 방법까지 차근차근 배워봅니다.</p>
+</div>
+
+<!-- OVERVIEW -->
+<div class="overview">
+  <div class="ov-card"><div class="ov-icon">🤖</div><div class="ov-label">AI 채팅</div><div class="ov-value">텍스트 대화</div></div>
+  <div class="ov-card"><div class="ov-icon">🎨</div><div class="ov-label">이미지 생성</div><div class="ov-value">그림 만들기</div></div>
+  <div class="ov-card"><div class="ov-icon">💡</div><div class="ov-label">프롬프트</div><div class="ov-value">질문하는 기술</div></div>
+  <div class="ov-card"><div class="ov-icon">🆓</div><div class="ov-label">무료 사용</div><div class="ov-value">가입 후 바로</div></div>
+</div>
+
+
+<!-- ===================== SECTION 1: ChatGPT란? ===================== -->
+<div class="section c-green">
+  <div class="sec-title">Part 1</div>
+  <div class="sec-heading">
+    <div class="sec-num">1</div>
+    <div>
+      <h2>ChatGPT란 무엇인가요?</h2>
+      <div class="sec-sub">AI와 대화하듯 질문하고 답변을 받는 서비스입니다</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">개념</span>
+      <span class="step-title">한마디로 설명하면</span>
+    </div>
+    <div class="step-body">
+      <p>ChatGPT는 미국 OpenAI 회사가 만든 <strong>AI 대화 서비스</strong>입니다. 사람처럼 말을 이해하고 답변해 줍니다.</p>
+      <p>검색엔진(네이버, 구글)이 "링크 목록"을 보여주는 것과 달리, ChatGPT는 <strong>바로 정리된 답변</strong>을 문장으로 알려줍니다.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">비교</span>
+      <span class="step-title">네이버 검색 vs ChatGPT</span>
+    </div>
+    <div class="step-body">
+      <table class="compare">
+        <tr><th></th><th>네이버 검색</th><th>ChatGPT</th></tr>
+        <tr><td><strong>답변 형태</strong></td><td>여러 사이트 링크</td><td>바로 정리된 문장</td></tr>
+        <tr><td><strong>이어서 질문</strong></td><td>다시 검색해야 함</td><td>대화처럼 이어서 질문 가능</td></tr>
+        <tr><td><strong>맞춤 답변</strong></td><td>모두 같은 결과</td><td>내 상황에 맞게 답변</td></tr>
+        <tr><td><strong>이미지 생성</strong></td><td>불가능</td><td>텍스트로 그림 생성 가능</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tip-box tip-green">
+    <strong>📌 무료 vs 유료 차이</strong>
+    <ul>
+      <li><strong>무료 계정</strong> — 텍스트 대화 가능, 이미지 생성 일부 가능 (하루 제한 있음)</li>
+      <li><strong>Plus (월 $20)</strong> — 더 똑똑한 모델, 이미지 생성 무제한, 파일 업로드 등</li>
+      <li>처음에는 <strong>무료로 시작</strong>하시면 충분합니다!</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 2: 가입 & 시작 ===================== -->
+<div class="section c-blue">
+  <div class="sec-title">Part 2</div>
+  <div class="sec-heading">
+    <div class="sec-num">2</div>
+    <div>
+      <h2>가입하고 시작하기</h2>
+      <div class="sec-sub">PC 또는 스마트폰에서 3분이면 시작할 수 있습니다</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">PC</span>
+      <span class="step-title">컴퓨터에서 시작하기</span>
+    </div>
+    <div class="step-body">
+      <ol>
+        <li>인터넷 브라우저(크롬, 엣지)를 엽니다.</li>
+        <li>주소창에 <strong>chatgpt.com</strong> 을 입력하고 엔터를 누릅니다.</li>
+        <li>화면 오른쪽 위 <strong>"가입하기(Sign up)"</strong> 버튼을 누릅니다.</li>
+        <li><strong>구글 계정으로 계속하기</strong>를 누르면 가장 간편합니다.<br>(구글 계정 = Gmail 주소)</li>
+        <li>이름과 생년월일을 입력하면 가입 완료!</li>
+        <li>바로 화면 아래 입력창에 질문을 타이핑할 수 있습니다.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">스마트폰</span>
+      <span class="step-title">앱으로 시작하기</span>
+    </div>
+    <div class="step-body">
+      <ol>
+        <li><strong>앱스토어</strong>(아이폰) 또는 <strong>플레이스토어</strong>(안드로이드)를 엽니다.</li>
+        <li>"ChatGPT"를 검색하고 <strong>OpenAI</strong>가 만든 공식 앱을 설치합니다.</li>
+        <li>앱을 열고 <strong>"구글 계정으로 계속하기"</strong>를 눌러 로그인합니다.</li>
+        <li>화면 아래 입력창에 바로 질문을 입력할 수 있습니다.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="tip-box tip-blue">
+    <strong>⚠️ 주의: 가짜 앱 조심!</strong>
+    <p>플레이스토어에 "ChatGPT"를 사칭하는 가짜 앱이 많습니다. 반드시 개발자가 <strong>"OpenAI"</strong>인지 확인하세요.</p>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 3: 텍스트 질문 실습 ===================== -->
+<div class="section c-teal">
+  <div class="sec-title">Part 3 — 실습</div>
+  <div class="sec-heading">
+    <div class="sec-num">3</div>
+    <div>
+      <h2>텍스트 질문 실습</h2>
+      <div class="sec-sub">아래 예시를 그대로 ChatGPT에 입력해 보세요</div>
+    </div>
+  </div>
+
+  <!-- 실습 3-1 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 3-1</span>
+      <span class="step-title">간단한 질문하기</span>
+    </div>
+    <div class="step-body">
+      <p>가장 기본적인 사용법입니다. 궁금한 것을 <strong>일상적인 말투</strong>로 물어보세요.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-label"><span class="dot" style="background:#3B82F6"></span> 대화 예시</div>
+      <div class="demo-user">고구마는 하루에 몇 개까지 먹어도 되나요?</div>
+      <div class="demo-ai">
+        <p>고구마는 건강에 좋지만, 하루 1~2개(중간 크기 기준) 정도가 적당합니다.</p>
+        <p>고구마는 탄수화물과 당분이 많아서 너무 많이 먹으면 혈당이 올라갈 수 있습니다. 특히 당뇨가 있으신 분은 주의가 필요합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 실습 3-2 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 3-2</span>
+      <span class="step-title">역할을 지정해서 질문하기</span>
+    </div>
+    <div class="step-body">
+      <p>"당신은 ○○입니다"라고 역할을 먼저 알려주면 <strong>전문적이고 맞춤형 답변</strong>을 받을 수 있습니다.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-label"><span class="dot" style="background:#0D9488"></span> 대화 예시</div>
+      <div class="demo-user">당신은 친절한 약사입니다. 70대 어르신이 고혈압약과 오메가3를 함께 먹어도 되는지 쉽게 설명해 주세요.</div>
+      <div class="demo-ai">
+        <p>네, 일반적으로 고혈압약과 오메가3는 함께 드셔도 괜찮습니다.</p>
+        <p>다만, 오메가3가 혈액을 묽게 하는 효과가 있어서 혈액응고 관련 약을 드시는 분은 의사와 상의가 필요합니다. 복용 시간은 식후 30분에 함께 드시면 됩니다.</p>
+      </div>
+    </div>
+    <div class="tip-box tip-yellow" style="margin-top:14px">
+      <strong>💡 프롬프트 팁: 역할 지정하기</strong>
+      <ul>
+        <li>"당신은 친절한 의사입니다" → 건강 관련 질문</li>
+        <li>"당신은 요리 전문가입니다" → 레시피 질문</li>
+        <li>"당신은 여행 가이드입니다" → 여행 계획</li>
+        <li>"당신은 초등학교 선생님입니다" → 쉬운 설명이 필요할 때</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 실습 3-3 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 3-3</span>
+      <span class="step-title">이어서 대화하기 (추가 질문)</span>
+    </div>
+    <div class="step-body">
+      <p>ChatGPT는 <strong>앞에서 한 대화를 기억</strong>합니다. 이어서 질문하면 맥락에 맞는 답변을 해줍니다.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-label"><span class="dot" style="background:#0D9488"></span> 대화 예시</div>
+      <div class="demo-user">서울에서 가을에 가볼 만한 곳 3곳 추천해 줘.</div>
+      <div class="demo-ai">
+        <p>1. 북한산 — 단풍이 아름답고 초보 등산코스가 있습니다.<br>
+           2. 덕수궁 돌담길 — 고즈넉한 가을 산책로입니다.<br>
+           3. 남산타워 — 도심 속 단풍을 즐길 수 있습니다.</p>
+      </div>
+      <div class="demo-user">그 중에서 무릎이 안 좋은 사람도 편하게 갈 수 있는 곳은?</div>
+      <div class="demo-ai">
+        <p>무릎이 안 좋으시다면 <strong>덕수궁 돌담길</strong>을 추천드립니다. 평지 산책로라서 계단 없이 편안하게 걸을 수 있고, 근처에 쉴 수 있는 카페도 많습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 실습 3-4 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 3-4</span>
+      <span class="step-title">표로 정리해 달라고 하기</span>
+    </div>
+    <div class="step-body">
+      <p>ChatGPT에게 <strong>"표로 정리해 줘"</strong>라고 하면 깔끔한 표로 보여줍니다.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-label"><span class="dot" style="background:#0D9488"></span> 대화 예시</div>
+      <div class="demo-user">감기와 독감과 코로나의 차이점을 표로 정리해 줘. 증상, 전염성, 치료 방법 포함해서.</div>
+      <div class="demo-ai">
+        <p>ChatGPT가 아래와 같이 깔끔한 표를 만들어 줍니다:</p>
+        <table class="compare" style="margin-top:8px">
+          <tr><th></th><th>감기</th><th>독감</th><th>코로나</th></tr>
+          <tr><td><strong>주요 증상</strong></td><td>콧물, 기침</td><td>고열, 근육통</td><td>발열, 인후통, 미각 상실</td></tr>
+          <tr><td><strong>전염성</strong></td><td>보통</td><td>높음</td><td>매우 높음</td></tr>
+          <tr><td><strong>치료</strong></td><td>휴식, 수분 섭취</td><td>타미플루</td><td>팍스로비드 등</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 실습 3-5 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 3-5</span>
+      <span class="step-title">글쓰기 도움 받기</span>
+    </div>
+    <div class="step-body">
+      <p>편지, 감사 인사, 경조사 문자 등을 <strong>대신 작성</strong>해 달라고 할 수 있습니다.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-label"><span class="dot" style="background:#0D9488"></span> 대화 예시</div>
+      <div class="demo-user">오랜만에 연락하는 옛 직장 동료에게 보내는 안부 카카오톡 메시지를 써 줘. 너무 격식 차리지 않고 따뜻한 느낌으로.</div>
+      <div class="demo-ai">
+        <p>"○○아, 오랜만이다! 요즘 잘 지내고 있지? 문득 예전에 같이 야근하면서 라면 끓여 먹던 생각이 나서 연락해 봤어. 시간 되면 한 번 만나서 밥이나 먹자. 건강하게 잘 지내! 😊"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 실습 3-6 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 3-6</span>
+      <span class="step-title">번역하기</span>
+    </div>
+    <div class="step-body">
+      <p>외국어를 한국어로, 한국어를 외국어로 <strong>자연스럽게 번역</strong>해 줍니다.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-label"><span class="dot" style="background:#0D9488"></span> 대화 예시</div>
+      <div class="demo-user">다음 문장을 영어로 번역해 줘: "예약을 취소하고 싶습니다. 환불이 가능한가요?"</div>
+      <div class="demo-ai">
+        <p>"I would like to cancel my reservation. Is a refund possible?"</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 4: 이미지 생성 실습 ===================== -->
+<div class="section c-violet">
+  <div class="sec-title">Part 4 — 실습</div>
+  <div class="sec-heading">
+    <div class="sec-num">4</div>
+    <div>
+      <h2>이미지 생성 실습</h2>
+      <div class="sec-sub">텍스트만 입력하면 AI가 그림을 그려줍니다</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">설명</span>
+      <span class="step-title">이미지 생성이란?</span>
+    </div>
+    <div class="step-body">
+      <p>ChatGPT에게 <strong>"~한 그림을 그려줘"</strong>라고 말하면, AI가 세상에 없던 새로운 그림을 만들어 줍니다.</p>
+      <p>ChatGPT 대화창에 그대로 입력하면 됩니다. 별도의 프로그램 설치가 필요 없습니다.</p>
+    </div>
+  </div>
+
+  <div class="tip-box tip-violet">
+    <strong>🎨 이미지 프롬프트 잘 쓰는 법</strong>
+    <ul>
+      <li><strong>무엇을</strong> 그릴지 (주제: 고양이, 풍경, 사람 등)</li>
+      <li><strong>어떤 스타일</strong>로 (수채화, 유화, 사진 같은, 만화풍 등)</li>
+      <li><strong>분위기</strong>는 어떻게 (따뜻한, 시원한, 밝은, 어두운 등)</li>
+      <li><strong>배경</strong>은 무엇으로 (숲, 바다, 카페, 한옥 등)</li>
+    </ul>
+  </div>
+
+  <!-- 이미지 실습 4-1 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 4-1</span>
+      <span class="step-title">기본 이미지 생성</span>
+    </div>
+    <div class="step-body">
+      <p>간단하게 원하는 그림을 설명해 보세요.</p>
+    </div>
+    <div class="img-demo">
+      <div class="img-prompt">
+        <div class="img-prompt-label">입력 프롬프트</div>
+        <div class="img-prompt-text">가을 단풍이 아름다운 한국 시골 마을 풍경을 그려줘</div>
+      </div>
+      <div class="img-result">
+        <div class="img-result-label">AI 생성 결과 (예시)</div>
+        <div class="img-placeholder">🍂🏡<span>AI가 그린 가을 마을 풍경이 나타납니다</span></div>
+        <div class="img-tip">짧게 써도 AI가 알아서 채워 넣지만, 자세히 쓸수록 원하는 그림에 가까워집니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이미지 실습 4-2 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 4-2</span>
+      <span class="step-title">스타일을 지정해서 생성하기</span>
+    </div>
+    <div class="step-body">
+      <p>"수채화 스타일", "유화 스타일", "사진처럼" 등 <strong>그림 스타일</strong>을 지정할 수 있습니다.</p>
+    </div>
+    <div class="img-demo">
+      <div class="img-prompt">
+        <div class="img-prompt-label">입력 프롬프트</div>
+        <div class="img-prompt-text">수채화 스타일로, 비 오는 날 우산을 쓴 할머니가 시장 골목을 걷는 모습을 그려줘. 따뜻하고 정겨운 분위기로.</div>
+      </div>
+      <div class="img-result">
+        <div class="img-result-label">AI 생성 결과 (예시)</div>
+        <div class="img-placeholder">🌧️👵<span>수채화풍의 따뜻한 시장 골목 그림</span></div>
+        <div class="img-tip">"수채화", "유화", "연필 스케치", "일본 애니메이션 스타일" 등 다양한 화풍을 시도해 보세요.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이미지 실습 4-3 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 4-3</span>
+      <span class="step-title">카카오톡 프로필 사진 만들기</span>
+    </div>
+    <div class="step-body">
+      <p>나만의 <strong>특별한 프로필 사진</strong>을 AI로 만들 수 있습니다.</p>
+    </div>
+    <div class="img-demo">
+      <div class="img-prompt">
+        <div class="img-prompt-label">입력 프롬프트</div>
+        <div class="img-prompt-text">한국의 60대 남성이 등산복을 입고 산 정상에서 환하게 웃고 있는 모습을 사진처럼 그려줘. 뒤로는 푸른 산맥과 맑은 하늘이 보여.</div>
+      </div>
+      <div class="img-result">
+        <div class="img-result-label">AI 생성 결과 (예시)</div>
+        <div class="img-placeholder">🏔️😊<span>사실적인 등산 프로필 사진</span></div>
+        <div class="img-tip">생성된 이미지를 길게 누르면(PC는 오른쪽 클릭) 저장할 수 있습니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이미지 실습 4-4 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 4-4</span>
+      <span class="step-title">손주에게 보낼 그림 만들기</span>
+    </div>
+    <div class="step-body">
+      <p>동화 같은 그림을 만들어서 가족에게 보내보세요.</p>
+    </div>
+    <div class="img-demo">
+      <div class="img-prompt">
+        <div class="img-prompt-label">입력 프롬프트</div>
+        <div class="img-prompt-text">귀여운 동화 일러스트 스타일로, 아기 토끼가 꽃밭에서 나비와 놀고 있는 그림을 그려줘. 파스텔 톤의 밝고 사랑스러운 분위기로.</div>
+      </div>
+      <div class="img-result">
+        <div class="img-result-label">AI 생성 결과 (예시)</div>
+        <div class="img-placeholder">🐰🦋<span>파스텔 동화풍 토끼 일러스트</span></div>
+        <div class="img-tip">"일러스트", "동화", "지브리 스타일" 등 아이가 좋아하는 그림체를 시도해 보세요.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이미지 실습 4-5 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">실습 4-5</span>
+      <span class="step-title">마음에 안 들 때 — 수정 요청하기</span>
+    </div>
+    <div class="step-body">
+      <p>이미지가 마음에 안 들면 <strong>이어서 수정 요청</strong>을 하면 됩니다. 처음부터 다시 쓸 필요 없습니다.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-label"><span class="dot" style="background:#7C3AED"></span> 수정 요청 예시</div>
+      <div class="demo-user">좋은데, 배경을 바다로 바꿔줘.</div>
+      <div class="demo-user">하늘을 더 파랗게 해줘.</div>
+      <div class="demo-user">사람을 없애고 풍경만 보여줘.</div>
+      <div class="demo-user">좀 더 밝은 색감으로 바꿔줘.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 5: 좋은 프롬프트 vs 나쁜 프롬프트 ===================== -->
+<div class="section c-orange">
+  <div class="sec-title">Part 5</div>
+  <div class="sec-heading">
+    <div class="sec-num">5</div>
+    <div>
+      <h2>좋은 질문 vs 아쉬운 질문</h2>
+      <div class="sec-sub">같은 주제도 질문 방법에 따라 답변 품질이 달라집니다</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">비교</span>
+      <span class="step-title">텍스트 질문 비교</span>
+    </div>
+    <div class="step-body">
+      <table class="compare">
+        <tr><th class="label-bad">❌ 아쉬운 질문</th><th class="label-good">✅ 좋은 질문</th></tr>
+        <tr><td>"건강에 대해 알려줘"</td><td>"70대 고혈압 환자가 겨울에 주의할 점 5가지를 알려줘"</td></tr>
+        <tr><td>"요리법 알려줘"</td><td>"냉장고에 감자, 양파, 계란이 있어. 15분 안에 만들 수 있는 간단한 요리 레시피를 알려줘"</td></tr>
+        <tr><td>"영어 번역해줘"</td><td>"다음 문장을 영어로 번역해 줘: '체크인 시간을 오후 2시에서 3시로 변경하고 싶습니다'"</td></tr>
+        <tr><td>"편지 써줘"</td><td>"은퇴하는 직장 선배에게 보내는 감사 편지를 써줘. 존댓말로, 300자 내외로"</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-head">
+      <span class="step-badge">비교</span>
+      <span class="step-title">이미지 프롬프트 비교</span>
+    </div>
+    <div class="step-body">
+      <table class="compare">
+        <tr><th class="label-bad">❌ 아쉬운 프롬프트</th><th class="label-good">✅ 좋은 프롬프트</th></tr>
+        <tr><td>"고양이 그려줘"</td><td>"햇살 가득한 창가에 앉아 졸고 있는 주황색 고양이를 수채화 스타일로 그려줘"</td></tr>
+        <tr><td>"풍경 그려줘"</td><td>"한국 시골의 논과 산이 보이는 여름 풍경을 유화 스타일로 그려줘. 맑은 하늘과 뭉게구름 포함"</td></tr>
+        <tr><td>"사진 만들어줘"</td><td>"50대 한국 여성이 한복을 입고 경복궁 앞에서 미소 짓는 모습을 사실적인 사진 스타일로 그려줘"</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tip-box tip-orange">
+    <strong>🎯 핵심 정리: 좋은 질문의 공식</strong>
+    <p style="font-size:16px;font-weight:500;margin-top:4px"><strong>누가 + 무엇을 + 어떻게 + 조건</strong></p>
+    <p>예: "당신은 영양사입니다. 당뇨 환자를 위한 한식 아침 식단을 3가지 추천해 주세요. 칼로리 포함해서 표로 만들어 주세요."</p>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 6: 주의사항 ===================== -->
+<div class="section" style="margin-bottom:0">
+  <div class="sec-title">Part 6</div>
+  <div class="sec-heading">
+    <div class="sec-num" style="background:var(--slate)">6</div>
+    <div>
+      <h2 style="color:var(--slate)">꼭 기억할 주의사항</h2>
+      <div class="sec-sub">AI를 똑똑하게 쓰려면 이것만 기억하세요</div>
+    </div>
+  </div>
+
+  <div class="tip-box" style="background:#FEF2F2;border:1.5px solid #FECACA">
+    <strong style="color:#991B1B">🚨 ChatGPT는 가끔 틀립니다!</strong>
+    <ul>
+      <li>ChatGPT는 최신 정보를 모를 수 있습니다. <strong>오늘 날씨, 오늘 뉴스</strong> 등은 정확하지 않을 수 있습니다.</li>
+      <li>의학, 법률, 금융 정보는 <strong>참고용</strong>으로만 사용하세요. 중요한 결정은 반드시 전문가와 상의하세요.</li>
+      <li>AI가 자신 있게 말해도 <strong>틀릴 수 있습니다</strong>. 이를 "환각(hallucination)"이라고 합니다.</li>
+    </ul>
+  </div>
+
+  <div class="tip-box" style="background:var(--slate-bg);border:1.5px solid #CBD5E1">
+    <strong style="color:#334155">🔒 개인정보를 입력하지 마세요</strong>
+    <ul>
+      <li>주민등록번호, 계좌번호, 비밀번호 등 <strong>개인정보는 절대 입력하지 마세요.</strong></li>
+      <li>가족의 이름, 주소, 전화번호도 가급적 입력하지 않는 것이 안전합니다.</li>
+      <li>입력한 내용은 AI 학습에 사용될 수 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="tip-box" style="background:#ECFEFF;border:1.5px solid #A5F3FC">
+    <strong style="color:#155E75">🖼️ AI 이미지 사용 시 주의</strong>
+    <ul>
+      <li>AI가 만든 이미지를 <strong>상업적 용도</strong>로 사용할 때는 저작권 확인이 필요합니다.</li>
+      <li>실제 존재하는 유명인의 얼굴을 AI로 생성하는 것은 <strong>문제가 될 수 있습니다.</strong></li>
+      <li>카카오톡 프로필, 가족 선물 등 <strong>개인 용도</strong>는 자유롭게 사용할 수 있습니다.</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta">
+  <h2>오늘 배운 내용 정리</h2>
+  <ol>
+    <li><strong>ChatGPT는 AI 대화 서비스</strong> — chatgpt.com에서 무료로 시작할 수 있습니다.</li>
+    <li><strong>텍스트 질문</strong> — 구체적으로, 역할을 지정해서, 이어서 질문하면 좋은 답변을 받습니다.</li>
+    <li><strong>이미지 생성</strong> — "~을 ~스타일로 그려줘"라고 입력하면 AI가 그림을 그려줍니다.</li>
+    <li><strong>좋은 프롬프트</strong> = 누가 + 무엇을 + 어떻게 + 조건을 포함합니다.</li>
+    <li><strong>주의사항</strong> — AI는 틀릴 수 있고, 개인정보는 입력하지 않습니다.</li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>
