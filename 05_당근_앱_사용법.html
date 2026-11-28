@@ -1,0 +1,1329 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>당근 앱 사용법</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* Layout: hero + sticky nav + tabbed sections, warm orange for 당근 */
+  :root {
+    --bg: #FBF8F5;
+    --surface: #FFFFFF;
+    --fg: #1A1613;
+    --fg-sub: #4A3F35;
+    --fg-muted: #8A7E72;
+    --accent: #FF6F0F;
+    --accent-light: #FFF3EB;
+    --accent-mid: #E85E00;
+    --accent-deep: #C44D00;
+    --green: #0A7A50;
+    --green-light: #E0F5EE;
+    --warn: #C4291C;
+    --warn-light: #FEF0EE;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --border: #E8DFD6;
+    --shadow: 0 2px 14px rgba(40,20,0,0.07);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141210;
+      --surface: #1E1B18;
+      --fg: #E8E0D8;
+      --fg-sub: #B0A598;
+      --fg-muted: #6A5F54;
+      --accent: #FF8A3A;
+      --accent-light: #261408;
+      --accent-mid: #FF7620;
+      --accent-deep: #FF6F0F;
+      --green: #2DBF8A;
+      --green-light: #052818;
+      --warn: #F56B5E;
+      --warn-light: #200800;
+      --blue: #5B9BFF;
+      --blue-light: #0A1428;
+      --border: #2E2822;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141210;
+    --surface: #1E1B18;
+    --fg: #E8E0D8;
+    --fg-sub: #B0A598;
+    --fg-muted: #6A5F54;
+    --accent: #FF8A3A;
+    --accent-light: #261408;
+    --accent-mid: #FF7620;
+    --accent-deep: #FF6F0F;
+    --green: #2DBF8A;
+    --green-light: #052818;
+    --warn: #F56B5E;
+    --warn-light: #200800;
+    --blue: #5B9BFF;
+    --blue-light: #0A1428;
+    --border: #2E2822;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(145deg, #C44D00 0%, #FF6F0F 55%, #FFA04A 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    font-size: 90px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.25);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ── Nav ── */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── Content ── */
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  /* ── Summary box ── */
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  /* ── Feature grid ── */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  /* ── Method blocks ── */
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-body { min-width: 0; }
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  /* ── Alerts ── */
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--green-light); color: var(--green); }
+  .a-warn { background: var(--warn-light);  color: var(--warn); }
+  .a-blue { background: var(--blue-light);  color: var(--blue); }
+  .a-org  { background: var(--accent-light); color: var(--accent); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Divider ── */
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  /* ── Use-case grid ── */
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  /* ── Compare table ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 320px; }
+  thead { background: var(--accent); color: #fff; }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  /* ── FAQ ── */
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Chips ── */
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--green-light); color: var(--green); }
+  .co { background: var(--accent-light); color: var(--accent); }
+  .cw { background: var(--warn-light);  color: var(--warn); }
+  .cb { background: var(--blue-light);  color: var(--blue); }
+
+  /* ── Prep list ── */
+  .prep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .prep-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+
+  .prep-emoji { font-size: 22px; flex-shrink: 0; }
+  .prep-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .prep-item p  { font-size: 13px; color: var(--fg-sub); line-height: 1.6; }
+
+  /* ── Safety card ── */
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .safety-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .safety-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .safety-card p { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-deco" aria-hidden="true">🥕</div>
+
+  <div class="hero-top">
+    <div class="app-icon">🥕</div>
+    <div>
+      <div class="hero-label">중고거래 &middot; 동네생활</div>
+      <div class="hero-appname">당근</div>
+    </div>
+  </div>
+  <h1>우리 동네 중고거래,<br>당근으로 시작하기</h1>
+  <p>가까운 이웃과 중고 물건을 사고팔고, 동네 소식을 나누는 지역 생활 커뮤니티 앱 사용법을 안내합니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📍 위치 기반 거래</span>
+    <span class="hero-tag">💬 채팅으로 연락</span>
+    <span class="hero-tag">🏘 동네생활 커뮤니티</span>
+    <span class="hero-tag">🆓 무료 이용</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">소개</button>
+    <button class="nav-tab" role="tab" data-sec="start">시작하기</button>
+    <button class="nav-tab" role="tab" data-sec="buy">구매하기</button>
+    <button class="nav-tab" role="tab" data-sec="sell">판매하기</button>
+    <button class="nav-tab" role="tab" data-sec="community">동네생활</button>
+    <button class="nav-tab" role="tab" data-sec="safety">안전거래</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- ① 소개 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">🥕 당근이란?</div>
+      <div class="sb-row"><span class="sb-label">서비스 이름</span><span class="sb-val">당근 (구 당근마켓)</span></div>
+      <div class="sb-row"><span class="sb-label">주요 기능</span><span class="sb-val">중고거래 · 동네생활 · 동네업체 · 알바 · 부동산</span></div>
+      <div class="sb-row"><span class="sb-label">이용 비용</span><span class="sb-val">무료 (앱 설치 및 이용 모두 무료)</span></div>
+      <div class="sb-row"><span class="sb-label">설치 방법</span><span class="sb-val">구글 플레이스토어 또는 애플 앱스토어에서 「당근」 검색</span></div>
+      <div class="sb-row"><span class="sb-label">가입 조건</span><span class="sb-val">휴대폰 번호 인증 + GPS 위치 인증 (동네 설정)</span></div>
+      <div class="sb-row"><span class="sb-label">거래 방식</span><span class="sb-val">직거래 (만나서 거래) 또는 택배거래</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">★</div><h2>당근의 주요 특징</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">📍</span>
+        <h3>동네 기반 거래</h3>
+        <p>GPS로 현재 위치를 인증해 가까운 이웃과만 거래합니다. 먼 거리 이동 없이 집 근처에서 만날 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">💬</span>
+        <h3>채팅으로 간편하게</h3>
+        <p>전화번호 교환 없이 앱 내 채팅으로 판매자와 바로 대화할 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🆓</span>
+        <h3>수수료 없음</h3>
+        <p>물건을 사고팔 때 별도의 수수료가 없습니다. 거래 금액 전액이 판매자에게 돌아갑니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🌡</span>
+        <h3>매너온도</h3>
+        <p>거래 후 서로 평가하여 신뢰도를 확인할 수 있습니다. 매너온도가 높을수록 믿을 수 있는 사용자입니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🏘</span>
+        <h3>동네생활 커뮤니티</h3>
+        <p>동네 소식, 맛집 추천, 분실물 찾기 등 이웃과 다양한 정보를 나눌 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🏪</span>
+        <h3>동네업체 찾기</h3>
+        <p>세탁소, 미용실, 식당 등 주변 업체를 찾고 이웃들의 후기를 확인할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-org">
+      <span class="a-icon">💡</span>
+      <div>당근은 <strong>직거래가 기본</strong>입니다. 가까운 이웃과 직접 만나서 물건을 확인하고 거래하므로, 온라인 사기 위험이 적습니다.</div>
+    </div>
+  </section>
+
+  <!-- ② 시작하기 -->
+  <section id="start" hidden>
+    <div class="sh"><div class="sh-icon">📋</div><h2>당근 시작하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>앱 설치하기</h3>
+          <p>스마트폰에 당근 앱을 설치합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱스토어 열기</h4>
+            <p>안드로이드는 <strong>플레이스토어</strong>, 아이폰은 <strong>앱스토어</strong>를 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「당근」 검색</h4>
+            <p>검색창에 <strong>당근</strong>이라고 입력합니다. 주황색 당근 아이콘의 앱이 나타납니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>설치 버튼 누르기</h4>
+            <p><strong>설치</strong>(안드로이드) 또는 <strong>받기</strong>(아이폰) 버튼을 눌러 설치합니다.</p>
+            <div class="ms-tip">💡 용량은 약 100MB 정도이며, Wi-Fi 환경에서 설치하면 데이터를 절약할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>회원가입 &amp; 동네 인증</h3>
+          <p>전화번호와 위치 인증으로 간단하게 가입합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱 실행</h4>
+            <p>설치된 당근 앱을 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>전화번호 입력</h4>
+            <p>본인 휴대폰 번호를 입력하면 <strong>인증번호</strong>가 문자로 옵니다. 받은 번호를 입력합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>동네 설정</h4>
+            <p>위치 접근 권한을 <strong>허용</strong>하면 현재 위치를 기반으로 동네가 자동 설정됩니다.</p>
+            <div class="ms-tip">💡 동네는 최대 2개까지 설정할 수 있습니다. (예: 집 주변 + 직장 주변)</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>프로필 설정</h4>
+            <p>닉네임을 정합니다. 프로필 사진은 선택사항입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>앱 화면 구성 익히기</h3>
+          <p>하단 메뉴의 각 탭을 알아둡니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">🏠</div>
+          <div class="ms-body">
+            <h4>홈</h4>
+            <p>내 동네의 중고 매물 목록이 표시됩니다. 위로 스크롤하면 새로운 물건을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">🏘</div>
+          <div class="ms-body">
+            <h4>동네생활</h4>
+            <p>이웃들의 게시글을 읽고, 질문하거나 정보를 나눌 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">📍</div>
+          <div class="ms-body">
+            <h4>내 근처</h4>
+            <p>주변 업체, 알바, 부동산 등 동네 생활 정보를 확인합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">💬</div>
+          <div class="ms-body">
+            <h4>채팅</h4>
+            <p>판매자·구매자와 대화한 채팅 목록이 모여 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">👤</div>
+          <div class="ms-body">
+            <h4>나의 당근</h4>
+            <p>내 프로필, 판매·구매 내역, 관심 목록, 설정 등을 관리합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>알림 설정 팁:</strong> 관심 있는 물건이 올라올 때 알림을 받으려면 「나의 당근 → 설정 → 알림」에서 키워드 알림을 켜두세요.</div>
+    </div>
+  </section>
+
+  <!-- ③ 구매하기 -->
+  <section id="buy" hidden>
+    <div class="sh"><div class="sh-icon">🛒</div><h2>물건 구매하는 방법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>원하는 물건 찾기</h3>
+          <p>검색과 카테고리를 활용합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>검색하기</h4>
+            <p>홈 화면 상단의 <strong>돋보기(🔍) 아이콘</strong>을 누르고, 원하는 물건을 검색합니다.</p>
+            <div class="ms-tip">💡 예: 「자전거」, 「아이패드」, 「겨울 코트」 등 구체적으로 검색하세요.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>물건 목록 살펴보기</h4>
+            <p>검색 결과에서 <strong>사진, 가격, 거래 위치</strong>를 확인합니다. 관심 있는 물건을 눌러 상세 페이지로 이동합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>상세 정보 확인</h4>
+            <p>물건의 상태, 사용 기간, 판매 이유 등을 꼼꼼히 읽습니다. 판매자의 <strong>매너온도</strong>도 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>판매자에게 연락하기</h3>
+          <p>채팅으로 간편하게 대화합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>채팅하기 버튼 누르기</h4>
+            <p>상세 페이지 하단의 <strong>「채팅하기」</strong> 버튼을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>인사 &amp; 문의하기</h4>
+            <p>간단한 인사와 함께 궁금한 점을 질문합니다.</p>
+            <div class="ms-tip">💡 예시 메시지: 「안녕하세요! 올려주신 OO 아직 판매 중인가요? 상태가 궁금합니다.」</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>가격 협의</h4>
+            <p>가격 조정이 필요하면 정중하게 제안합니다. 무리한 가격 요구는 삼가세요.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>만남 장소·시간 약속</h4>
+            <p>서로 편한 <strong>장소와 시간</strong>을 정합니다. 공공장소(카페, 지하철역 등)를 추천합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>직접 만나서 거래하기</h3>
+          <p>물건을 확인하고 대금을 지불합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>물건 직접 확인</h4>
+            <p>실물을 보고 작동 여부, 하자 등을 꼼꼼히 확인합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>결제하기</h4>
+            <p><strong>현금</strong> 또는 <strong>당근페이(계좌이체)</strong>로 결제합니다.</p>
+            <div class="ms-tip">💡 당근페이를 이용하면 거래 내역이 기록되어 분쟁 시 증빙이 됩니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>거래 후기 남기기</h4>
+            <p>거래가 완료되면 상대방에게 <strong>매너 평가</strong>를 남깁니다. 좋은 거래였다면 따뜻한 후기를 남겨주세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>관심 목록 활용:</strong> 마음에 드는 물건의 ♡(하트) 버튼을 누르면 관심 목록에 저장됩니다. 가격이 내려가면 알림을 받을 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ④ 판매하기 -->
+  <section id="sell" hidden>
+    <div class="sh"><div class="sh-icon">💰</div><h2>물건 판매하는 방법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>판매 글 작성하기</h3>
+          <p>사진과 설명을 등록합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>글쓰기 버튼 누르기</h4>
+            <p>홈 화면 오른쪽 하단의 <strong>+ (글쓰기)</strong> 버튼을 누르고, 「중고거래」를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>사진 촬영·등록</h4>
+            <p>물건 사진을 <strong>여러 장</strong> 촬영합니다. 전체 사진, 하자 부분, 구성품 등을 포함합니다.</p>
+            <div class="ms-tip">💡 밝은 곳에서 깨끗한 배경으로 촬영하면 구매 문의가 더 많이 옵니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>제목 입력</h4>
+            <p>물건의 이름과 특징을 간결하게 적습니다.</p>
+            <div class="ms-tip">💡 좋은 제목 예시: 「삼성 갤럭시탭 S9 128GB 거의 새것」</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>카테고리 선택</h4>
+            <p>물건에 맞는 카테고리를 선택합니다. (예: 디지털기기, 가구/인테리어, 의류 등)</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">5</div>
+          <div class="ms-body">
+            <h4>가격 설정</h4>
+            <p>희망 판매 가격을 입력합니다. <strong>「가격 제안받기」</strong>를 체크하면 구매자가 가격을 제안할 수 있습니다.</p>
+            <div class="ms-tip">💡 비슷한 물건을 검색해서 시세를 확인한 후 가격을 정하면 빨리 팔립니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">6</div>
+          <div class="ms-body">
+            <h4>상세 설명 작성</h4>
+            <p>구매 시기, 사용 기간, 물건 상태, 거래 방법 등을 자세히 적습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">7</div>
+          <div class="ms-body">
+            <h4>거래 희망 장소 설정</h4>
+            <p>지도에서 만남 장소를 지정합니다. 완료 후 <strong>「작성 완료」</strong> 버튼을 누릅니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>판매 글 관리하기</h3>
+          <p>상태 변경과 끌어올리기를 활용합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>문의 응대</h4>
+            <p>채팅으로 오는 문의에 <strong>빠르고 친절하게</strong> 답변합니다. 답변이 빠를수록 거래 성사율이 높아집니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>끌어올리기</h4>
+            <p>시간이 지나 목록에서 밀린 글을 다시 상단으로 올립니다. 「나의 당근 → 판매내역」에서 가능합니다.</p>
+            <div class="ms-tip">💡 무료 끌어올리기 횟수가 정해져 있으니, 사람들이 많이 보는 저녁 시간대에 활용하세요.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>상태 변경</h4>
+            <p>거래가 완료되면 <strong>「거래완료」</strong>로 상태를 변경합니다. 예약 중일 때는 「예약중」으로 표시합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">📝</div><h2>잘 팔리는 판매 글 작성 팁</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📸</span>
+          <h3>사진은 5장 이상</h3>
+        </div>
+        <p>다양한 각도에서 촬영한 사진이 많을수록 신뢰도가 올라갑니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">💲</span>
+          <h3>적정 가격 설정</h3>
+        </div>
+        <p>동일 물건 검색 후 시세를 파악하세요. 너무 높으면 관심을 받기 어렵습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📋</span>
+          <h3>상세한 설명</h3>
+        </div>
+        <p>하자가 있으면 솔직하게 기재합니다. 구매자의 질문이 줄고 신뢰가 높아집니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">⏰</span>
+          <h3>빠른 응답</h3>
+        </div>
+        <p>채팅 문의에 빨리 답하면 거래 성사 확률이 크게 올라갑니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 동네생활 -->
+  <section id="community" hidden>
+    <div class="sh"><div class="sh-icon">🏘</div><h2>동네생활 활용하기</h2></div>
+
+    <div class="alert a-org">
+      <span class="a-icon">💡</span>
+      <div><strong>동네생활</strong>은 중고거래 외에 이웃과 소통하는 커뮤니티 공간입니다. 하단 메뉴의 「동네생활」 탭에서 이용할 수 있습니다.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📌</div><h2>주요 게시판 종류</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">❓</span>
+          <h3>동네 질문</h3>
+        </div>
+        <p>「이 근처 좋은 치과 추천해 주세요」 같은 동네 관련 질문을 올릴 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🍽</span>
+          <h3>동네 맛집</h3>
+        </div>
+        <p>이웃들이 직접 추천하는 맛집 정보를 확인하고 공유합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📢</span>
+          <h3>동네 소식</h3>
+        </div>
+        <p>축제, 도로 공사, 단수 안내 등 동네의 실시간 소식을 나눕니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🐾</span>
+          <h3>분실·실종</h3>
+        </div>
+        <p>반려동물이나 물건을 잃어버렸을 때 이웃들의 도움을 받을 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">👥</span>
+          <h3>같이해요</h3>
+        </div>
+        <p>운동, 취미, 공동구매 등 함께할 이웃을 모집합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🆘</span>
+          <h3>해주세요</h3>
+        </div>
+        <p>짐 옮기기, 과외, 수리 등 도움이 필요할 때 요청합니다.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">✏</div><h2>동네생활 글쓰기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">✏</div>
+        <div class="mh-info">
+          <h3>게시글 작성 순서</h3>
+          <p>동네 이웃에게 질문하거나 정보를 공유합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>동네생활 탭 → 글쓰기</h4>
+            <p>하단 메뉴에서 「동네생활」 탭을 누른 후 오른쪽 하단 <strong>+</strong> 버튼을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>주제 선택</h4>
+            <p>동네 질문, 동네 맛집, 동네 소식 등 적절한 주제를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>내용 작성 &amp; 등록</h4>
+            <p>제목과 내용을 입력하고, 필요하면 사진을 첨부한 후 <strong>「완료」</strong>를 누릅니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>에티켓:</strong> 동네생활은 이웃 간 소통 공간입니다. 광고, 비방, 허위 정보 작성은 이용 제한의 사유가 됩니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑥ 안전거래 -->
+  <section id="safety" hidden>
+    <div class="sh"><div class="sh-icon">🛡</div><h2>안전하게 거래하는 방법</h2></div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">⚠️</span>
+      <div>중고거래 사기를 예방하려면 아래 주의사항을 꼭 읽어주세요. <strong>의심스러우면 거래를 중단</strong>하는 것이 가장 안전합니다.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">✅</div><h2>이것만 지키면 안전합니다</h2></div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <h3>🤝 직거래 원칙</h3>
+        <p>가능하면 직접 만나서 물건을 확인한 뒤 결제하세요. 택배거래 시에는 당근페이를 이용하세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>📍 공공장소 약속</h3>
+        <p>카페, 지하철역, 편의점 앞 등 사람이 많은 공공장소에서 만나세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🌡 매너온도 확인</h3>
+        <p>거래 전 상대방의 매너온도와 거래 후기를 반드시 확인하세요. 36.5도 이상이 기본입니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>💳 당근페이 사용</h3>
+        <p>앱 내 결제 수단인 당근페이를 이용하면 거래 내역이 남아 분쟁 시 증빙이 됩니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🔍 시세 확인</h3>
+        <p>너무 싼 가격은 의심하세요. 같은 물건의 시세를 미리 검색해서 비교합니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>📱 앱 내 채팅 사용</h3>
+        <p>카카오톡이나 문자로 대화를 옮기자는 요청에 응하지 마세요. 앱 밖 대화는 보호받기 어렵습니다.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🚨</div><h2>이런 경우는 사기를 의심하세요</h2></div>
+
+    <div class="prep-list">
+      <div class="prep-item">
+        <span class="prep-emoji">💸</span>
+        <div>
+          <h3>선입금 요구</h3>
+          <p>만나기 전에 먼저 돈을 보내달라고 하면 사기일 가능성이 높습니다. <strong>선입금은 절대 하지 마세요.</strong></p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🔗</span>
+        <div>
+          <h3>외부 링크 유도</h3>
+          <p>안전결제 링크라며 외부 사이트 주소를 보내는 경우, 가짜 결제 페이지일 수 있습니다. <strong>당근 앱 안에서만 결제하세요.</strong></p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">📞</span>
+        <div>
+          <h3>외부 연락 요청</h3>
+          <p>카카오톡이나 문자로 대화를 옮기자고 하면 주의하세요. 앱 밖에서는 당근의 사기 방지 시스템이 작동하지 않습니다.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🏷</span>
+        <div>
+          <h3>비정상적 저가</h3>
+          <p>시세보다 현저히 싼 가격은 미끼 상품일 수 있습니다. 가격이 너무 좋으면 한 번 더 확인하세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">📞</span>
+      <div><strong>사기 피해 시 대처:</strong> 당근 앱 내 「신고하기」 기능을 이용하고, 경찰 사이버범죄 신고 시스템(ECRM)에 접수하세요. 증거(채팅 내역, 송금 기록)를 반드시 보관하세요.</div>
+    </div>
+  </section>
+
+  <!-- ⑦ FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">❓</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>동네 인증은 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">당근 앱을 열고 위치 접근 권한을 허용하면 GPS를 통해 현재 위치가 인증됩니다. 집이나 직장 등 자주 가는 곳에서 인증하면 됩니다. 동네는 최대 2개까지 설정할 수 있으며, 「나의 당근 → 동네 설정」에서 변경할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>당근페이는 무엇인가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">당근페이는 당근 앱 안에서 사용하는 간편 결제 서비스입니다. 본인 명의 은행 계좌를 연결하면, 직거래 시 현금 없이도 결제할 수 있고, 택배거래에서도 안전하게 결제할 수 있습니다. 「나의 당근 → 당근페이」에서 설정합니다.</div>
+      </details>
+
+      <details>
+        <summary>끌어올리기는 무엇인가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">시간이 지나면 판매 글이 목록 아래로 밀립니다. 「끌어올리기」를 하면 글이 다시 목록 상단에 노출됩니다. 무료 끌어올리기 횟수는 제한이 있으며, 「나의 당근 → 판매내역」에서 해당 글의 메뉴(⋯)를 눌러 사용합니다.</div>
+      </details>
+
+      <details>
+        <summary>매너온도는 어떻게 올리나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">매너온도는 거래 상대방이 남기는 평가에 따라 변동됩니다. 약속 시간을 지키고, 물건 상태를 솔직하게 설명하고, 친절하게 대화하면 좋은 평가를 받아 매너온도가 올라갑니다. 처음 가입하면 36.5℃에서 시작합니다.</div>
+      </details>
+
+      <details>
+        <summary>판매 글을 삭제하고 싶어요. <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">「나의 당근 → 판매내역」에서 삭제할 글을 선택한 후, 오른쪽 상단의 메뉴(⋯)를 눌러 「삭제」를 선택합니다. 삭제된 글은 복구할 수 없으니 주의하세요.</div>
+      </details>
+
+      <details>
+        <summary>다른 동네의 물건도 볼 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">기본적으로 내 동네 주변의 물건만 표시됩니다. 홈 화면에서 동네 범위를 조정하면 더 넓은 범위의 물건을 볼 수 있습니다. 동네 이름 옆의 슬라이더로 범위를 넓히거나 좁힐 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>신고는 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">판매 글이나 채팅에서 오른쪽 상단의 메뉴(⋯)를 누르면 <strong>「신고하기」</strong> 버튼이 있습니다. 사기, 비매너 행위, 허위 매물 등의 사유를 선택하고 상세 내용을 작성하면 당근 운영팀에서 검토합니다.</div>
+      </details>
+
+      <details>
+        <summary>택배거래도 가능한가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">가능합니다. 판매 글 작성 시 거래 방법에서 「택배거래」를 선택하면 됩니다. 택배거래 시에는 <strong>당근페이</strong>를 이용하면 구매자가 물건을 받은 후에 판매자에게 대금이 전달되어 안전합니다.</div>
+      </details>
+    </div>
+
+    <div class="alert a-blue" style="margin-top: 20px;">
+      <span class="a-icon">📞</span>
+      <div><strong>고객센터:</strong> 당근 앱 내 「나의 당근 → 고객센터」에서 1:1 문의 가능 · 이메일: cs@daangn.com</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>

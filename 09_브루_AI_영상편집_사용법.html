@@ -1,0 +1,1583 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Vrew AI 영상편집 사용법</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* Layout: single-column reading flow, tab-switched sections, 740px max */
+  :root {
+    --bg: #F4F6FA;
+    --surface: #FFFFFF;
+    --fg: #141825;
+    --fg-sub: #353B50;
+    --fg-muted: #6B7290;
+    --accent: #4F46E5;
+    --accent-fg: #FFFFFF;
+    --accent-light: #EEF0FF;
+    --accent-mid: #4338CA;
+    --accent-deep: #3730A3;
+    --indigo-dark: #1E1B4B;
+    --indigo-light: #EEF0FF;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --warn: #C4291C;
+    --warn-light: #FEF0EE;
+    --orange: #D97706;
+    --orange-light: #FFF8EB;
+    --teal: #0D9488;
+    --teal-light: #ECFDF5;
+    --border: #D4D8E8;
+    --shadow: 0 2px 14px rgba(20,24,37,0.07);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D0F17;
+      --surface: #161929;
+      --fg: #D6DAE8;
+      --fg-sub: #9EA3BE;
+      --fg-muted: #585E7A;
+      --accent: #818CF8;
+      --accent-fg: #0E0B30;
+      --accent-light: #1A1740;
+      --accent-mid: #93A0FF;
+      --accent-deep: #818CF8;
+      --indigo-dark: #C7CAFE;
+      --indigo-light: #1A1740;
+      --blue: #60A5FA;
+      --blue-light: #0C1A33;
+      --warn: #F56B5E;
+      --warn-light: #200800;
+      --orange: #FBBF24;
+      --orange-light: #1C1504;
+      --teal: #2DD4BF;
+      --teal-light: #042F2E;
+      --border: #262A40;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0D0F17;
+    --surface: #161929;
+    --fg: #D6DAE8;
+    --fg-sub: #9EA3BE;
+    --fg-muted: #585E7A;
+    --accent: #818CF8;
+    --accent-fg: #0E0B30;
+    --accent-light: #1A1740;
+    --accent-mid: #93A0FF;
+    --accent-deep: #818CF8;
+    --indigo-dark: #C7CAFE;
+    --indigo-light: #1A1740;
+    --blue: #60A5FA;
+    --blue-light: #0C1A33;
+    --warn: #F56B5E;
+    --warn-light: #200800;
+    --orange: #FBBF24;
+    --orange-light: #1C1504;
+    --teal: #2DD4BF;
+    --teal-light: #042F2E;
+    --border: #262A40;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, #1E1B4B 0%, #2E2770 40%, #3730A3 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(129,140,248,0.14);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(129,140,248,0.08);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    font-size: 90px;
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(129,140,248,0.22);
+    border: 1px solid rgba(165,180,252,0.35);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--indigo-dark);
+    color: var(--accent);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sh-icon {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .sh-icon {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--indigo-dark);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mh-num {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .mh-num {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-body { min-width: 0; }
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--teal-light); color: var(--teal); }
+  .a-warn { background: var(--warn-light);  color: var(--warn); }
+  .a-blue { background: var(--blue-light);  color: var(--blue); }
+  .a-org  { background: var(--orange-light); color: var(--orange); }
+  .a-purple { background: var(--indigo-light); color: var(--accent); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+  thead { background: var(--indigo-dark); color: var(--accent); }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) thead { background: var(--accent); color: var(--accent-fg); }
+  }
+  :root[data-theme="dark"] thead { background: var(--accent); color: var(--accent-fg); }
+
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--teal-light); color: var(--teal); }
+  .co { background: var(--orange-light); color: var(--orange); }
+  .cw { background: var(--warn-light);  color: var(--warn); }
+  .cb { background: var(--blue-light);  color: var(--blue); }
+  .cp { background: var(--indigo-light); color: var(--accent); }
+
+  .prep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .prep-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+
+  .prep-emoji { font-size: 22px; flex-shrink: 0; }
+  .prep-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .prep-item p  { font-size: 13px; color: var(--fg-sub); line-height: 1.6; }
+
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .safety-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .safety-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .safety-card p { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-deco" aria-hidden="true">🎬</div>
+
+  <div class="hero-top">
+    <div class="app-icon">✂️</div>
+    <div>
+      <div class="hero-label">AI 영상편집</div>
+      <div class="hero-appname">Vrew (브루)</div>
+    </div>
+  </div>
+  <h1>AI가 자막을 만들고,<br>텍스트로 영상을 편집하기</h1>
+  <p>말하면 자동으로 자막이 생기고, 글을 고치듯 영상을 편집할 수 있는 AI 영상편집 프로그램 Vrew 사용법을 안내합니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📝 자동 자막</span>
+    <span class="hero-tag">✂️ 텍스트 편집</span>
+    <span class="hero-tag">🗣 AI 음성</span>
+    <span class="hero-tag">🎨 AI 이미지</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">소개</button>
+    <button class="nav-tab" role="tab" data-sec="start">시작하기</button>
+    <button class="nav-tab" role="tab" data-sec="subtitle">자막 만들기</button>
+    <button class="nav-tab" role="tab" data-sec="edit">영상 편집</button>
+    <button class="nav-tab" role="tab" data-sec="ai">AI 기능</button>
+    <button class="nav-tab" role="tab" data-sec="export">내보내기</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- ① 소개 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">🎬 Vrew(브루)란?</div>
+      <div class="sb-row"><span class="sb-label">서비스 이름</span><span class="sb-val">Vrew (브루) — AI 기반 영상편집 프로그램 (보이저엑스 개발)</span></div>
+      <div class="sb-row"><span class="sb-label">주요 기능</span><span class="sb-val">자동 자막 생성 · 텍스트 기반 영상 편집 · AI 음성 · AI 이미지 · 영상 번역</span></div>
+      <div class="sb-row"><span class="sb-label">이용 비용</span><span class="sb-val">기본 무료 (월 120분 음성인식, AI 기능 일부 무료 제공)</span></div>
+      <div class="sb-row"><span class="sb-label">설치 방법</span><span class="sb-val">vrew.voyagerx.com에서 PC 프로그램 다운로드 또는 웹 버전 사용</span></div>
+      <div class="sb-row"><span class="sb-label">지원 환경</span><span class="sb-val">Windows · Mac · 웹 브라우저 (크롬 권장)</span></div>
+      <div class="sb-row"><span class="sb-label">한국어 지원</span><span class="sb-val">완벽한 한국어 지원 (한국 기업 개발, 메뉴 모두 한국어)</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">★</div><h2>Vrew의 주요 특징</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">📝</span>
+        <h3>자동 자막 생성</h3>
+        <p>영상의 음성을 AI가 인식하여 자동으로 자막을 만들어 줍니다. 직접 타이핑할 필요가 없습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">✂️</span>
+        <h3>텍스트 편집</h3>
+        <p>자막 텍스트를 수정하면 영상도 함께 편집됩니다. 문서를 고치듯 쉽게 영상을 편집할 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🗣</span>
+        <h3>AI 음성 생성</h3>
+        <p>텍스트를 입력하면 AI가 자연스러운 음성으로 읽어줍니다. 직접 녹음하지 않아도 됩니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🎨</span>
+        <h3>AI 이미지 생성</h3>
+        <p>설명을 입력하면 AI가 어울리는 이미지를 만들어 줍니다. 영상에 넣을 그림을 쉽게 만듭니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🌏</span>
+        <h3>영상 번역</h3>
+        <p>자막과 음성을 다른 언어로 자동 번역합니다. 한국어 영상을 영어로 바꿀 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🖥</span>
+        <h3>쉬운 사용법</h3>
+        <p>전문 편집 프로그램보다 훨씬 쉽습니다. 컴퓨터 초보자도 금방 배울 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-purple">
+      <span class="a-icon">💡</span>
+      <div><strong>Vrew는 기본 기능이 무료입니다.</strong> 매월 음성인식 120분, AI 음성 생성 등 기본 기능을 무료로 사용할 수 있습니다. 가벼운 영상편집에는 무료 플랜으로 충분합니다.</div>
+    </div>
+  </section>
+
+  <!-- ② 시작하기 -->
+  <section id="start" hidden>
+    <div class="sh"><div class="sh-icon">📋</div><h2>Vrew 시작하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>프로그램 설치하기 (PC)</h3>
+          <p>컴퓨터에 Vrew 프로그램을 설치합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>Vrew 홈페이지 접속</h4>
+            <p>인터넷 브라우저(크롬 등)를 열고 주소창에 <strong>vrew.voyagerx.com</strong>을 입력합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「무료 다운로드」 클릭</h4>
+            <p>홈페이지에서 <strong>「무료 다운로드」</strong> 버튼을 클릭합니다. Windows 또는 Mac 중 사용하는 컴퓨터에 맞는 버전이 자동 선택됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>설치 파일 실행</h4>
+            <p>다운로드된 설치 파일을 <strong>더블 클릭</strong>하여 실행합니다. 안내에 따라 <strong>「다음」</strong>을 눌러 설치를 완료합니다.</p>
+            <div class="ms-tip">💡 설치 중 「이 앱이 디바이스를 변경하도록 허용하시겠습니까?」라는 팝업이 나오면 「예」를 누르세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>회원가입 및 로그인</h3>
+          <p>계정을 만들고 로그인합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>Vrew 실행</h4>
+            <p>설치된 Vrew 프로그램을 더블 클릭하여 실행합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「회원가입」 선택</h4>
+            <p>처음 사용하는 경우 <strong>「회원가입」</strong>을 클릭합니다. 이메일 주소를 입력하고 비밀번호를 설정합니다.</p>
+            <div class="ms-tip">💡 구글(Google) 계정이나 카카오 계정으로도 간편하게 가입할 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>로그인하기</h4>
+            <p>가입한 이메일과 비밀번호로 <strong>로그인</strong>합니다. 로그인하면 무료 사용량을 받을 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>화면 구성 이해하기</h3>
+          <p>Vrew의 기본 화면이 어떻게 되어 있는지 알아봅니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>상단 메뉴 바</h4>
+            <p>화면 맨 위에 <strong>「파일」 「편집」 「삽입」 「서식」</strong> 등 메뉴가 있습니다. 여기서 대부분의 기능을 사용합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>영상 미리보기 (오른쪽 위)</h4>
+            <p>오른쪽 위에 <strong>영상 미리보기</strong> 화면이 있습니다. 편집 중인 영상을 여기서 확인합니다. ▶ 재생 버튼을 누르면 영상이 재생됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>자막/텍스트 영역 (왼쪽)</h4>
+            <p>왼쪽에 <strong>자막 목록</strong>이 표시됩니다. 여기서 자막을 수정하고, 텍스트를 편집하여 영상을 수정합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>속성 패널 (오른쪽 아래)</h4>
+            <p>선택한 자막이나 클립의 <strong>글꼴, 크기, 색상</strong> 등을 변경하는 설정 패널이 있습니다.</p>
+            <div class="ms-tip">💡 화면 구성이 복잡하게 느껴질 수 있지만, 주로 왼쪽 자막 영역만 사용해도 충분합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>웹 버전도 있습니다:</strong> 프로그램을 설치하지 않아도 <strong>vrew.voyagerx.com</strong>에서 「웹에서 시작하기」를 눌러 크롬 브라우저에서 바로 사용할 수 있습니다. 다만, PC 설치 버전이 더 안정적이고 빠릅니다.</div>
+    </div>
+  </section>
+
+  <!-- ③ 자막 만들기 -->
+  <section id="subtitle" hidden>
+    <div class="sh"><div class="sh-icon">📝</div><h2>자동 자막 만들기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>영상 불러오기</h3>
+          <p>자막을 만들 영상 파일을 Vrew에 가져옵니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「새로 만들기」 클릭</h4>
+            <p>Vrew를 실행한 후 화면 중앙의 <strong>「새로 만들기」</strong> 버튼을 클릭합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「영상으로 시작」 선택</h4>
+            <p>여러 옵션 중 <strong>「영상으로 시작」</strong>을 선택합니다. 이미 촬영한 영상에 자막을 넣을 때 사용합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>영상 파일 선택</h4>
+            <p>컴퓨터에서 편집할 <strong>영상 파일</strong>을 찾아 선택합니다. MP4, MOV 등 대부분의 영상 형식을 지원합니다.</p>
+            <div class="ms-tip">💡 영상 파일을 Vrew 화면에 직접 끌어다 놓아도(드래그 앤 드롭) 됩니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>음성 언어 선택</h4>
+            <p>영상에서 사용된 언어를 선택합니다. 한국어 영상이면 <strong>「한국어」</strong>를 선택합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>AI 자동 자막 생성</h3>
+          <p>AI가 음성을 인식하여 자막을 자동으로 만듭니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>음성 인식 시작</h4>
+            <p>언어를 선택하고 <strong>「확인」</strong>을 누르면 AI가 영상의 음성을 분석하기 시작합니다. 화면에 진행 상태가 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>자막 생성 완료</h4>
+            <p>분석이 끝나면 왼쪽 화면에 <strong>자막이 자동으로 생성</strong>됩니다. 말한 내용이 시간에 맞춰 텍스트로 나타납니다.</p>
+            <div class="ms-tip">💡 10분 영상 기준 약 1~3분 정도 소요됩니다. 영상 길이에 따라 시간이 다릅니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>자막 확인하기</h4>
+            <p>생성된 자막을 처음부터 끝까지 확인합니다. ▶ 재생 버튼을 눌러 영상을 재생하면서 자막이 정확한지 확인합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>자막 수정하기</h3>
+          <p>AI가 잘못 인식한 부분을 수정합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>틀린 부분 클릭</h4>
+            <p>왼쪽 자막 목록에서 수정할 부분을 <strong>클릭</strong>합니다. 커서가 나타나면 글자를 수정할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>텍스트 수정</h4>
+            <p>잘못된 글자를 <strong>지우고 올바른 글자를 입력</strong>합니다. 일반 문서 편집과 동일합니다.</p>
+            <div class="ms-tip">💡 고유명사(사람 이름, 지역명 등)는 AI가 잘못 인식하는 경우가 있으니 꼼꼼히 확인하세요.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>자막 나누기·합치기</h4>
+            <p>자막이 너무 길면 원하는 위치에서 <strong>Enter</strong> 키를 눌러 나눌 수 있습니다. 반대로 짧은 자막은 <strong>Backspace</strong> 키로 앞 자막과 합칠 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🎨</div><h2>자막 꾸미기</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🔤</span>
+          <h3>글꼴 변경</h3>
+        </div>
+        <p>자막의 글꼴(폰트)을 바꿀 수 있습니다. 다양한 한글 글꼴이 제공됩니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📏</span>
+          <h3>크기 조절</h3>
+        </div>
+        <p>자막 글자의 크기를 크게 또는 작게 조절합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🎨</span>
+          <h3>색상 변경</h3>
+        </div>
+        <p>자막 글자색과 배경색(자막판)을 원하는 색으로 바꿉니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📍</span>
+          <h3>위치 이동</h3>
+        </div>
+        <p>자막이 화면에 나타나는 위치(상단, 중앙, 하단)를 이동합니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>자막 스타일 일괄 변경:</strong> 메뉴에서 <strong>「서식 → 전체 자막에 적용」</strong>을 선택하면 모든 자막의 글꼴, 크기, 색상을 한 번에 바꿀 수 있습니다. 하나하나 바꿀 필요가 없어 편리합니다.</div>
+    </div>
+  </section>
+
+  <!-- ④ 영상 편집 -->
+  <section id="edit" hidden>
+    <div class="sh"><div class="sh-icon">✂️</div><h2>텍스트로 영상 편집하기</h2></div>
+
+    <div class="alert a-purple" style="margin-bottom: 24px;">
+      <span class="a-icon">💡</span>
+      <div><strong>Vrew의 핵심 기능:</strong> 자막 텍스트를 수정하면 영상도 함께 편집됩니다. 글을 고치듯 영상을 편집하는 것이 Vrew의 가장 큰 장점입니다.</div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>불필요한 부분 삭제하기</h3>
+          <p>영상에서 필요 없는 장면을 잘라냅니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>삭제할 자막 선택</h4>
+            <p>왼쪽 자막 목록에서 삭제하고 싶은 부분의 <strong>자막을 클릭</strong>합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>텍스트 삭제</h4>
+            <p>해당 자막의 텍스트를 <strong>전체 선택(Ctrl+A)</strong>한 후 <strong>Delete</strong> 키를 누릅니다. 또는 해당 클립을 우클릭하여 <strong>「클립 삭제」</strong>를 선택합니다.</p>
+            <div class="ms-tip">💡 자막을 지우면 해당 시간의 영상 구간도 함께 삭제됩니다. 이것이 「텍스트 편집」의 핵심입니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>여러 구간 한번에 삭제</h4>
+            <p><strong>Shift</strong> 키를 누른 채 여러 자막을 클릭하면 한꺼번에 선택됩니다. 선택 후 <strong>Delete</strong>를 누르면 모두 삭제됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>무음 구간 자동 제거</h3>
+          <p>말이 없는 조용한 구간을 자동으로 찾아 삭제합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>무음 구간 확인</h4>
+            <p>Vrew는 자막이 없는 빈 구간(말하지 않는 구간)을 자동으로 표시합니다. 자막 사이의 <strong>빈칸</strong>이 무음 구간입니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「무음 구간 줄이기」 사용</h4>
+            <p>메뉴에서 <strong>「편집 → 무음 구간 줄이기」</strong>를 선택합니다. 말이 없는 긴 공백을 자동으로 짧게 줄여줍니다.</p>
+            <div class="ms-tip">💡 이 기능 하나만으로도 영상 길이를 크게 줄일 수 있습니다. 발표나 강의 영상에 특히 유용합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>클립 순서 바꾸기</h3>
+          <p>영상의 순서를 원하는 대로 바꿉니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>클립 선택</h4>
+            <p>이동할 자막(클립)을 클릭하여 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>드래그하여 이동</h4>
+            <p>선택한 클립을 <strong>마우스로 끌어서</strong> 원하는 위치에 놓습니다. 영상의 해당 구간이 함께 이동합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🎥</div><h2>추가 편집 기능</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🖼</span>
+          <h3>이미지 삽입</h3>
+        </div>
+        <p>영상 위에 사진이나 로고 이미지를 넣을 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🔊</span>
+          <h3>배경음악 추가</h3>
+        </div>
+        <p>영상에 배경음악(BGM)을 넣어 분위기를 살릴 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🔀</span>
+          <h3>장면 전환 효과</h3>
+        </div>
+        <p>장면이 바뀔 때 자연스러운 전환 효과를 추가할 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">⏱</span>
+          <h3>재생 속도 조절</h3>
+        </div>
+        <p>영상의 특정 구간을 빠르게 또는 느리게 재생할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-org">
+      <span class="a-icon">⚠️</span>
+      <div><strong>실행 취소 활용:</strong> 편집을 잘못했을 때는 <strong>Ctrl+Z</strong>(되돌리기)를 누르면 바로 전 상태로 돌아갑니다. 여러 번 누르면 여러 단계를 되돌릴 수 있으니 걱정하지 마세요.</div>
+    </div>
+  </section>
+
+  <!-- ⑤ AI 기능 -->
+  <section id="ai" hidden>
+    <div class="sh"><div class="sh-icon">🤖</div><h2>Vrew의 AI 기능 활용하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>AI 음성으로 나레이션 만들기</h3>
+          <p>텍스트를 입력하면 AI가 자연스러운 음성으로 읽어줍니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「새로 만들기 → 텍스트로 시작」</h4>
+            <p>처음부터 AI 음성으로 영상을 만들려면 <strong>「새로 만들기 → 텍스트/AI로 시작」</strong>을 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>대본 입력</h4>
+            <p>AI가 읽을 <strong>대본(원고)</strong>을 입력합니다. 한 문장씩 줄을 바꾸면 자막 단위가 나뉩니다.</p>
+            <div class="ms-tip">💡 미리 메모장에 대본을 작성해두면 편리합니다. 복사(Ctrl+C)하여 붙여넣기(Ctrl+V) 할 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>AI 음성 선택</h4>
+            <p>다양한 AI 목소리 중 원하는 것을 선택합니다. <strong>남성/여성</strong>, <strong>나이대</strong>, <strong>말투</strong>를 고를 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>음성 생성</h4>
+            <p><strong>「확인」</strong>을 누르면 AI가 텍스트를 읽어 음성을 생성합니다. 완성되면 자막과 음성이 함께 나타납니다.</p>
+            <div class="ms-tip">💡 음성이 마음에 들지 않으면 다른 목소리로 다시 생성할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>AI 이미지 생성하기</h3>
+          <p>설명을 입력하면 AI가 이미지를 만들어 줍니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>이미지 삽입 메뉴</h4>
+            <p>영상에 이미지를 넣을 위치를 선택한 후 메뉴에서 <strong>「삽입 → AI 이미지」</strong>를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>설명 입력</h4>
+            <p>원하는 이미지를 <strong>글로 설명</strong>합니다. 예: <strong>「파란 하늘 아래 꽃이 핀 공원」</strong>, <strong>「컴퓨터를 사용하는 사람」</strong></p>
+            <div class="ms-tip">💡 구체적으로 설명할수록 원하는 이미지에 가깝게 만들어집니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>이미지 선택</h4>
+            <p>AI가 여러 개의 이미지를 만들어 보여줍니다. 마음에 드는 이미지를 선택하면 영상에 자동으로 삽입됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>AI로 대본 자동 생성하기</h3>
+          <p>주제만 정하면 AI가 대본을 작성해 줍니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「AI로 시작」 선택</h4>
+            <p><strong>「새로 만들기 → 텍스트/AI로 시작」</strong>에서 <strong>「AI로 대본 작성」</strong> 옵션을 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>주제 입력</h4>
+            <p>영상의 주제를 입력합니다. 예: <strong>「건강한 아침 식사의 중요성」</strong>, <strong>「봄철 꽃구경 명소 소개」</strong></p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>영상 길이와 스타일 선택</h4>
+            <p>영상의 길이(1분, 3분, 5분 등)와 말투 스타일을 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>생성 결과 확인</h4>
+            <p>AI가 대본, 음성, 이미지까지 한번에 만들어 줍니다. 결과를 확인하고 필요한 부분만 수정하면 완성됩니다.</p>
+            <div class="ms-tip">💡 AI가 만든 대본은 반드시 직접 읽어보고, 틀린 내용이 없는지 확인하세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🌏</div><h2>AI 번역 기능</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">🌐</div>
+        <div class="mh-info">
+          <h3>영상 자막 번역하기</h3>
+          <p>한국어 자막을 다른 언어로 자동 번역합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「번역」 메뉴 선택</h4>
+            <p>자막이 있는 상태에서 메뉴의 <strong>「번역」</strong>을 클릭합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>번역 언어 선택</h4>
+            <p>번역할 언어를 선택합니다. <strong>영어, 일본어, 중국어</strong> 등 다양한 언어를 지원합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>번역 결과 확인</h4>
+            <p>모든 자막이 선택한 언어로 번역됩니다. AI 음성도 해당 언어로 다시 생성할 수 있습니다.</p>
+            <div class="ms-tip">💡 번역된 내용은 원본과 비교하며 확인하세요. 전문 용어 등은 수정이 필요할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>AI 기능 사용량 안내:</strong> AI 음성, AI 이미지, 번역 기능은 월별 무료 사용량이 정해져 있습니다. 무료 사용량 초과 시 유료 플랜으로 업그레이드하거나 다음 달까지 기다려야 합니다. 사용량은 화면 오른쪽 위 프로필에서 확인할 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑥ 내보내기 -->
+  <section id="export" hidden>
+    <div class="sh"><div class="sh-icon">📤</div><h2>영상 내보내기 (저장하기)</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>영상 파일로 내보내기</h3>
+          <p>완성된 영상을 MP4 파일로 저장합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「내보내기」 클릭</h4>
+            <p>편집이 완료되면 화면 오른쪽 위의 <strong>「내보내기」</strong> 버튼을 클릭합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「영상으로 내보내기」 선택</h4>
+            <p>여러 옵션 중 <strong>「영상으로 내보내기」</strong>를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>품질 설정</h4>
+            <p>영상의 화질을 선택합니다. 일반적인 경우 <strong>720p</strong> 또는 <strong>1080p</strong>를 선택합니다.</p>
+            <div class="ms-tip">💡 화질이 높을수록 파일 크기가 커집니다. 유튜브 업로드용은 1080p, 카카오톡 공유용은 720p를 추천합니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>자막 포함 여부 선택</h4>
+            <p>자막을 영상에 <strong>포함(하드코딩)</strong>할지 선택합니다. 포함하면 어디서 재생해도 자막이 보입니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">5</div>
+          <div class="ms-body">
+            <h4>저장 위치 선택 후 내보내기</h4>
+            <p>파일을 저장할 위치(바탕화면, 문서 폴더 등)를 선택하고 <strong>「내보내기」</strong>를 누릅니다. 영상 길이에 따라 몇 분 정도 소요됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📋</div><h2>다른 형태로 내보내기</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>내보내기 형식</th>
+            <th>설명</th>
+            <th>용도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🎬 MP4 영상</strong></td>
+            <td>자막이 포함된 영상 파일로 저장</td>
+            <td><span class="chip cp">유튜브 업로드</span></td>
+          </tr>
+          <tr>
+            <td><strong>📝 SRT 자막 파일</strong></td>
+            <td>자막만 별도 파일로 저장</td>
+            <td><span class="chip cb">유튜브 자막 업로드</span></td>
+          </tr>
+          <tr>
+            <td><strong>📄 TXT 텍스트</strong></td>
+            <td>자막 내용을 텍스트로 저장</td>
+            <td><span class="chip cg">회의록 · 대본 정리</span></td>
+          </tr>
+          <tr>
+            <td><strong>🔊 오디오 (MP3)</strong></td>
+            <td>영상 없이 소리만 저장</td>
+            <td><span class="chip co">팟캐스트 · 음성 파일</span></td>
+          </tr>
+          <tr>
+            <td><strong>🖼 GIF 이미지</strong></td>
+            <td>짧은 움직이는 이미지로 저장</td>
+            <td><span class="chip cp">SNS 공유</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>프로젝트 저장:</strong> 편집 도중에는 <strong>Ctrl+S</strong>를 눌러 프로젝트를 수시로 저장하세요. 프로젝트 파일(.vrew)은 나중에 다시 열어서 편집을 이어갈 수 있습니다. 「내보내기」는 최종 완성 영상을 만드는 것이고, 「저장」은 작업 중인 상태를 보관하는 것입니다.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">▶️</div><h2>유튜브에 업로드하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">🎬</div>
+        <div class="mh-info">
+          <h3>완성된 영상을 유튜브에 올리기</h3>
+          <p>MP4로 내보낸 영상을 유튜브에 업로드합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>유튜브 접속</h4>
+            <p>인터넷 브라우저에서 <strong>youtube.com</strong>에 접속하여 로그인합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「만들기」 버튼 클릭</h4>
+            <p>오른쪽 위의 <strong>캠코더(🎥) 모양 버튼</strong> 또는 <strong>「+」</strong> 버튼을 클릭하고 <strong>「동영상 업로드」</strong>를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>영상 파일 선택</h4>
+            <p>Vrew에서 내보낸 <strong>MP4 파일</strong>을 선택합니다. 제목, 설명을 입력하고 업로드합니다.</p>
+            <div class="ms-tip">💡 Vrew에서 SRT 자막 파일도 함께 내보내면 유튜브에 별도 자막을 추가할 수 있어 외국인 시청자에게도 도움이 됩니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">❓</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>Vrew는 무료로 쓸 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네, 기본 기능은 <strong>무료</strong>로 사용할 수 있습니다. 무료 플랜에서는 매월 <strong>음성인식 120분</strong>, AI 음성 생성, AI 이미지 생성 등의 기본 기능이 제공됩니다. 짧은 영상이나 간단한 편집에는 무료 플랜으로 충분합니다. 더 많은 사용량이 필요하면 유료 플랜(라이트, 스탠다드 등)을 선택할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>스마트폰에서도 사용할 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">현재 Vrew는 주로 <strong>PC(컴퓨터)</strong>에서 사용하도록 만들어져 있습니다. Windows와 Mac에서 프로그램을 설치하거나, 웹 브라우저(크롬)에서 사용할 수 있습니다. 스마트폰에서는 웹 버전을 통해 일부 기능을 사용할 수 있지만, 편집 작업은 컴퓨터에서 하는 것이 훨씬 편리합니다.</div>
+      </details>
+
+      <details>
+        <summary>음성 인식이 잘 안 될 때는 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">음성 인식 품질은 <strong>녹음 환경</strong>에 따라 달라집니다. 더 나은 결과를 위해: ① 조용한 곳에서 녹음하세요 ② 마이크에 가까이 대고 또렷하게 말하세요 ③ 배경음악이 있으면 인식률이 떨어집니다. 인식 결과가 좋지 않으면 수동으로 자막을 수정하세요. Vrew의 텍스트 편집 기능으로 쉽게 수정할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>AI 음성이 어색하게 들려요. <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">AI 음성은 계속 발전하고 있지만, 아직 완전히 자연스럽지 않을 수 있습니다. 더 나은 결과를 위해: ① <strong>다른 목소리</strong>를 시도해 보세요. 같은 텍스트도 목소리에 따라 느낌이 다릅니다. ② 문장 사이에 <strong>쉼표(,)나 마침표(.)</strong>를 넣으면 더 자연스러운 쉼이 생깁니다. ③ 짧은 문장으로 나누면 더 자연스럽습니다.</div>
+      </details>
+
+      <details>
+        <summary>영상 편집 초보인데 어렵지 않나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">Vrew는 영상 편집을 처음 하는 분들을 위해 만들어진 프로그램입니다. 전문 편집 프로그램(프리미어 프로 등)과 달리 <strong>텍스트를 수정하는 방식</strong>으로 영상을 편집하기 때문에 문서 작성 경험만 있으면 사용할 수 있습니다. 가장 기본적인 과정은: ① 영상 불러오기 → ② AI 자막 생성 → ③ 자막 수정 → ④ 내보내기. 이 4단계만 익히면 충분합니다.</div>
+      </details>
+
+      <details>
+        <summary>Vrew로 만든 영상을 상업적으로 사용해도 되나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네, Vrew로 편집한 영상은 <strong>상업적으로 사용 가능</strong>합니다. 다만, AI 이미지나 AI 음성을 사용한 경우 이용약관을 확인해 주세요. 무료 플랜에서 만든 영상에는 <strong>Vrew 워터마크(로고)</strong>가 포함될 수 있습니다. 워터마크를 제거하려면 유료 플랜을 사용해야 합니다.</div>
+      </details>
+
+      <details>
+        <summary>영상 파일 용량이 너무 큰데 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">내보내기 시 화질을 조절하면 파일 크기를 줄일 수 있습니다. <strong>720p</strong>는 일반적인 시청에 충분하며 1080p보다 파일이 작습니다. 카카오톡으로 보내기 위해서는 720p 또는 480p를 추천합니다. 유튜브에 올릴 때는 1080p가 적당합니다.</div>
+      </details>
+
+      <details>
+        <summary>저장한 프로젝트를 다시 열 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네, Vrew 프로젝트 파일(<strong>.vrew</strong>)을 저장해두면 언제든 다시 열어서 편집을 이어갈 수 있습니다. 프로그램을 열고 <strong>「파일 → 열기」</strong>에서 저장한 .vrew 파일을 선택하면 됩니다. 작업 중에는 <strong>Ctrl+S</strong>로 수시로 저장하는 습관을 들이세요.</div>
+      </details>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📌</div><h2>Vrew 활용 팁</h2></div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <h3>💾 수시로 저장하기</h3>
+        <p>편집 중 Ctrl+S를 자주 누르세요. 갑자기 프로그램이 꺼져도 저장한 시점까지 복구됩니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>📝 대본을 먼저 쓰기</h3>
+        <p>촬영 전에 대본을 미리 작성하면 AI 음성 인식률이 높아지고 편집이 쉬워집니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🎤 조용한 곳에서 녹음</h3>
+        <p>주변 소음이 적은 곳에서 녹음하면 AI 음성 인식 정확도가 크게 높아집니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🔤 자막 꼭 확인하기</h3>
+        <p>AI가 만든 자막에는 오류가 있을 수 있습니다. 반드시 처음부터 끝까지 확인하세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>⚖️ 저작권 주의하기</h3>
+        <p>다른 사람의 음악, 사진, 영상을 무단으로 사용하면 저작권 문제가 발생할 수 있습니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🌐 인터넷 연결 필요</h3>
+        <p>AI 기능(음성 인식, AI 음성, AI 이미지)을 사용할 때는 인터넷 연결이 필요합니다.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📊</div><h2>Vrew 요금제 비교</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>Free (무료)</th>
+            <th>Light (라이트)</th>
+            <th>Standard (스탠다드)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>월 요금</strong></td>
+            <td>0원</td>
+            <td>약 9,900원/월</td>
+            <td>약 19,800원/월</td>
+          </tr>
+          <tr>
+            <td><strong>음성 인식</strong></td>
+            <td>월 120분</td>
+            <td>월 600분</td>
+            <td>월 1,200분 이상</td>
+          </tr>
+          <tr>
+            <td><strong>AI 음성</strong></td>
+            <td>기본 제공</td>
+            <td>추가 제공</td>
+            <td>대량 제공</td>
+          </tr>
+          <tr>
+            <td><strong>워터마크</strong></td>
+            <td>있음</td>
+            <td>없음</td>
+            <td>없음</td>
+          </tr>
+          <tr>
+            <td><strong>추천 대상</strong></td>
+            <td>입문자, 가벼운 사용</td>
+            <td>유튜브 운영자</td>
+            <td>전문 콘텐츠 제작</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-blue" style="margin-top: 20px;">
+      <span class="a-icon">📞</span>
+      <div><strong>도움이 필요하면:</strong> Vrew 고객센터 (프로그램 내 「도움말 → 고객센터」) · 이메일 support@voyagerx.com · Vrew 공식 유튜브 채널에서 사용법 영상을 볼 수 있습니다.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>

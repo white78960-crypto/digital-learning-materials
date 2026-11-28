@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>구글 드라이브 쉽게 배우기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root {
+  --bg: #f0f7ff;
+  --card: #ffffff;
+  --fg: #1a1f3a;
+  --fg2: #556080;
+  --google-blue: #1a73e8;
+  --google-green: #0f9d58;
+  --google-yellow: #f4b400;
+  --google-red: #db4437;
+  --accent: #1a73e8;
+  --accent2: #0f9d58;
+  --accent3: #fbbc04;
+  --warn: #e67700;
+  --red: #db4437;
+  --border: #d0e4ff;
+  --tab-bar: #ffffff;
+  --step-bg: #e8f0fe;
+  --shadow: 0 2px 16px rgba(26,115,232,.12);
+  --radius: 20px;
+  --bottom-h: 72px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0d1120;--card:#161c2e;--fg:#e8f0fe;--fg2:#7a90c0;
+    --accent:#669df6;--accent2:#34a853;--accent3:#fbbc04;
+    --warn:#ffa94d;--red:#ff6b6b;--border:#1e2d50;
+    --tab-bar:#161c2e;--step-bg:#1a2540;
+    --shadow:0 2px 16px rgba(0,0,0,.4);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#0d1120;--card:#161c2e;--fg:#e8f0fe;--fg2:#7a90c0;
+  --accent:#669df6;--accent2:#34a853;--accent3:#fbbc04;
+  --warn:#ffa94d;--red:#ff6b6b;--border:#1e2d50;
+  --tab-bar:#161c2e;--step-bg:#1a2540;
+  --shadow:0 2px 16px rgba(0,0,0,.4);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--bg);color:var(--fg);
+  font-size:18px;line-height:1.65;
+  padding-bottom:calc(var(--bottom-h) + env(safe-area-inset-bottom,0px) + 16px);
+  overflow-x:hidden;
+}
+
+/* ══ HEADER ══ */
+.top-header{
+  background:linear-gradient(135deg,#1a73e8 0%,#0f9d58 100%);
+  color:#fff;padding:20px 20px 18px;
+  display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 12px rgba(26,115,232,.35);
+}
+.top-header .hi{font-size:2.2rem}
+.top-header h1{font-size:1.25rem;font-weight:900;line-height:1.2}
+.top-header p{font-size:.82rem;opacity:.9;margin-top:2px}
+
+/* ══ BOTTOM NAV ══ */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  height:calc(var(--bottom-h) + env(safe-area-inset-bottom,0px));
+  background:var(--tab-bar);border-top:1.5px solid var(--border);
+  display:flex;align-items:flex-start;padding-top:6px;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.08);
+}
+.bb-btn{
+  flex:1;background:none;border:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 2px;cursor:pointer;
+  color:var(--fg2);font-family:inherit;transition:color .2s;
+  min-height:52px;
+}
+.bb-btn.active{color:var(--accent)}
+.bb-ico{font-size:1.45rem;line-height:1}
+.bb-lbl{font-size:.64rem;font-weight:700;white-space:nowrap}
+.bb-btn.active .bb-ico{transform:scale(1.15)}
+
+/* ══ PAGES ══ */
+.page{display:none;padding:14px 14px 0}
+.page.active{display:block}
+
+/* ══ PROGRESS ══ */
+.prog-bar{height:3px;background:var(--border);margin-bottom:14px;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--google-blue),var(--google-green));border-radius:3px;transition:width .3s}
+
+/* ══ HERO ══ */
+.hero{
+  background:linear-gradient(135deg,#1a73e8 0%,#0f9d58 100%);
+  color:#fff;border-radius:var(--radius);padding:24px 20px;margin-bottom:14px;text-align:center;
+}
+.hero .h-ico{font-size:3.5rem;display:block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h2{font-size:1.3rem;font-weight:900;margin:10px 0 6px}
+.hero p{font-size:.9rem;opacity:.92}
+
+/* ══ CARD ══ */
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px 18px;margin-bottom:14px;
+  border:1.5px solid var(--border);
+}
+.section-title{
+  font-size:1.1rem;font-weight:900;color:var(--accent);
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+
+/* ══ STEPS ══ */
+.steps{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.step{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--step-bg);border-radius:14px;padding:14px 16px;
+  border-left:5px solid var(--accent);
+}
+.step.grn{border-left-color:var(--google-green)}
+.step.red{border-left-color:var(--google-red)}
+.step.yel{border-left-color:var(--google-yellow)}
+.sn{
+  background:var(--accent);color:#fff;
+  min-width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1rem;flex-shrink:0;
+}
+.sn.grn{background:var(--google-green)}
+.sn.red{background:var(--google-red)}
+.sn.yel{background:var(--google-yellow);color:#333}
+.sb{flex:1;min-width:0}
+.st{font-weight:700;font-size:1rem}
+.sd{color:var(--fg2);font-size:.88rem;margin-top:3px}
+
+/* ══ TIP ══ */
+.tip{
+  background:var(--step-bg);border-radius:14px;
+  padding:14px 16px;margin:12px 0;
+  display:flex;gap:10px;align-items:flex-start;
+  border-left:5px solid var(--google-green);
+}
+.tip-i{font-size:1.3rem;flex-shrink:0}
+.tip p{font-size:.9rem;color:var(--fg2)}
+.tip strong{color:var(--fg)}
+
+/* ══ WARN ══ */
+.warn{
+  background:#fff9e6;border:2px solid var(--warn);
+  border-radius:14px;padding:14px 16px;margin-bottom:14px;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.warn.danger{background:#fff0f0;border-color:var(--red)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .warn{background:rgba(255,165,0,.1)}
+  :root:not([data-theme="light"]) .warn.danger{background:rgba(255,0,0,.09)}
+}
+:root[data-theme="dark"] .warn{background:rgba(255,165,0,.1)}
+:root[data-theme="dark"] .warn.danger{background:rgba(255,0,0,.09)}
+.wi{font-size:1.5rem;flex-shrink:0}
+.wb strong{display:block;font-weight:700;font-size:.98rem;color:var(--warn);margin-bottom:3px}
+.warn.danger .wb strong{color:var(--red)}
+.wb p{font-size:.88rem;color:var(--fg2)}
+
+/* ══ PHONE MOCKUP ══ */
+.ph-wrap{display:flex;justify-content:center;margin:14px 0}
+.ph{
+  width:260px;background:var(--card);
+  border-radius:28px;border:3px solid var(--border);
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.ph-statusbar{
+  background:#1a73e8;padding:6px 14px 5px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.7rem;color:#fff;font-weight:700;
+}
+.ph-appbar{
+  background:#fff;padding:10px 14px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid #e0e0e0;
+}
+.ph-appbar .app-title{font-size:.9rem;font-weight:700;color:#202124;flex:1}
+.ph-body{padding:12px;min-height:200px;background:var(--card)}
+
+/* ══ DRIVE FILE ITEM ══ */
+.drive-file{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 8px;border-radius:10px;
+  cursor:pointer;transition:background .15s;
+  margin-bottom:4px;
+}
+.drive-file:active{background:var(--step-bg)}
+.df-ico{font-size:1.6rem;flex-shrink:0}
+.df-info{flex:1;min-width:0}
+.df-name{font-size:.82rem;font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.df-meta{font-size:.7rem;color:#888}
+.df-more{color:#888;font-size:1rem}
+
+/* ══ UPLOAD ANIM ══ */
+.ul-anim{
+  display:flex;align-items:center;gap:12px;
+  background:var(--step-bg);border-radius:14px;padding:14px 16px;margin:12px 0;
+}
+.ul-bar-wrap{flex:1;min-width:100px;background:var(--border);border-radius:50px;height:14px;overflow:hidden}
+.ul-bar{height:100%;background:linear-gradient(90deg,var(--google-blue),var(--google-green));border-radius:50px;animation:ulp 2.5s ease-in-out infinite}
+@keyframes ulp{0%{width:5%}70%{width:98%}100%{width:5%}}
+
+/* ══ CLOUD ANIM ══ */
+.cloud-anim{
+  display:flex;flex-direction:column;align-items:center;
+  padding:20px 0 10px;gap:6px;
+}
+.cloud-ico{font-size:3.5rem;animation:cloudpulse 2s ease-in-out infinite}
+@keyframes cloudpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.cloud-files{
+  display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center;
+}
+.cfile{
+  background:var(--step-bg);border-radius:12px;
+  padding:10px 14px;font-size:.85rem;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  animation:crise .5s ease both;border:1.5px solid var(--border);
+}
+.cfile:nth-child(1){animation-delay:.1s}
+.cfile:nth-child(2){animation-delay:.25s}
+.cfile:nth-child(3){animation-delay:.4s}
+.cfile:nth-child(4){animation-delay:.55s}
+@keyframes crise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ SHARE ANIM ══ */
+.share-anim{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:14px 0;flex-wrap:wrap;
+}
+.sh-person{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:var(--step-bg);border-radius:14px;padding:12px 14px;
+  font-size:.8rem;font-weight:700;
+}
+.sh-ico{font-size:1.8rem}
+.sh-arr{font-size:1.5rem;color:var(--accent);animation:sha 1.5s ease-in-out infinite}
+@keyframes sha{0%,100%{transform:translateX(0);opacity:.6}50%{transform:translateX(5px);opacity:1}}
+
+/* ══ COMPARE ══ */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ci{border-radius:14px;padding:14px 12px;text-align:center}
+.ci.good{background:#e6fff4;border:2px solid #0f9d58}
+.ci.bad{background:#fff0f0;border:2px solid var(--red)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ci.good{background:rgba(15,157,88,.15)}
+  :root:not([data-theme="light"]) .ci.bad{background:rgba(219,68,55,.1)}
+}
+:root[data-theme="dark"] .ci.good{background:rgba(15,157,88,.15)}
+:root[data-theme="dark"] .ci.bad{background:rgba(219,68,55,.1)}
+.ci .cl{font-size:1.3rem;display:block;margin-bottom:4px}
+.ci .cu{font-size:.9rem;font-weight:700}
+.ci .cd{font-size:.75rem;color:var(--fg2);margin-top:4px}
+
+/* ══ LABEL ══ */
+.lbl{display:inline-block;border-radius:50px;padding:3px 10px;font-size:.78rem;font-weight:700;margin:0 2px}
+.lbl.blue{background:var(--accent);color:#fff}
+.lbl.grn{background:var(--google-green);color:#fff}
+.lbl.red{background:var(--red);color:#fff}
+.lbl.yel{background:var(--google-yellow);color:#333}
+
+/* ══ ICON GRID ══ */
+.icon-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.ig-item{background:var(--step-bg);border-radius:14px;padding:14px 8px;text-align:center;border:1.5px solid var(--border)}
+.ig-ico{font-size:2rem;display:block;margin-bottom:6px}
+.ig-name{font-size:.82rem;font-weight:700}
+.ig-desc{font-size:.73rem;color:var(--fg2);margin-top:3px}
+
+/* ══ QUIZ ══ */
+.qcard{background:var(--card);border-radius:var(--radius);padding:20px 18px;margin-bottom:14px;border:1.5px solid var(--border);box-shadow:var(--shadow)}
+.qn{font-size:.85rem;color:var(--accent);font-weight:700;margin-bottom:8px}
+.qq{font-size:1.05rem;font-weight:700;margin-bottom:14px;line-height:1.5}
+.qopts{display:flex;flex-direction:column;gap:10px}
+.qo{
+  background:var(--step-bg);border:2px solid var(--border);border-radius:14px;
+  padding:14px 16px;font-size:1rem;font-family:inherit;
+  cursor:pointer;text-align:left;color:var(--fg);font-weight:500;
+  transition:all .15s;min-height:52px;display:flex;align-items:center;
+}
+.qo:active:not(:disabled){transform:scale(.98)}
+.qo.correct{background:#e6fff4;border-color:#0f9d58;color:#0a6b4e}
+.qo.wrong{background:#fff0f0;border-color:var(--red);color:var(--red)}
+.qfb{margin-top:10px;padding:12px 14px;border-radius:10px;font-size:.9rem;font-weight:500;display:none}
+.qfb.show{display:block}
+.qfb.ok{background:#e6fff4;color:#0a6b4e}
+.qfb.ng{background:#fff0f0;color:var(--red)}
+.score-wrap{background:linear-gradient(135deg,var(--google-blue),var(--google-green));color:#fff;border-radius:var(--radius);padding:28px 20px;text-align:center;margin-top:16px;display:none}
+.score-wrap.show{display:block}
+.sc-num{font-size:3.2rem;font-weight:900}
+.sc-msg{font-size:1rem;margin-top:8px;opacity:.9}
+.reset-btn{
+  background:var(--accent);color:#fff;border:none;border-radius:50px;
+  padding:16px 36px;font-size:1.05rem;font-family:inherit;font-weight:700;
+  cursor:pointer;display:block;margin:18px auto 0;
+  box-shadow:0 4px 16px rgba(26,115,232,.35);transition:transform .15s;min-height:54px;
+}
+.reset-btn:active{transform:scale(.97)}
+
+/* ══ GOOGLE LOGO ══ */
+.g-logo{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  font-size:2.2rem;font-weight:900;letter-spacing:-2px;margin:14px 0 6px;
+}
+.gl{font-size:2.2rem;font-weight:900}
+.g-blue{color:#4285f4}.g-red{color:#ea4335}.g-yellow{color:#fbbc05}.g-green{color:#34a853}
+
+/* ══ STORAGE METER ══ */
+.storage-box{
+  background:var(--step-bg);border-radius:14px;padding:16px 18px;margin:12px 0;
+  border:1.5px solid var(--border);
+}
+.st-label{font-size:.88rem;color:var(--fg2);margin-bottom:8px;font-weight:700}
+.st-bar-wrap{background:var(--border);border-radius:50px;height:16px;overflow:hidden;margin-bottom:8px}
+.st-bar{
+  height:100%;border-radius:50px;
+  background:linear-gradient(90deg,#4285f4,#34a853);
+  width:23%;transition:width 1s ease;
+}
+.st-info{display:flex;justify-content:space-between;font-size:.82rem;color:var(--fg2)}
+
+/* ══ ACCESS COMPARE ══ */
+.ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ac-item{background:var(--step-bg);border-radius:14px;padding:14px 12px;text-align:center;border:1.5px solid var(--border)}
+.ac-ico{font-size:2rem;display:block;margin-bottom:6px}
+.ac-name{font-size:.85rem;font-weight:700}
+.ac-desc{font-size:.75rem;color:var(--fg2);margin-top:3px}
+
+/* ══ PARTS ══ */
+.parts{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pi{background:var(--step-bg);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;border:1.5px solid var(--border)}
+.pi-ico{font-size:1.6rem;flex-shrink:0}
+.pi-name{font-weight:700;font-size:.98rem}
+.pi-desc{font-size:.82rem;color:var(--fg2);margin-top:2px}
+</style>
+</head>
+<body>
+
+<!-- ══ TOP HEADER ══ -->
+<header class="top-header">
+  <span class="hi">☁️</span>
+  <div>
+    <h1>구글 드라이브 쉽게 배우기</h1>
+    <p>스마트폰으로 사진·파일 안전하게 보관하기</p>
+  </div>
+</header>
+
+<!-- ══════════ PAGE 1: 드라이브란? ══════════ -->
+<div class="page active" id="p1">
+  <div class="prog-bar"><div class="prog-fill" style="width:14%"></div></div>
+
+  <div class="hero">
+    <span class="h-ico">☁️</span>
+    <h2>구글 드라이브가 뭔가요?</h2>
+    <p>사진·문서·동영상을 인터넷에 <strong>안전하게 보관</strong>하는 창고예요!<br>스마트폰이 망가져도 파일이 사라지지 않아요.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🏠</span> 쉬운 비유로 이해하기</div>
+    <p style="margin-bottom:12px">구글 드라이브는 하늘 위에 있는 <strong>개인 창고</strong>예요!<br>스마트폰·컴퓨터·태블릿 어디서든 꺼내 볼 수 있어요.</p>
+    <div class="cloud-anim">
+      <div class="cloud-ico">☁️</div>
+      <div style="font-size:.9rem;font-weight:700;color:var(--fg2)">▼ 무엇이든 저장할 수 있어요</div>
+      <div class="cloud-files">
+        <div class="cfile">📸<span style="font-size:.72rem">사진</span></div>
+        <div class="cfile">📄<span style="font-size:.72rem">문서</span></div>
+        <div class="cfile">🎵<span style="font-size:.72rem">음악</span></div>
+        <div class="cfile">📹<span style="font-size:.72rem">동영상</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>✨</span> 구글 드라이브의 장점</div>
+    <div class="parts">
+      <div class="pi"><span class="pi-ico">🆓</span><div><div class="pi-name">무료로 15GB 사용</div><div class="pi-desc">사진 약 5,000장을 무료로 보관할 수 있어요</div></div></div>
+      <div class="pi"><span class="pi-ico">📱</span><div><div class="pi-name">어디서든 접속 가능</div><div class="pi-desc">스마트폰, 컴퓨터, 태블릿 모두 OK!</div></div></div>
+      <div class="pi"><span class="pi-ico">🔒</span><div><div class="pi-name">내 파일은 나만 볼 수 있어요</div><div class="pi-desc">구글 계정 비밀번호로 보호돼요</div></div></div>
+      <div class="pi"><span class="pi-ico">👨‍👩‍👧</span><div><div class="pi-name">가족·친구와 공유 가능</div><div class="pi-desc">사진·파일을 쉽게 나눌 수 있어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📊</span> 무료 용량 15GB</div>
+    <div class="storage-box">
+      <div class="st-label">내 저장 공간 사용량</div>
+      <div class="st-bar-wrap"><div class="st-bar" id="stBar"></div></div>
+      <div class="st-info">
+        <span>3.5GB 사용 중</span>
+        <span>15GB 중 (무료)</span>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>15GB가 꽉 차면?</strong><br>유료 구독(월 약 2,900원)으로 100GB까지 늘릴 수 있어요. 처음에는 무료로 충분해요!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 2: 시작하기 ══════════ -->
+<div class="page" id="p2">
+  <div class="prog-bar"><div class="prog-fill" style="width:28%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>🚀</span> 시작 전 준비물</div>
+    <div class="cmp">
+      <div class="ci good"><span class="cl">✅</span><div class="cu">구글 계정</div><div class="cd">Gmail 주소가 있으면 OK!</div></div>
+      <div class="ci good"><span class="cl">✅</span><div class="cu">구글 드라이브 앱</div><div class="cd">Play 스토어에서 무료 설치</div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>갤럭시 스마트폰이라면 이미 설치되어 있을 수 있어요!</strong><br>앱 목록에서 "Drive" 또는 "드라이브"를 먼저 찾아보세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📲</span> 앱 설치하기 (처음인 경우)</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">Play 스토어(▶) 앱을 열어요</div><div class="sd">색깔 삼각형 모양 아이콘을 찾아요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">검색창에 "구글 드라이브" 입력</div><div class="sd">또는 영어로 "Google Drive"를 쳐도 돼요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">설치(Install) 버튼 클릭</div><div class="sd">초록색 버튼을 누르면 자동으로 설치돼요</div></div></div>
+      <div class="step grn"><div class="sn grn">🎉</div><div class="sb"><div class="st">설치 완료!</div><div class="sd">홈 화면에 드라이브 아이콘(△)이 생겨요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔑</span> 앱 열고 로그인하기</div>
+    <div class="ph-wrap">
+      <div class="ph">
+        <div class="ph-statusbar"><span>9:41</span><span>🔋 ■■■</span></div>
+        <div class="ph-appbar">
+          <span style="font-size:1.2rem">△</span>
+          <span class="app-title" style="color:#1a73e8;font-weight:900">내 드라이브</span>
+          <span style="font-size:1rem">🔍</span>
+          <span style="font-size:1rem">👤</span>
+        </div>
+        <div class="ph-body">
+          <div style="text-align:center;padding:20px 10px">
+            <div style="font-size:2.5rem;margin-bottom:10px">△</div>
+            <div style="font-size:.88rem;font-weight:700;color:#1a73e8;margin-bottom:6px">Google Drive</div>
+            <div style="font-size:.78rem;color:#888;margin-bottom:14px">kim@gmail.com</div>
+            <div style="background:#1a73e8;color:#fff;border-radius:50px;padding:8px 20px;font-size:.8rem;font-weight:700;display:inline-block">로그인됨 ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="steps" style="margin-top:4px">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">드라이브 앱 아이콘(△) 클릭</div><div class="sd">노란·초록·파랑 삼각형 모양이에요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">구글 계정(이메일) 입력</div><div class="sd">@gmail.com 이 붙은 이메일 주소예요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">비밀번호 입력</div><div class="sd">구글 계정 비밀번호를 입력해요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">내 드라이브 화면 열림</div><div class="sd">파일 목록이 보이면 로그인 완료!</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🖥️</span> 드라이브 화면 구성</div>
+    <div class="ph-wrap">
+      <div class="ph">
+        <div class="ph-statusbar"><span>9:41</span><span>🔋</span></div>
+        <div class="ph-appbar">
+          <span style="font-size:1rem">≡</span>
+          <span class="app-title" style="color:#1a73e8">내 드라이브</span>
+          <span style="font-size:.9rem">🔍</span>
+        </div>
+        <div class="ph-body" style="padding:8px">
+          <div class="drive-file"><span class="df-ico">📁</span><div class="df-info"><div class="df-name">가족 사진 2024</div><div class="df-meta">폴더 · 사진 23장</div></div><span class="df-more">⋮</span></div>
+          <div class="drive-file"><span class="df-ico">📄</span><div class="df-info"><div class="df-name">건강검진 결과.pdf</div><div class="df-meta">PDF · 어제</div></div><span class="df-more">⋮</span></div>
+          <div class="drive-file"><span class="df-ico">📸</span><div class="df-info"><div class="df-name">손녀 졸업식.jpg</div><div class="df-meta">사진 · 2일 전</div></div><span class="df-more">⋮</span></div>
+          <div style="margin-top:10px;text-align:center">
+            <div style="background:#1a73e8;color:#fff;border-radius:50px;padding:10px 18px;font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;gap:6px">
+              <span>+</span> 새로 만들기
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="parts" style="margin-top:14px">
+      <div class="pi"><span class="pi-ico">≡</span><div><div class="pi-name">메뉴 버튼</div><div class="pi-desc">내 드라이브, 공유문서, 최근 파일 등을 볼 수 있어요</div></div></div>
+      <div class="pi"><span class="pi-ico">🔍</span><div><div class="pi-name">검색 버튼</div><div class="pi-desc">파일 이름으로 빠르게 찾을 수 있어요</div></div></div>
+      <div class="pi"><span class="pi-ico">➕</span><div><div class="pi-name">+ 새로 만들기</div><div class="pi-desc">파일 올리기, 폴더 만들기 등 가장 많이 쓰는 버튼이에요</div></div></div>
+      <div class="pi"><span class="pi-ico">⋮</span><div><div class="pi-name">파일 옆 점 세 개(⋮)</div><div class="pi-desc">파일을 열거나 공유하거나 삭제할 수 있어요</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 3: 파일 올리기 ══════════ -->
+<div class="page" id="p3">
+  <div class="prog-bar"><div class="prog-fill" style="width:43%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>⬆️</span> 사진 올리기 — 가장 많이 쓰는 기능!</div>
+    <div class="ul-anim">
+      <span style="font-size:1.5rem">📸</span>
+      <div style="flex:1;min-width:100px">
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:5px">사진 업로드 중...</div>
+        <div class="ul-bar-wrap"><div class="ul-bar"></div></div>
+      </div>
+      <span style="font-size:1.3rem">☁️</span>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">드라이브 앱을 열어요</div><div class="sd">△ 아이콘을 눌러요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">화면 아래 <span class="lbl blue">+ 새로 만들기</span> 버튼 클릭</div><div class="sd">파란 큰 버튼이에요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st"><span class="lbl blue">업로드</span> 클릭</div><div class="sd">메뉴에서 "업로드"를 선택해요</div></div></div>
+      <div class="step"><div class="sn">4</div><div class="sb"><div class="st">올리고 싶은 사진 선택</div><div class="sd">사진함에서 원하는 사진을 눌러요. 여러 장도 가능해요!</div></div></div>
+      <div class="step grn"><div class="sn grn">🎉</div><div class="sb"><div class="st">업로드 완료!</div><div class="sd">드라이브에 사진이 저장됐어요. 이제 어디서든 볼 수 있어요!</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📁</span> 폴더 만들어서 정리하기</div>
+    <p style="margin-bottom:12px">사진이 많아지면 폴더를 만들어서 깔끔하게 정리해요!</p>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st"><span class="lbl blue">+ 새로 만들기</span> 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st"><span class="lbl blue">폴더</span> 선택</div><div class="sd">메뉴에서 "폴더"를 눌러요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">폴더 이름 입력</div><div class="sd">예: "가족사진", "병원서류", "여행2024"</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">만들기 버튼 클릭</div><div class="sd">폴더가 생성돼요. 이제 파일을 폴더 안에 넣을 수 있어요!</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>폴더 이름 예시:</strong><br>📁 가족사진 &nbsp; 📁 건강서류 &nbsp; 📁 여행사진<br>📁 손녀손자 &nbsp; 📁 중요문서</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📷</span> 카메라로 바로 올리기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st"><span class="lbl blue">+ 새로 만들기</span> 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st"><span class="lbl blue">카메라로 사용</span> 선택</div><div class="sd">카메라가 바로 열려요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">사진 찍기</div><div class="sd">찍은 사진이 드라이브에 바로 저장돼요!</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">📋</span>
+      <p><strong>영수증·처방전·서류 사진 찍어서 보관하면 아주 편리해요!</strong><br>종이 서류 대신 드라이브에 보관해두세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 4: 파일 보기/다운로드 ══════════ -->
+<div class="page" id="p4">
+  <div class="prog-bar"><div class="prog-fill" style="width:57%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>👁️</span> 저장된 파일 보기</div>
+    <div class="ph-wrap">
+      <div class="ph">
+        <div class="ph-statusbar"><span>9:41</span><span>🔋</span></div>
+        <div class="ph-appbar">
+          <span style="font-size:1rem">←</span>
+          <span class="app-title" style="color:#333;font-size:.85rem">가족 사진 2024</span>
+          <span style="font-size:.9rem">⋮</span>
+        </div>
+        <div class="ph-body" style="padding:8px">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+            <div style="background:#e8f0fe;border-radius:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.5rem">📸</div>
+            <div style="background:#fce8e6;border-radius:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.5rem">📸</div>
+            <div style="background:#e6f4ea;border-radius:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.5rem">📸</div>
+            <div style="background:#fef9e7;border-radius:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.5rem">📸</div>
+            <div style="background:#e8f0fe;border-radius:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.5rem">📸</div>
+            <div style="background:#fce8e6;border-radius:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.5rem">📸</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="steps" style="margin-top:14px">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">드라이브 앱 열기</div><div class="sd">△ 아이콘을 눌러요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">보고 싶은 파일 또는 폴더 클릭</div><div class="sd">한 번 누르면 미리보기, 두 번 누르면 열려요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">파일이 열려요!</div><div class="sd">사진, PDF, 문서 모두 바로 볼 수 있어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔍</span> 파일 검색하기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">위쪽 🔍 돋보기 버튼 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">파일 이름 또는 종류 입력</div><div class="sd">예: "건강검진", "가족사진", "졸업식"</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">관련 파일이 모두 나타나요!</div><div class="sd">파일이 많아도 금방 찾을 수 있어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>⬇️</span> 파일 다운로드 — 내 폰에 저장하기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">파일 옆 점 세 개(⋮) 클릭</div><div class="sd">파일 오른쪽에 있는 ⋮ 를 눌러요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st"><span class="lbl blue">다운로드</span> 선택</div><div class="sd">메뉴에서 "다운로드"를 눌러요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">폰에 저장 완료!</div><div class="sd">갤러리 또는 다운로드 폴더에서 확인할 수 있어요</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>오프라인에서도 보고 싶다면!</strong><br>⋮ → "오프라인 사용 가능"을 켜두면 와이파이 없이도 볼 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🗑️</span> 파일 삭제하기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">파일 옆 점 세 개(⋮) 클릭</div><div class="sd"></div></div></div>
+      <div class="step red"><div class="sn red">!</div><div class="sb"><div class="st"><span class="lbl red">삭제</span> 선택</div><div class="sd">휴지통으로 이동돼요 (바로 없어지지 않아요)</div></div></div>
+    </div>
+    <div class="tip" style="border-left-color:var(--google-yellow)">
+      <span class="tip-i">♻️</span>
+      <p><strong>30일 안에 복구 가능해요!</strong><br>삭제된 파일은 휴지통에 30일간 보관돼요. 실수로 삭제해도 되돌릴 수 있어요!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 5: 공유하기 ══════════ -->
+<div class="page" id="p5">
+  <div class="prog-bar"><div class="prog-fill" style="width:71%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>👨‍👩‍👧</span> 가족·친구와 공유하기</div>
+    <p style="margin-bottom:12px">드라이브에 올린 사진을 가족이나 친구에게 보낼 수 있어요!</p>
+    <div class="share-anim">
+      <div class="sh-person"><span class="sh-ico">👴</span>나</div>
+      <div class="sh-arr">→</div>
+      <div class="sh-person"><span class="sh-ico">📄</span>파일</div>
+      <div class="sh-arr">→</div>
+      <div class="sh-person"><span class="sh-ico">👨‍👩‍👧</span>가족</div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">파일 옆 점 세 개(⋮) 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st"><span class="lbl grn">공유</span> 선택</div><div class="sd">메뉴에서 "공유"를 눌러요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">공유 방법 선택</div><div class="sd">① 이메일 주소 입력 ② 링크 복사해서 카톡 전송</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">상대방이 파일을 받아요!</div><div class="sd">가족이 링크를 클릭하면 사진을 볼 수 있어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔗</span> 링크로 공유하기 (카카오톡에 보내기)</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">파일 ⋮ → 공유 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st"><span class="lbl blue">링크 복사</span> 버튼 클릭</div><div class="sd">주소가 복사돼요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">카카오톡 열기</div><div class="sd">가족·친구와의 대화창을 열어요</div></div></div>
+      <div class="step"><div class="sn">4</div><div class="sb"><div class="st">메시지 창 길게 누르기 → 붙여넣기</div><div class="sd">복사된 링크가 붙여져요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">전송 버튼 클릭!</div><div class="sd">가족이 링크를 눌러서 파일을 볼 수 있어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔐</span> 공유 권한 설정하기</div>
+    <div class="cmp">
+      <div class="ci good">
+        <span class="cl">👁️</span>
+        <div class="cu">보기만 가능</div>
+        <div class="cd">상대방이 볼 수만 있고 수정·삭제는 못해요</div>
+      </div>
+      <div class="ci" style="background:var(--step-bg);border-color:var(--accent)">
+        <span class="cl">✏️</span>
+        <div class="cu">편집 가능</div>
+        <div class="cd">함께 수정할 수 있어요 (가족과 공동 작업 시)</div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>일반 공유는 "보기 가능"으로 설정하세요!</strong><br>중요한 파일을 실수로 수정하거나 삭제하는 것을 막을 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📱</span> 여러 기기에서 접속하기</div>
+    <div class="ac-grid">
+      <div class="ac-item"><span class="ac-ico">📱</span><div class="ac-name">스마트폰</div><div class="ac-desc">드라이브 앱</div></div>
+      <div class="ac-item"><span class="ac-ico">💻</span><div class="ac-name">컴퓨터</div><div class="ac-desc">drive.google.com</div></div>
+      <div class="ac-item"><span class="ac-ico">📟</span><div class="ac-name">태블릿</div><div class="ac-desc">드라이브 앱</div></div>
+      <div class="ac-item"><span class="ac-ico">🔄</span><div class="ac-name">자동 동기화</div><div class="ac-desc">어디서든 같은 파일</div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">✨</span>
+      <p><strong>스마트폰에서 올린 사진을 컴퓨터에서 바로 볼 수 있어요!</strong><br>같은 구글 계정으로 로그인하면 자동으로 연결돼요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 6: 주의사항 ══════════ -->
+<div class="page" id="p6">
+  <div class="prog-bar"><div class="prog-fill" style="width:85%"></div></div>
+
+  <div class="warn danger">
+    <span class="wi">🚨</span>
+    <div class="wb">
+      <strong>이것만은 꼭 기억해 주세요!</strong>
+      <p>구글 드라이브를 안전하게 쓰려면 아래 주의사항을 꼭 지켜요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔑</span> 구글 계정 비밀번호 관리</div>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">비밀번호는 꼭 메모해 두세요</div><div class="sd">잊어버리면 드라이브에 접속할 수 없어요</div></div></div>
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">비밀번호를 다른 사람에게 알려주지 마세요</div><div class="sd">가족이라도 비밀번호 공유는 위험해요</div></div></div>
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">생일·전화번호 같은 쉬운 비밀번호는 금물</div><div class="sd">숫자+영문 조합의 비밀번호를 써요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🛡️</span> 2단계 인증 — 더 안전하게</div>
+    <p style="margin-bottom:12px">비밀번호 외에 <strong>스마트폰 인증</strong>을 한 번 더 거치는 방법이에요.</p>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">설정 방법</div><div class="sd">구글 계정 설정 → 보안 → 2단계 인증</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">🔐</span>
+      <p><strong>2단계 인증을 켜두면 훨씬 안전해요!</strong><br>누군가 비밀번호를 알아도 스마트폰 없이는 로그인 못해요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📂</span> 공유 시 주의사항</div>
+    <div class="warn" style="margin-bottom:12px">
+      <span class="wi">⚠️</span>
+      <div class="wb">
+        <strong>주민등록증·통장·카드 사진은 공유 금지!</strong>
+        <p>개인 정보가 담긴 서류는 절대 링크로 공유하지 마세요.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">모르는 사람에게 링크 공유 금지</div><div class="sd">링크를 가진 사람이면 누구나 볼 수 있어요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">공유 후 필요 없으면 공유 해제하세요</div><div class="sd">⋮ → 공유 → 공유 중지</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📶</span> 와이파이에서 업로드하세요</div>
+    <div class="cmp">
+      <div class="ci good">
+        <span class="cl">📶</span>
+        <div class="cu">와이파이 사용</div>
+        <div class="cd">무료! 데이터 걱정 없이 대용량도 OK</div>
+      </div>
+      <div class="ci bad">
+        <span class="cl">📡</span>
+        <div class="cu">데이터 사용</div>
+        <div class="cd">사진·동영상 올리면 요금이 많이 나와요!</div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>설정에서 "와이파이에서만 동기화" 켜두세요!</strong><br>드라이브 앱 설정 → 모바일 데이터 사용 OFF</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>❓</span> 가짜 구글 경고 조심</div>
+    <div class="warn danger">
+      <span class="wi">🚨</span>
+      <div class="wb">
+        <strong>이런 메시지는 100% 가짜예요!</strong>
+        <p>"구글 드라이브가 꽉 찼습니다! 지금 결제하세요!"<br>
+        "계정이 해킹됐습니다! 여기를 클릭하세요!"</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">절대 클릭하지 마세요</div><div class="sd">구글은 절대 이런 식으로 메시지를 보내지 않아요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">직접 드라이브 앱을 열어서 확인</div><div class="sd">의심스러우면 앱을 직접 열어서 확인해요</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 7: 연습문제 ══════════ -->
+<div class="page" id="p7">
+  <div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div>
+
+  <div class="card" style="text-align:center">
+    <div style="font-size:2.5rem;margin-bottom:8px">✏️</div>
+    <div style="font-weight:900;font-size:1.2rem;margin-bottom:5px">오늘 배운 내용 확인!</div>
+    <div style="color:var(--fg2);font-size:.9rem">총 5문제 — 답을 누르면 바로 확인돼요</div>
+  </div>
+
+  <div class="qcard" id="q1">
+    <div class="qn">문제 1 / 5</div>
+    <div class="qq">☁️ 구글 드라이브를 쉽게 비유하면 무엇인가요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q1',false)">① 인터넷에서 물건 사는 쇼핑몰</button>
+      <button class="qo" onclick="ans(this,'q1',true)">② 하늘 위에 있는 나만의 창고</button>
+      <button class="qo" onclick="ans(this,'q1',false)">③ 사진을 찍는 카메라 앱</button>
+      <button class="qo" onclick="ans(this,'q1',false)">④ 전화를 걸 수 있는 앱</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+
+  <div class="qcard" id="q2">
+    <div class="qn">문제 2 / 5</div>
+    <div class="qq">🆓 구글 드라이브는 처음에 얼마나 무료로 사용할 수 있나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q2',false)">① 1GB</button>
+      <button class="qo" onclick="ans(this,'q2',false)">② 5GB</button>
+      <button class="qo" onclick="ans(this,'q2',true)">③ 15GB</button>
+      <button class="qo" onclick="ans(this,'q2',false)">④ 100GB</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+
+  <div class="qcard" id="q3">
+    <div class="qn">문제 3 / 5</div>
+    <div class="qq">⬆️ 스마트폰 사진을 드라이브에 올리려면 어떤 버튼을 눌러야 하나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q3',false)">① 🔍 검색 버튼</button>
+      <button class="qo" onclick="ans(this,'q3',true)">② ➕ 새로 만들기 버튼</button>
+      <button class="qo" onclick="ans(this,'q3',false)">③ ≡ 메뉴 버튼</button>
+      <button class="qo" onclick="ans(this,'q3',false)">④ 👤 프로필 버튼</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+
+  <div class="qcard" id="q4">
+    <div class="qn">문제 4 / 5</div>
+    <div class="qq">🗑️ 실수로 파일을 삭제했어요. 복구할 수 있나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q4',false)">① 절대 복구 불가능해요</button>
+      <button class="qo" onclick="ans(this,'q4',true)">② 30일 안에 휴지통에서 복구 가능해요</button>
+      <button class="qo" onclick="ans(this,'q4',false)">③ 7일 안에만 복구 가능해요</button>
+      <button class="qo" onclick="ans(this,'q4',false)">④ 돈을 내야 복구할 수 있어요</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+
+  <div class="qcard" id="q5">
+    <div class="qn">문제 5 / 5</div>
+    <div class="qq">📶 대용량 사진·동영상을 올릴 때 가장 좋은 방법은?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q5',false)">① 언제든 데이터로 업로드한다</button>
+      <button class="qo" onclick="ans(this,'q5',true)">② 와이파이에 연결된 상태에서 업로드한다</button>
+      <button class="qo" onclick="ans(this,'q5',false)">③ 파일을 여러 개로 쪼개서 올린다</button>
+      <button class="qo" onclick="ans(this,'q5',false)">④ 올리지 않는다</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+
+  <div class="score-wrap" id="scoreWrap">
+    <div class="sc-num" id="scNum">0 / 5</div>
+    <div class="sc-msg" id="scMsg"></div>
+  </div>
+  <button class="reset-btn" onclick="resetQ()">🔄 다시 풀기</button>
+</div>
+
+<!-- ══ BOTTOM BAR ══ -->
+<nav class="bottom-bar">
+  <button class="bb-btn active" onclick="goPage(1,this)"><span class="bb-ico">☁️</span><span class="bb-lbl">드라이브란?</span></button>
+  <button class="bb-btn" onclick="goPage(2,this)"><span class="bb-ico">🚀</span><span class="bb-lbl">시작하기</span></button>
+  <button class="bb-btn" onclick="goPage(3,this)"><span class="bb-ico">⬆️</span><span class="bb-lbl">올리기</span></button>
+  <button class="bb-btn" onclick="goPage(4,this)"><span class="bb-ico">📂</span><span class="bb-lbl">보기/저장</span></button>
+  <button class="bb-btn" onclick="goPage(5,this)"><span class="bb-ico">👨‍👩‍👧</span><span class="bb-lbl">공유</span></button>
+  <button class="bb-btn" onclick="goPage(6,this)"><span class="bb-ico">⚠️</span><span class="bb-lbl">주의사항</span></button>
+  <button class="bb-btn" onclick="goPage(7,this)"><span class="bb-ico">✏️</span><span class="bb-lbl">연습문제</span></button>
+</nav>
+
+<script>
+// ── NAV ──
+function goPage(n, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bb-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('p' + n).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── STORAGE BAR ANIMATE ──
+setTimeout(() => {
+  const bar = document.getElementById('stBar');
+  if (bar) bar.style.width = '23%';
+}, 600);
+
+// ── QUIZ ──
+const EXP = {
+  q1:{ok:'🎉 정답! 구글 드라이브는 하늘 위 창고예요. 사진·문서를 안전하게 보관하고 어디서든 꺼낼 수 있어요.',ng:'아쉬워요. 구글 드라이브는 인터넷 위에 있는 나만의 파일 창고예요!'},
+  q2:{ok:'🎉 정답! 구글 드라이브는 15GB까지 무료예요. 사진 약 5,000장을 무료로 보관할 수 있어요.',ng:'아쉬워요. 구글 드라이브는 15GB를 무료로 제공해요.'},
+  q3:{ok:'🎉 정답! + 새로 만들기 버튼을 누르면 업로드, 폴더 만들기 등을 할 수 있어요.',ng:'아쉬워요. 파일을 올리려면 화면 아래 + 새로 만들기 버튼을 눌러요!'},
+  q4:{ok:'🎉 정답! 삭제한 파일은 30일간 휴지통에 보관돼요. 실수로 지워도 복구할 수 있어요!',ng:'아쉬워요. 삭제된 파일은 휴지통에 30일간 보관돼요. 그 안에 복구할 수 있어요!'},
+  q5:{ok:'🎉 정답! 사진·동영상은 용량이 커서 와이파이에서 올려야 데이터 요금이 안 나와요.',ng:'아쉬워요. 대용량 파일은 반드시 와이파이에 연결된 상태에서 올려야 요금 걱정 없어요!'}
+};
+let answered = {}, score = 0;
+
+function ans(btn, qid, correct) {
+  if (answered[qid]) return;
+  answered[qid] = true;
+  const opts = btn.closest('.qcard').querySelectorAll('.qo');
+  opts.forEach(o => o.disabled = true);
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) {
+    opts.forEach(o => { if (o.getAttribute('onclick') && o.getAttribute('onclick').includes('true')) o.classList.add('correct'); });
+  }
+  const fb = document.getElementById(qid + '-fb');
+  fb.textContent = correct ? EXP[qid].ok : EXP[qid].ng;
+  fb.className = 'qfb show ' + (correct ? 'ok' : 'ng');
+  if (correct) score++;
+  if (Object.keys(answered).length === 5) showScore();
+}
+
+function showScore() {
+  const msgs = ['다시 한 번 복습해요! 💪','조금 더 연습해요 😊','잘 하셨어요! 👍','아주 잘 하셨어요! 👏','완벽해요! 훌륭하세요! 🎉🎉'];
+  document.getElementById('scNum').textContent = score + ' / 5';
+  document.getElementById('scMsg').textContent = msgs[score];
+  document.getElementById('scoreWrap').classList.add('show');
+}
+
+function resetQ() {
+  answered = {}; score = 0;
+  ['q1','q2','q3','q4','q5'].forEach(qid => {
+    document.getElementById(qid).querySelectorAll('.qo').forEach(o => { o.disabled = false; o.classList.remove('correct','wrong'); });
+    const fb = document.getElementById(qid+'-fb');
+    fb.className = 'qfb'; fb.textContent = '';
+  });
+  document.getElementById('scoreWrap').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1073 @@
+<!-- QR 코드 쉽게 배우기 -->
+<title>QR 코드 쉽게 배우기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+
+<style>
+  /* ── 토큰 시스템 ── */
+  :root {
+    --bg:        #EDF2F7;
+    --surface:   #FFFFFF;
+    --surface2:  #F7FAFC;
+    --primary:   #1A4F7A;
+    --primary2:  #2471A3;
+    --accent:    #D4650A;
+    --accent2:   #E67E22;
+    --success:   #1A7A47;
+    --warn:      #A04000;
+    --fg:        #1A202C;
+    --fg2:       #4A5568;
+    --fg3:       #718096;
+    --border:    #CBD5E0;
+    --shadow:    0 4px 16px rgba(26,79,122,0.12);
+    --radius:    16px;
+    --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:      #0F1923;
+      --surface: #1C2D3D;
+      --surface2:#162436;
+      --primary: #4A9ECC;
+      --primary2:#63B3ED;
+      --accent:  #F6A95C;
+      --accent2: #F6A95C;
+      --success: #48BB78;
+      --warn:    #FBD38D;
+      --fg:      #E2E8F0;
+      --fg2:     #A0AEC0;
+      --fg3:     #718096;
+      --border:  #2D3748;
+      --shadow:  0 4px 16px rgba(0,0,0,0.4);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:      #0F1923;
+    --surface: #1C2D3D;
+    --surface2:#162436;
+    --primary: #4A9ECC;
+    --primary2:#63B3ED;
+    --accent:  #F6A95C;
+    --accent2: #F6A95C;
+    --success: #48BB78;
+    --warn:    #FBD38D;
+    --fg:      #E2E8F0;
+    --fg2:     #A0AEC0;
+    --fg3:     #718096;
+    --border:  #2D3748;
+    --shadow:  0 4px 16px rgba(0,0,0,0.4);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 32px;
+  }
+
+  /* ── 헤더 ── */
+  .site-header {
+    background: var(--primary);
+    color: #fff;
+    padding-block: 24px 20px;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    margin-left: max(-16px, calc(-1 * env(safe-area-inset-left, 0px)));
+    margin-right: max(-16px, calc(-1 * env(safe-area-inset-right, 0px)));
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .site-header .eyebrow {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    opacity: 0.8;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .site-header h1 {
+    font-size: clamp(28px, 6vw, 46px);
+    font-weight: 900;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .site-header .subtitle {
+    margin-top: 8px;
+    font-size: 18px;
+    opacity: 0.85;
+  }
+
+  /* ── 탭 네비게이션 ── */
+  .tab-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .tab-btn {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 40px;
+    color: var(--fg2);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 700;
+    padding: 12px 22px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--primary2); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── 카드 ── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .ico {
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  /* ── QR 코드 SVG 비주얼 ── */
+  .qr-visual-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  @media (min-width: 600px) {
+    .qr-visual-wrap { flex-direction: row; align-items: flex-start; }
+  }
+  .qr-box {
+    background: #fff;
+    border: 3px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    flex-shrink: 0;
+  }
+  .qr-box svg { display: block; }
+  .qr-label {
+    font-size: 13px;
+    text-align: center;
+    color: var(--fg3);
+    margin-top: 6px;
+  }
+
+  /* ── 비유 설명 블록 ── */
+  .analogy {
+    background: var(--surface2);
+    border-left: 5px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    margin: 16px 0;
+    font-size: 19px;
+  }
+  .analogy .label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* ── 큰 번호 단계 ── */
+  .steps { display: flex; flex-direction: column; gap: 16px; }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body { min-width: 0; }
+  .step-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .step-desc { font-size: 18px; color: var(--fg2); }
+  .step-tip {
+    margin-top: 8px;
+    background: #FFF8F0;
+    border: 1px solid #F5CBA7;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 17px;
+    color: var(--warn);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .step-tip { background: #2D1E0F; border-color: #7D4E20; }
+  }
+  :root[data-theme="dark"] .step-tip { background: #2D1E0F; border-color: #7D4E20; }
+
+  /* ── 사례 그리드 ── */
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .example-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .example-card:hover { border-color: var(--primary2); box-shadow: var(--shadow); }
+  .example-icon {
+    font-size: 44px;
+    margin-bottom: 10px;
+    line-height: 1;
+  }
+  .example-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .example-desc { font-size: 15px; color: var(--fg2); line-height: 1.5; }
+
+  /* ── 비교 테이블 ── */
+  .compare-table { width: 100%; border-collapse: collapse; }
+  .compare-table th, .compare-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 18px;
+  }
+  .compare-table th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: var(--surface2); }
+  .tbl-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+
+  /* ── 주의사항 ── */
+  .warn-list { display: flex; flex-direction: column; gap: 14px; }
+  .warn-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .warn-icon { font-size: 30px; flex-shrink: 0; line-height: 1; }
+  .warn-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+  .warn-desc { font-size: 17px; color: var(--fg2); }
+  .safe { border-left: 4px solid var(--success); }
+  .danger { border-left: 4px solid #E53E3E; }
+
+  /* ── 퀴즈 ── */
+  .quiz-q {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--primary);
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: var(--font-body);
+    color: var(--fg);
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--primary2); }
+  .quiz-opt.correct { background: #F0FFF4; border-color: var(--success); color: var(--success); font-weight: 700; }
+  .quiz-opt.wrong   { background: #FFF5F5; border-color: #E53E3E; color: #C53030; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .quiz-opt.correct { background: #0D2918; }
+    :root:not([data-theme="light"]) .quiz-opt.wrong   { background: #2D0A0A; }
+  }
+  :root[data-theme="dark"] .quiz-opt.correct { background: #0D2918; }
+  :root[data-theme="dark"] .quiz-opt.wrong   { background: #2D0A0A; }
+  .quiz-result {
+    margin-top: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    display: none;
+  }
+  .quiz-result.show { display: block; }
+  .quiz-result.ok { background: #F0FFF4; color: var(--success); border: 1px solid var(--success); }
+  .quiz-result.no { background: #FFF5F5; color: #C53030; border: 1px solid #E53E3E; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .quiz-result.ok { background: #0D2918; }
+    :root:not([data-theme="light"]) .quiz-result.no { background: #2D0A0A; }
+  }
+  :root[data-theme="dark"] .quiz-result.ok { background: #0D2918; }
+  :root[data-theme="dark"] .quiz-result.no { background: #2D0A0A; }
+
+  .quiz-block { margin-bottom: 28px; }
+  .quiz-num {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── 큰 하이라이트 박스 ── */
+  .highlight-box {
+    background: var(--primary);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .highlight-box .big { font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+  .highlight-box .small { font-size: 17px; opacity: 0.85; }
+
+  /* ── 휴대폰 프레임 ── */
+  .phone-frame {
+    width: 180px;
+    background: var(--fg);
+    border-radius: 28px;
+    padding: 12px 10px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .phone-screen {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+  }
+  .phone-screen .scan-anim {
+    width: 90px;
+    height: 90px;
+    border: 3px solid var(--accent2);
+    border-radius: 8px;
+    position: relative;
+    animation: scanpulse 1.5s ease-in-out infinite;
+  }
+  .phone-screen .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--accent2);
+    animation: scanline 1.5s linear infinite;
+  }
+  @keyframes scanpulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(214,101,10,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(214,101,10,0); }
+  }
+  @keyframes scanline {
+    0% { top: 0; }
+    100% { top: 100%; }
+  }
+  .phone-text { font-size: 11px; color: #333; text-align: center; }
+
+  /* ── 반응형 보조 ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 640px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+
+  h2 { font-size: 24px; font-weight: 900; margin-bottom: 16px; color: var(--primary); text-wrap: balance; }
+  p  { margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--primary); }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-right: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-note {
+    text-align: center;
+    color: var(--fg3);
+    font-size: 15px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+
+<!-- 헤더 -->
+<header class="site-header">
+  <p class="eyebrow">시니어 디지털 교실</p>
+  <h1>QR 코드 쉽게 배우기</h1>
+  <p class="subtitle">스마트폰으로 세상을 더 편리하게 &mdash; 함께 배워봅시다</p>
+</header>
+
+<!-- 탭 네비게이션 -->
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="showTab('intro')" role="tab" aria-selected="true">1. QR이란?</button>
+  <button class="tab-btn" onclick="showTab('where')" role="tab">2. 어디서 쓰나요?</button>
+  <button class="tab-btn" onclick="showTab('how')" role="tab">3. 사용방법</button>
+  <button class="tab-btn" onclick="showTab('safety')" role="tab">4. 주의사항</button>
+  <button class="tab-btn" onclick="showTab('quiz')" role="tab">5. 연습문제</button>
+</nav>
+
+<!-- ══════════ 탭 1: QR이란? ══════════ -->
+<div id="tab-intro" class="tab-panel active">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--primary)">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="2" y="2" width="7" height="7" rx="1" fill="white"/>
+          <rect x="11" y="2" width="7" height="7" rx="1" fill="white"/>
+          <rect x="2" y="11" width="7" height="7" rx="1" fill="white"/>
+          <rect x="13" y="13" width="2" height="2" fill="white"/>
+          <rect x="11" y="11" width="2" height="2" fill="white"/>
+          <rect x="17" y="11" width="2" height="2" fill="white"/>
+          <rect x="11" y="17" width="2" height="2" fill="white"/>
+          <rect x="17" y="17" width="2" height="2" fill="white"/>
+        </svg>
+      </div>
+      QR 코드가 무엇인가요?
+    </div>
+
+    <div class="qr-visual-wrap">
+      <!-- QR 코드 SVG -->
+      <div>
+        <div class="qr-box">
+          <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 바탕 -->
+            <rect width="140" height="140" fill="white"/>
+            <!-- 좌상단 파인더 패턴 -->
+            <rect x="10" y="10" width="40" height="40" rx="4" fill="#1A4F7A"/>
+            <rect x="16" y="16" width="28" height="28" rx="2" fill="white"/>
+            <rect x="20" y="20" width="20" height="20" rx="1" fill="#1A4F7A"/>
+            <!-- 우상단 파인더 패턴 -->
+            <rect x="90" y="10" width="40" height="40" rx="4" fill="#1A4F7A"/>
+            <rect x="96" y="16" width="28" height="28" rx="2" fill="white"/>
+            <rect x="100" y="20" width="20" height="20" rx="1" fill="#1A4F7A"/>
+            <!-- 좌하단 파인더 패턴 -->
+            <rect x="10" y="90" width="40" height="40" rx="4" fill="#1A4F7A"/>
+            <rect x="16" y="96" width="28" height="28" rx="2" fill="white"/>
+            <rect x="20" y="100" width="20" height="20" rx="1" fill="#1A4F7A"/>
+            <!-- 데이터 모듈 (장식적) -->
+            <rect x="58" y="10" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="70" y="10" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="58" y="22" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="58" y="34" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="70" y="34" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="10" y="58" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="22" y="58" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="34" y="58" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="10" y="70" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="34" y="70" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="10" y="82" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="22" y="82" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="58" y="58" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="70" y="58" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="82" y="58" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="58" y="70" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="82" y="70" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="70" y="82" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="58" y="82" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="94" y="58" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="106" y="58" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="118" y="58" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="94" y="70" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="118" y="70" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="94" y="82" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="106" y="82" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="94" y="94" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="106" y="106" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="118" y="94" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="94" y="118" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="118" y="118" width="8" height="8" fill="#1A4F7A"/>
+            <rect x="58" y="94" width="8" height="8" fill="#D4650A"/>
+            <rect x="70" y="106" width="8" height="8" fill="#D4650A"/>
+            <rect x="82" y="94" width="8" height="8" fill="#D4650A"/>
+            <rect x="58" y="118" width="8" height="8" fill="#D4650A"/>
+            <rect x="82" y="118" width="8" height="8" fill="#D4650A"/>
+          </svg>
+        </div>
+        <p class="qr-label">QR 코드 모양 예시</p>
+      </div>
+
+      <div>
+        <p>QR 코드는 <strong>작은 검은 점들이 모여 만든 사각형 무늬</strong>입니다.</p>
+        <p>이 무늬 안에는 인터넷 주소나 연락처 같은 <strong>중요한 정보가 숨어 있어요.</strong></p>
+        <p>스마트폰 카메라로 찍으면 그 정보를 바로 꺼낼 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="analogy">
+      <p class="label">📮 쉬운 비유</p>
+      <p>QR 코드는 <strong>"그림으로 만든 주소"</strong>라고 생각하시면 됩니다.<br>
+      우편물에 주소를 써서 편지를 보내듯이,<br>
+      QR 코드를 찍으면 원하는 곳으로 바로 이동합니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--accent)">
+        <span style="color:#fff;font-size:16px">❓</span>
+      </div>
+      QR이 왜 편리한가요?
+    </div>
+    <div class="tbl-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>예전 방법</th>
+            <th>QR 코드 사용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>주소를 보고 직접 타이핑</td>
+            <td>카메라로 찍으면 바로 이동 ✅</td>
+          </tr>
+          <tr>
+            <td>전화번호를 메모 후 입력</td>
+            <td>찍으면 자동으로 저장 ✅</td>
+          </tr>
+          <tr>
+            <td>메뉴판을 가져다 줌</td>
+            <td>찍으면 내 폰에서 메뉴 보기 ✅</td>
+          </tr>
+          <tr>
+            <td>안내 책자 챙겨야 함</td>
+            <td>현장에서 찍어 바로 확인 ✅</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--success)">
+        <span style="color:#fff;font-size:16px">💡</span>
+      </div>
+      QR, 이름이 왜 'QR'일까요?
+    </div>
+    <div class="highlight-box">
+      <p class="big">QR = Quick Response</p>
+      <p class="small">영어로 '빠른 응답'이라는 뜻입니다<br>카메라를 대면 <em>즉시</em> 반응해서 붙여진 이름이에요</p>
+    </div>
+    <p>1994년 일본에서 자동차 부품을 관리하기 위해 처음 만들어졌습니다. 이후 스마트폰이 보급되면서 우리 일상 곳곳에 퍼지게 되었습니다.</p>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 2: 어디서 쓰나요? ══════════ -->
+<div id="tab-where" class="tab-panel">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico"><span style="color:#fff;font-size:16px">🗺️</span></div>
+      우리 생활 속의 QR 코드
+    </div>
+    <p>QR 코드는 이미 여러분 주변 곳곳에 있습니다. 아래 장소들을 살펴보세요.</p>
+  </div>
+
+  <div class="example-grid">
+    <div class="example-card">
+      <div class="example-icon">🍽️</div>
+      <div class="example-name">식당 메뉴</div>
+      <div class="example-desc">테이블에 있는 QR 코드를 찍으면 메뉴판이 화면에 뜹니다</div>
+    </div>
+    <div class="example-card">
+      <div class="example-icon">🏥</div>
+      <div class="example-name">병원·약국</div>
+      <div class="example-desc">접수 창구에서 번호표 대신 QR로 순서를 잡을 수 있어요</div>
+    </div>
+    <div class="example-card">
+      <div class="example-icon">🚌</div>
+      <div class="example-name">버스·지하철</div>
+      <div class="example-desc">노선 안내, 도착 정보, 모바일 승차권으로 활용됩니다</div>
+    </div>
+    <div class="example-card">
+      <div class="example-icon">🏛️</div>
+      <div class="example-name">박물관·전시장</div>
+      <div class="example-desc">작품 옆 QR을 찍으면 작품 설명을 자세히 볼 수 있어요</div>
+    </div>
+    <div class="example-card">
+      <div class="example-icon">🛒</div>
+      <div class="example-name">마트·편의점</div>
+      <div class="example-desc">상품 가격 비교, 원산지 확인, 할인 쿠폰 받기에 씁니다</div>
+    </div>
+    <div class="example-card">
+      <div class="example-icon">📦</div>
+      <div class="example-name">택배·우편</div>
+      <div class="example-desc">운송장 QR로 내 택배가 어디 있는지 바로 확인합니다</div>
+    </div>
+    <div class="example-card">
+      <div class="example-icon">💳</div>
+      <div class="example-name">카카오페이·간편결제</div>
+      <div class="example-desc">QR 코드로 결제하면 카드를 꺼낼 필요가 없어요</div>
+    </div>
+    <div class="example-card">
+      <div class="example-icon">🎟️</div>
+      <div class="example-name">영화·공연 티켓</div>
+      <div class="example-desc">종이 티켓 없이 휴대폰 QR 코드로 입장할 수 있습니다</div>
+    </div>
+    <div class="example-card">
+      <div class="example-icon">📋</div>
+      <div class="example-name">민원·행정서비스</div>
+      <div class="example-desc">주민센터, 보건소 등에서 대기표 대신 QR을 씁니다</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">
+      <div class="ico" style="background:var(--accent)"><span style="color:#fff;font-size:16px">👀</span></div>
+      실제로 한번 찾아보세요!
+    </div>
+    <div class="analogy">
+      <p class="label">🔍 오늘의 과제</p>
+      <p>오늘 외출하실 때 주변을 둘러보세요. QR 코드를 몇 개나 찾으셨나요?<br>
+      대부분의 가게, 버스 정류장, 음식점 테이블에서 찾으실 수 있을 거예요.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 3: 사용방법 ══════════ -->
+<div id="tab-how" class="tab-panel">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico"><span style="color:#fff;font-size:16px">📱</span></div>
+      QR 코드 찍는 방법
+    </div>
+    <p>스마트폰 종류에 따라 조금 다르지만, 기본 방법은 같습니다. 차근차근 따라해 보세요.</p>
+  </div>
+
+  <div class="two-col">
+    <!-- 아이폰 방법 -->
+    <div class="card">
+      <h2 style="font-size:20px;margin-bottom:12px">🍎 아이폰(iPhone) 사용자</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p class="step-title">카메라 앱 열기</p>
+            <p class="step-desc">화면 아래쪽 카메라 아이콘을 누릅니다</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p class="step-title">QR 코드에 비추기</p>
+            <p class="step-desc">카메라를 QR 코드 쪽으로 향하게 하세요. 약 20~30cm 거리가 적당합니다</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p class="step-title">알림창 누르기</p>
+            <p class="step-desc">화면 위쪽에 노란 띠가 뜨면 그걸 눌러주세요</p>
+            <p class="step-tip">💡 버튼을 누르지 않아도 됩니다! 카메라가 자동으로 인식합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 안드로이드 방법 -->
+    <div class="card">
+      <h2 style="font-size:20px;margin-bottom:12px">🤖 갤럭시(안드로이드) 사용자</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p class="step-title">카메라 앱 열기</p>
+            <p class="step-desc">화면 아래쪽 카메라 아이콘을 누릅니다</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p class="step-title">QR 코드에 비추기</p>
+            <p class="step-desc">카메라를 QR 코드에 갖다 대면 자동으로 인식합니다</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p class="step-title">팝업창 누르기</p>
+            <p class="step-desc">화면에 뜨는 안내창을 누르면 해당 내용으로 이동합니다</p>
+            <p class="step-tip">💡 카메라가 안 된다면, 네이버 앱을 열고 돋보기(검색) 옆 카메라 아이콘을 눌러보세요!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 카카오톡 방법 -->
+  <div class="card">
+    <h2>카카오톡으로도 QR 찍을 수 있어요!</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <p class="step-title">카카오톡 열기</p>
+          <p class="step-desc">녹색 말풍선 아이콘의 카카오톡을 실행합니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <p class="step-title">돋보기 버튼 누르기</p>
+          <p class="step-desc">화면 위쪽의 🔍 돋보기 모양을 누릅니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <p class="step-title">'코드 스캔' 선택</p>
+          <p class="step-desc">화면 오른쪽 위의 QR 코드 모양 아이콘을 누릅니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <p class="step-title">QR 코드에 비추기</p>
+          <p class="step-desc">화면 안에 QR 코드가 들어오도록 맞추면 자동으로 인식됩니다</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 애니메이션 시각 보조 -->
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--success)"><span style="color:#fff;font-size:16px">✅</span></div>
+      이렇게 하면 됩니다
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center">
+      <div class="phone-frame" aria-label="스마트폰으로 QR 코드 스캔하는 모습">
+        <div class="phone-screen">
+          <div class="scan-anim">
+            <div class="scan-line"></div>
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" style="display:block;margin:auto;margin-top:10px">
+              <rect x="5" y="5" width="18" height="18" rx="2" fill="#1A4F7A"/>
+              <rect x="8" y="8" width="12" height="12" rx="1" fill="white"/>
+              <rect x="10" y="10" width="8" height="8" rx="1" fill="#1A4F7A"/>
+              <rect x="37" y="5" width="18" height="18" rx="2" fill="#1A4F7A"/>
+              <rect x="40" y="8" width="12" height="12" rx="1" fill="white"/>
+              <rect x="42" y="10" width="8" height="8" rx="1" fill="#1A4F7A"/>
+              <rect x="5" y="37" width="18" height="18" rx="2" fill="#1A4F7A"/>
+              <rect x="8" y="40" width="12" height="12" rx="1" fill="white"/>
+              <rect x="10" y="42" width="8" height="8" rx="1" fill="#1A4F7A"/>
+              <rect x="27" y="5" width="4" height="4" fill="#1A4F7A"/>
+              <rect x="27" y="27" width="4" height="4" fill="#1A4F7A"/>
+              <rect x="37" y="27" width="4" height="4" fill="#1A4F7A"/>
+              <rect x="27" y="37" width="4" height="4" fill="#D4650A"/>
+              <rect x="37" y="37" width="4" height="4" fill="#D4650A"/>
+              <rect x="47" y="27" width="4" height="4" fill="#D4650A"/>
+            </svg>
+          </div>
+          <p class="phone-text">카메라를 QR에<br>가져다 대세요</p>
+        </div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:var(--success);width:36px;height:36px;font-size:18px">✓</div>
+            <div class="step-body">
+              <p class="step-desc"><strong>적당한 거리</strong>: 20~30cm (팔 절반 길이)</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--success);width:36px;height:36px;font-size:18px">✓</div>
+            <div class="step-body">
+              <p class="step-desc"><strong>흔들지 않기</strong>: 잠깐 가만히 있어 주세요</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--success);width:36px;height:36px;font-size:18px">✓</div>
+            <div class="step-body">
+              <p class="step-desc"><strong>밝은 곳</strong>: 너무 어두우면 잘 안 돼요</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--success);width:36px;height:36px;font-size:18px">✓</div>
+            <div class="step-body">
+              <p class="step-desc"><strong>QR 전체</strong>: 화면 안에 QR이 다 들어오게 맞추세요</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 4: 주의사항 ══════════ -->
+<div id="tab-safety" class="tab-panel">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:#C0392B"><span style="color:#fff;font-size:16px">⚠️</span></div>
+      QR 코드, 이것만은 조심하세요!
+    </div>
+    <p>QR 코드는 편리하지만, 나쁜 사람들이 나쁜 목적으로 쓰기도 합니다. 다음을 꼭 기억하세요.</p>
+  </div>
+
+  <div class="warn-list">
+    <div class="warn-item danger">
+      <div class="warn-icon">🚫</div>
+      <div>
+        <p class="warn-title">모르는 곳에서 보낸 QR은 찍지 마세요</p>
+        <p class="warn-desc">문자, 이메일로 받은 QR 코드는 클릭하지 마세요. 개인정보를 훔치거나 돈을 빼앗는 사기일 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="warn-item danger">
+      <div class="warn-icon">💸</div>
+      <div>
+        <p class="warn-title">QR로 결제할 때는 금액을 반드시 확인하세요</p>
+        <p class="warn-desc">QR 결제 화면에서 금액이 맞는지 한 번 더 확인하고 버튼을 누르세요. 한 번 보낸 돈은 돌려받기 어렵습니다.</p>
+      </div>
+    </div>
+    <div class="warn-item danger">
+      <div class="warn-icon">🏧</div>
+      <div>
+        <p class="warn-title">ATM·금융기관 QR은 직원에게 먼저 물어보세요</p>
+        <p class="warn-desc">은행이나 ATM에 붙어있는 QR을 찍을 때는, 그 QR이 진짜인지 직원에게 확인해 보세요.</p>
+      </div>
+    </div>
+    <div class="warn-item safe">
+      <div class="warn-icon">✅</div>
+      <div>
+        <p class="warn-title">믿을 수 있는 곳의 QR은 안전해요</p>
+        <p class="warn-desc">식당, 관공서, 대형마트 등 직접 눈앞에 붙어있는 공식 QR 코드는 안전하게 사용하실 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="warn-item safe">
+      <div class="warn-icon">🔙</div>
+      <div>
+        <p class="warn-title">잘못 찍었다면 뒤로가기 버튼을 누르면 됩니다</p>
+        <p class="warn-desc">QR을 찍어서 이상한 화면이 나오면, 휴대폰의 '뒤로가기'(←) 버튼을 누르면 됩니다. 너무 걱정하지 마세요.</p>
+      </div>
+    </div>
+    <div class="warn-item safe">
+      <div class="warn-icon">👨‍👩‍👧</div>
+      <div>
+        <p class="warn-title">모를 때는 가족이나 주변 사람에게 물어보세요</p>
+        <p class="warn-desc">QR 코드를 찍어야 할 것 같은데 망설여진다면, 주변의 젊은 분이나 직원에게 도움을 요청하는 것이 가장 안전합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="highlight-box">
+      <p class="big">🛡️ 황금 원칙</p>
+      <p class="small">"눈앞에 직접 붙어있는 QR은 OK<br>문자·이메일로 받은 QR은 NO"</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 5: 연습문제 ══════════ -->
+<div id="tab-quiz" class="tab-panel">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--accent)"><span style="color:#fff;font-size:16px">📝</span></div>
+      배운 내용을 확인해 봐요
+    </div>
+    <p>아래 문제를 풀어보세요. 답을 고르면 정답 여부를 알 수 있습니다.</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 1</span>
+    <p class="quiz-q">QR은 영어로 무슨 뜻인가요?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q1')">① 빠른 등록 (Quick Register)</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q1')">② 빠른 응답 (Quick Response)</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q1')">③ 화질 좋은 (Quality Resolution)</button>
+    </div>
+    <div id="result-q1" class="quiz-result"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 2</span>
+    <p class="quiz-q">QR 코드를 찍을 때 가장 적당한 거리는 얼마인가요?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q2')">① 1~2cm (거의 붙여서)</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q2')">② 20~30cm (팔 절반 길이)</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q2')">③ 1m 이상 (멀리서)</button>
+    </div>
+    <div id="result-q2" class="quiz-result"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 3</span>
+    <p class="quiz-q">다음 중 QR 코드를 찍으면 안 되는 상황은?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q3')">① 식당 테이블 위에 놓인 메뉴판 QR</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q3')">② 박물관 전시 작품 옆에 붙어있는 QR</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q3')">③ 모르는 번호에서 문자로 보내온 QR</button>
+    </div>
+    <div id="result-q3" class="quiz-result"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 4</span>
+    <p class="quiz-q">카카오톡에서 QR 코드를 찍으려면 어디를 눌러야 하나요?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q4')">① 메시지 보내기 버튼</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q4')">② 카카오톡 친구 목록</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q4')">③ 돋보기(검색) → QR 코드 아이콘</button>
+    </div>
+    <div id="result-q4" class="quiz-result"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 5</span>
+    <p class="quiz-q">QR 코드를 찍었는데 이상한 화면이 나왔어요. 어떻게 해야 하나요?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q5')">① 계속 보면서 화면 내용을 따라한다</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q5')">② 뒤로가기(←) 버튼을 눌러 화면을 나온다</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q5')">③ 스마트폰을 껐다 켜야 한다</button>
+    </div>
+    <div id="result-q5" class="quiz-result"></div>
+  </div>
+
+  <div id="quiz-final" class="card" style="display:none;text-align:center;">
+    <div class="highlight-box" style="background:var(--success)">
+      <p class="big">🎉 수고하셨습니다!</p>
+      <p class="small" id="quiz-score-msg"></p>
+    </div>
+    <p style="margin-top:16px">오늘 배운 내용을 잘 기억해 두세요.<br>실제로 QR 코드를 써보는 것이 가장 좋은 연습입니다!</p>
+  </div>
+
+</div>
+
+<p class="footer-note">시니어 디지털 교실 · QR 코드 쉽게 배우기 강의 자료</p>
+
+<script>
+  // 탭 전환
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    const btns = document.querySelectorAll('.tab-btn');
+    const labels = { intro:'1. QR이란?', where:'2. 어디서 쓰나요?', how:'3. 사용방법', safety:'4. 주의사항', quiz:'5. 연습문제' };
+    btns.forEach(b => { if (b.textContent.trim() === labels[id]) b.classList.add('active'); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 퀴즈 로직
+  const quizAnswered = {};
+  let correctCount = 0;
+  const totalQ = 5;
+
+  function answer(btn, isCorrect, qid) {
+    if (quizAnswered[qid]) return;
+    quizAnswered[qid] = true;
+
+    const opts = btn.closest('.quiz-options').querySelectorAll('.quiz-opt');
+    opts.forEach(o => { o.disabled = true; o.style.cursor = 'default'; });
+
+    const result = document.getElementById('result-' + qid);
+    if (isCorrect) {
+      btn.classList.add('correct');
+      result.textContent = '✅ 정답입니다! 잘 하셨어요!';
+      result.className = 'quiz-result show ok';
+      correctCount++;
+    } else {
+      btn.classList.add('wrong');
+      // 정답 표시
+      opts.forEach(o => { if (o.onclick.toString().includes('true')) o.classList.add('correct'); });
+      result.textContent = '❌ 아쉽습니다. 위의 초록색 답이 정답이에요.';
+      result.className = 'quiz-result show no';
+    }
+
+    if (Object.keys(quizAnswered).length === totalQ) {
+      setTimeout(() => {
+        const fin = document.getElementById('quiz-final');
+        fin.style.display = 'block';
+        document.getElementById('quiz-score-msg').textContent =
+          totalQ + '문제 중 ' + correctCount + '문제 맞추셨습니다! ' +
+          (correctCount === totalQ ? '완벽합니다! 👏' : correctCount >= 3 ? '훌륭합니다! 👍' : '다시 한 번 복습해 보세요.');
+        fin.scrollIntoView({ behavior: 'smooth' });
+      }, 600);
+    }
+  }
+</script>

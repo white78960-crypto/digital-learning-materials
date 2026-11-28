@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>V스토리 쉽게 배우기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root {
+  --bg: #f5f0ff;
+  --card: #ffffff;
+  --fg: #1f1f1f;
+  --fg2: #5f6368;
+  --accent: #7c3aed;
+  --accent2: #06b6d4;
+  --accent3: #10b981;
+  --accent4: #f59e0b;
+  --warn: #e67700;
+  --red: #ef4444;
+  --border: #e4d9f7;
+  --tab-bar: #ffffff;
+  --step-bg: #f3eeff;
+  --shadow: 0 2px 16px rgba(124,58,237,.1);
+  --radius: 20px;
+  --bottom-h: 72px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#150f20;--card:#1e1530;--fg:#ede8f5;--fg2:#a89cc0;
+    --accent:#a78bfa;--accent2:#22d3ee;--accent3:#34d399;--accent4:#fbbf24;
+    --warn:#ffa94d;--red:#f87171;--border:#2d2240;
+    --tab-bar:#1e1530;--step-bg:#241a38;
+    --shadow:0 2px 16px rgba(0,0,0,.45);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#150f20;--card:#1e1530;--fg:#ede8f5;--fg2:#a89cc0;
+  --accent:#a78bfa;--accent2:#22d3ee;--accent3:#34d399;--accent4:#fbbf24;
+  --warn:#ffa94d;--red:#f87171;--border:#2d2240;
+  --tab-bar:#1e1530;--step-bg:#241a38;
+  --shadow:0 2px 16px rgba(0,0,0,.45);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--bg);color:var(--fg);
+  font-size:18px;line-height:1.65;
+  padding-bottom:calc(var(--bottom-h) + env(safe-area-inset-bottom,0px) + 16px);
+  overflow-x:hidden;
+}
+
+/* ══ HEADER ══ */
+.top-header{
+  background:linear-gradient(135deg,#7c3aed 0%,#a78bfa 50%,#06b6d4 100%);
+  color:#fff;padding:20px 20px 18px;
+  display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 12px rgba(124,58,237,.35);
+}
+.top-header .hi{font-size:2.2rem}
+.top-header h1{font-size:1.25rem;font-weight:900;line-height:1.2}
+.top-header p{font-size:.82rem;opacity:.92;margin-top:2px}
+
+/* ══ BOTTOM NAV ══ */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  height:calc(var(--bottom-h) + env(safe-area-inset-bottom,0px));
+  background:var(--tab-bar);border-top:1.5px solid var(--border);
+  display:flex;align-items:flex-start;padding-top:6px;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.08);
+  overflow-x:auto;scrollbar-width:none;
+}
+.bottom-bar::-webkit-scrollbar{display:none}
+.bb-btn{
+  flex:0 0 auto;min-width:60px;background:none;border:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 8px;cursor:pointer;
+  color:var(--fg2);font-family:inherit;transition:color .2s;min-height:52px;
+}
+.bb-btn.active{color:var(--accent)}
+.bb-ico{font-size:1.4rem;line-height:1}
+.bb-lbl{font-size:.62rem;font-weight:700;white-space:nowrap}
+.bb-btn.active .bb-ico{transform:scale(1.15)}
+
+/* ══ PAGE ══ */
+.page{display:none;padding:14px 14px 0}
+.page.active{display:block}
+
+/* ══ PROGRESS ══ */
+.prog-bar{height:3px;background:var(--border);margin-bottom:14px;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;transition:width .3s;
+  background:linear-gradient(90deg,#7c3aed,#a78bfa,#06b6d4)}
+
+/* ══ HERO ══ */
+.hero{
+  border-radius:var(--radius);padding:24px 20px;margin-bottom:14px;text-align:center;
+  background:linear-gradient(135deg,#7c3aed 0%,#a78bfa 50%,#06b6d4 100%);color:#fff;
+}
+.hero .h-ico{font-size:3.5rem;display:block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h2{font-size:1.3rem;font-weight:900;margin:10px 0 6px}
+.hero p{font-size:.9rem;opacity:.93}
+
+/* ══ CARD ══ */
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px 18px;margin-bottom:14px;
+  border:1.5px solid var(--border);
+}
+.section-title{
+  font-size:1.1rem;font-weight:900;color:var(--accent);
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+
+/* ══ STEPS ══ */
+.steps{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+.step{
+  display:flex;gap:13px;align-items:flex-start;
+  background:var(--step-bg);border-radius:14px;padding:13px 15px;
+  border-left:5px solid var(--accent);
+}
+.step.grn{border-left-color:var(--accent3)}
+.step.blu{border-left-color:var(--accent2)}
+.step.yel{border-left-color:var(--accent4)}
+.step.red{border-left-color:var(--red)}
+.sn{
+  background:var(--accent);color:#fff;
+  min-width:33px;height:33px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:.95rem;flex-shrink:0;
+}
+.sn.grn{background:var(--accent3)} .sn.blu{background:var(--accent2)}
+.sn.yel{background:var(--accent4);color:#333} .sn.red{background:var(--red)}
+.sb{flex:1;min-width:0}
+.st{font-weight:700;font-size:1rem}
+.sd{color:var(--fg2);font-size:.87rem;margin-top:3px}
+
+/* ══ TIP ══ */
+.tip{
+  background:var(--step-bg);border-radius:14px;padding:13px 15px;margin:12px 0;
+  display:flex;gap:10px;align-items:flex-start;
+  border-left:5px solid var(--accent3);
+}
+.tip-i{font-size:1.3rem;flex-shrink:0}
+.tip p{font-size:.9rem;color:var(--fg2)}
+.tip strong{color:var(--fg)}
+
+/* ══ WARN ══ */
+.warn{
+  background:#fff9e6;border:2px solid var(--warn);border-radius:14px;
+  padding:13px 15px;margin-bottom:13px;display:flex;gap:10px;align-items:flex-start;
+}
+.warn.danger{background:#fff0f0;border-color:var(--red)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .warn{background:rgba(255,165,0,.1)}
+  :root:not([data-theme="light"]) .warn.danger{background:rgba(239,68,68,.1)}
+}
+:root[data-theme="dark"] .warn{background:rgba(255,165,0,.1)}
+:root[data-theme="dark"] .warn.danger{background:rgba(239,68,68,.1)}
+.wi{font-size:1.5rem;flex-shrink:0}
+.wb strong{display:block;font-weight:700;font-size:.98rem;color:var(--warn);margin-bottom:3px}
+.warn.danger .wb strong{color:var(--red)}
+.wb p{font-size:.87rem;color:var(--fg2)}
+
+/* ══ PHONE MOCKUP ══ */
+.ph-wrap{display:flex;justify-content:center;margin:14px 0}
+.ph{
+  width:255px;background:var(--card);border-radius:28px;
+  border:3px solid var(--border);overflow:hidden;box-shadow:var(--shadow);
+}
+.ph-statusbar{
+  background:var(--fg);padding:6px 14px 5px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.7rem;color:#fff;font-weight:700;
+}
+.ph-appbar{
+  background:#fff;padding:9px 12px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid #f0f0f0;
+}
+.ph-appbar .app-t{font-size:.85rem;font-weight:700;color:#202124;flex:1}
+.ph-body{padding:10px;background:var(--card);min-height:160px}
+
+/* ══ PARTS ══ */
+.parts{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pi{background:var(--step-bg);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;border:1.5px solid var(--border)}
+.pi-ico{font-size:1.6rem;flex-shrink:0}
+.pi-name{font-weight:700;font-size:.97rem}
+.pi-desc{font-size:.82rem;color:var(--fg2);margin-top:2px}
+
+/* ══ COMPARE ══ */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ci{border-radius:14px;padding:14px 12px;text-align:center}
+.ci.good{background:#e6fff4;border:2px solid var(--accent3)}
+.ci.bad{background:#fff0f0;border:2px solid var(--red)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ci.good{background:rgba(16,185,129,.14)}
+  :root:not([data-theme="light"]) .ci.bad{background:rgba(239,68,68,.1)}
+}
+:root[data-theme="dark"] .ci.good{background:rgba(16,185,129,.14)}
+:root[data-theme="dark"] .ci.bad{background:rgba(239,68,68,.1)}
+.ci .cl{font-size:1.3rem;display:block;margin-bottom:4px}
+.ci .cu{font-size:.88rem;font-weight:700}
+.ci .cd{font-size:.74rem;color:var(--fg2);margin-top:4px}
+
+/* ══ LABEL ══ */
+.lbl{display:inline-block;border-radius:50px;padding:3px 10px;font-size:.77rem;font-weight:700;margin:0 2px}
+.lbl.pur{background:var(--accent);color:#fff}
+.lbl.blu{background:var(--accent2);color:#fff}
+.lbl.grn{background:var(--accent3);color:#fff}
+.lbl.yel{background:var(--accent4);color:#333}
+
+/* ══ FLOW ANIM ══ */
+.flow-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;margin:14px 0;flex-wrap:wrap;
+}
+.fl-box{
+  background:var(--step-bg);border-radius:14px;
+  padding:12px 14px;text-align:center;
+  font-size:.82rem;font-weight:700;border:1.5px solid var(--border);
+}
+.fl-ico{font-size:1.6rem;display:block;margin-bottom:4px}
+.fl-arr{font-size:1.4rem;color:var(--accent);animation:fla 1.5s ease-in-out infinite}
+@keyframes fla{0%,100%{transform:translateX(0);opacity:.6}50%{transform:translateX(5px);opacity:1}}
+
+/* ══ CHAT MOCKUP ══ */
+.chat-wrap{max-width:300px;margin:14px auto;display:flex;flex-direction:column;gap:8px}
+.chat-msg{
+  max-width:85%;padding:10px 14px;border-radius:16px;font-size:.82rem;line-height:1.5;
+}
+.chat-user{
+  background:var(--accent);color:#fff;align-self:flex-end;
+  border-bottom-right-radius:4px;
+}
+.chat-ai{
+  background:var(--step-bg);color:var(--fg);align-self:flex-start;
+  border:1.5px solid var(--border);border-bottom-left-radius:4px;
+}
+
+/* ══ TYPE GRID ══ */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tg-item{
+  background:var(--step-bg);border-radius:14px;padding:14px 12px;
+  text-align:center;border:1.5px solid var(--border);
+}
+.tg-ico{font-size:1.8rem;display:block;margin-bottom:6px}
+.tg-name{font-size:.88rem;font-weight:700}
+.tg-desc{font-size:.75rem;color:var(--fg2);margin-top:3px}
+
+/* ══ QUIZ ══ */
+.qcard{background:var(--card);border-radius:var(--radius);padding:19px 17px;margin-bottom:13px;border:1.5px solid var(--border);box-shadow:var(--shadow)}
+.qn{font-size:.85rem;color:var(--accent);font-weight:700;margin-bottom:7px}
+.qq{font-size:1.05rem;font-weight:700;margin-bottom:13px;line-height:1.5}
+.qopts{display:flex;flex-direction:column;gap:9px}
+.qo{
+  background:var(--step-bg);border:2px solid var(--border);border-radius:14px;
+  padding:13px 15px;font-size:1rem;font-family:inherit;
+  cursor:pointer;text-align:left;color:var(--fg);font-weight:500;
+  transition:all .15s;min-height:52px;display:flex;align-items:center;
+}
+.qo:active:not(:disabled){transform:scale(.98)}
+.qo.correct{background:#e6fff4;border-color:#10b981;color:#065f46}
+.qo.wrong{background:#fff0f0;border-color:var(--red);color:var(--red)}
+.qfb{margin-top:9px;padding:11px 13px;border-radius:10px;font-size:.9rem;font-weight:500;display:none}
+.qfb.show{display:block}
+.qfb.ok{background:#e6fff4;color:#065f46}
+.qfb.ng{background:#fff0f0;color:var(--red)}
+.score-wrap{
+  background:linear-gradient(135deg,#7c3aed,#a78bfa,#06b6d4);
+  color:#fff;border-radius:var(--radius);padding:26px 20px;
+  text-align:center;margin-top:15px;display:none;
+}
+.score-wrap.show{display:block}
+.sc-num{font-size:3rem;font-weight:900}
+.sc-msg{font-size:1rem;margin-top:7px;opacity:.93}
+.reset-btn{
+  background:var(--accent);color:#fff;border:none;border-radius:50px;
+  padding:15px 36px;font-size:1.05rem;font-family:inherit;font-weight:700;
+  cursor:pointer;display:block;margin:17px auto 0;
+  box-shadow:0 4px 16px rgba(124,58,237,.35);transition:transform .15s;min-height:54px;
+}
+.reset-btn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <span class="hi">🎬</span>
+  <div>
+    <h1>V스토리 쉽게 배우기</h1>
+    <p>사진으로 AI 영상을 뚝딱 만들어 봐요</p>
+  </div>
+</header>
+
+<!-- ══════════ PAGE 1: V스토리란? ══════════ -->
+<div class="page active" id="p1">
+  <div class="prog-bar"><div class="prog-fill" style="width:14%"></div></div>
+
+  <div class="hero">
+    <span class="h-ico">🎬</span>
+    <h2>V스토리가 뭔가요?</h2>
+    <p>사진 몇 장만 올리고 말로 설명하면<br>
+    <strong>AI가 자동으로 영상을 만들어 주는</strong> 무료 서비스예요!</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🌟</span> V스토리의 가장 큰 장점</div>
+    <div class="flow-row">
+      <div class="fl-box"><span class="fl-ico">📸</span>내 사진</div>
+      <div class="fl-arr">→</div>
+      <div class="fl-box"><span class="fl-ico">🤖</span>AI 편집</div>
+      <div class="fl-arr">→</div>
+      <div class="fl-box"><span class="fl-ico">🎥</span>완성 영상</div>
+    </div>
+    <div class="tip" style="margin-top:4px">
+      <span class="tip-i">✨</span>
+      <p><strong>영상 편집을 전혀 몰라도 괜찮아요!</strong><br>
+      사진을 올리고, 원하는 내용을 글로 쓰면 AI가 알아서 멋진 영상을 만들어 줘요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔗</span> Vrew(브루)와의 관계</div>
+    <div class="cmp">
+      <div class="ci" style="background:var(--step-bg);border:2px solid var(--accent)">
+        <span class="cl">💻</span>
+        <div class="cu">Vrew (브루)</div>
+        <div class="cd"><strong>PC용 영상 편집</strong><br>컴퓨터에서 자막·편집 등 전문 작업을 해요</div>
+      </div>
+      <div class="ci" style="background:var(--step-bg);border:2px solid var(--accent2)">
+        <span class="cl">📱</span>
+        <div class="cu">V스토리</div>
+        <div class="cd"><strong>모바일/웹용</strong><br>사진만 올리면 AI가 영상을 뚝딱 만들어요</div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>같은 회사(VoyagerX)가 만들었어요!</strong><br>
+      V스토리는 Vrew의 간편 버전이에요. 스마트폰에서도 웹 브라우저에서도 쓸 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>✨</span> V스토리로 할 수 있는 것들</div>
+    <div class="parts">
+      <div class="pi"><span class="pi-ico">📸</span><div><div class="pi-name">사진 → 영상 변환</div><div class="pi-desc">사진에 움직임을 넣어 동영상으로 바꿔줘요</div></div></div>
+      <div class="pi"><span class="pi-ico">🎵</span><div><div class="pi-name">AI 배경음악</div><div class="pi-desc">영상 분위기에 맞는 음악을 자동으로 넣어요</div></div></div>
+      <div class="pi"><span class="pi-ico">📝</span><div><div class="pi-name">자동 자막</div><div class="pi-desc">내용에 맞는 자막을 AI가 자동으로 만들어요</div></div></div>
+      <div class="pi"><span class="pi-ico">🗣️</span><div><div class="pi-name">AI 목소리</div><div class="pi-desc">내레이션 목소리를 AI로 추가할 수 있어요</div></div></div>
+      <div class="pi"><span class="pi-ico">💬</span><div><div class="pi-name">채팅으로 수정</div><div class="pi-desc">채팅창에 글을 쓰면 AI가 수정해 줘요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🎯</span> 이런 영상을 만들 수 있어요</div>
+    <div class="type-grid">
+      <div class="tg-item"><span class="tg-ico">🏖️</span><div class="tg-name">여행 브이로그</div><div class="tg-desc">여행 사진으로 추억 영상</div></div>
+      <div class="tg-item"><span class="tg-ico">👶</span><div class="tg-name">가족 영상</div><div class="tg-desc">손주 사진으로 성장 기록</div></div>
+      <div class="tg-item"><span class="tg-ico">🎂</span><div class="tg-name">생일 축하</div><div class="tg-desc">생일 사진으로 축하 영상</div></div>
+      <div class="tg-item"><span class="tg-ico">🌸</span><div class="tg-name">일상 기록</div><div class="tg-desc">산책·모임 사진으로 일상 영상</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 2: 시작하기 ══════════ -->
+<div class="page" id="p2">
+  <div class="prog-bar"><div class="prog-fill" style="width:28%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>📲</span> V스토리 접속하기</div>
+    <p style="margin-bottom:12px">V스토리는 앱을 설치하지 않아도, 인터넷 브라우저에서 바로 쓸 수 있어요!</p>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">인터넷(크롬) 앱을 열어요</div><div class="sd">동그란 빨강·노랑·초록·파랑 아이콘이에요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">주소창에 <span class="lbl pur">vstory.io</span> 입력</div><div class="sd">주소창을 누르고 vstory.io 를 입력한 뒤 이동(엔터)을 눌러요</div></div></div>
+      <div class="step grn"><div class="sn grn">🎉</div><div class="sb"><div class="st">V스토리 화면이 열려요!</div><div class="sd">보라색 화면이 나타나면 성공이에요</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>앱을 따로 설치할 수도 있어요!</strong><br>
+      Play 스토어에서 "vStory"를 검색하면 앱으로도 쓸 수 있어요. 하지만 웹으로도 충분해요!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔑</span> 회원가입 / 로그인</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">화면의 <span class="lbl pur">시작하기</span> 버튼 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">구글 계정으로 로그인</div><div class="sd">@gmail.com 이메일과 비밀번호를 입력해요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">로그인 완료!</div><div class="sd">로그인하면 만든 영상이 저장돼요</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>로그인 없이도 체험할 수 있어요!</strong><br>
+      로그인 없이 바로 사용해 볼 수 있지만, 로그인하면 만든 영상을 나중에 다시 볼 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🖥️</span> V스토리 화면 구성</div>
+    <div class="ph-wrap">
+      <div class="ph">
+        <div class="ph-statusbar"><span>9:41</span><span>🔋</span></div>
+        <div class="ph-appbar">
+          <span style="font-size:1rem;color:#7c3aed">●</span>
+          <span class="app-t" style="color:#202124">vStory</span>
+          <span style="font-size:.9rem">👤</span>
+        </div>
+        <div class="ph-body" style="text-align:center;padding:14px 10px">
+          <div style="font-size:1.6rem;margin-bottom:6px">🎬</div>
+          <div style="font-size:.78rem;font-weight:700;margin-bottom:8px;color:#7c3aed">어떤 영상을 만들까요?</div>
+          <div style="display:flex;gap:6px;justify-content:center;margin-bottom:10px">
+            <div style="background:#f3eeff;border-radius:10px;padding:8px 10px;font-size:.65rem;font-weight:700;text-align:center;flex:1">
+              <div style="font-size:1rem;margin-bottom:2px">📹</div>일상 영상
+            </div>
+            <div style="background:#e0f4fd;border-radius:10px;padding:8px 10px;font-size:.65rem;font-weight:700;text-align:center;flex:1">
+              <div style="font-size:1rem;margin-bottom:2px">📢</div>홍보 영상
+            </div>
+          </div>
+          <div style="background:#f5f0ff;border-radius:10px;padding:8px;font-size:.7rem;color:#5f6368;text-align:left">
+            💬 사진을 올리고 원하는 내용을 써주세요...
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="parts" style="margin-top:14px">
+      <div class="pi"><span class="pi-ico">🎬</span><div><div class="pi-name">영상 유형 선택</div><div class="pi-desc">일상 영상, 홍보 영상 등을 고를 수 있어요</div></div></div>
+      <div class="pi"><span class="pi-ico">📎</span><div><div class="pi-name">사진/영상 첨부</div><div class="pi-desc">내 사진이나 동영상을 올리는 곳이에요</div></div></div>
+      <div class="pi"><span class="pi-ico">💬</span><div><div class="pi-name">채팅창</div><div class="pi-desc">원하는 내용을 글로 쓰면 AI가 만들어줘요</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 3: 영상 만들기 ══════════ -->
+<div class="page" id="p3">
+  <div class="prog-bar"><div class="prog-fill" style="width:42%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>📸</span> 사진으로 영상 만들기 — 기본 과정</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">영상 유형 선택하기</div><div class="sd">"일상 영상", "홍보 영상" 등 원하는 유형을 골라요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">사진 올리기 (최소 1장)</div><div class="sd">📎 첨부 버튼을 눌러 갤러리에서 사진을 골라요.<br>여러 장 올릴수록 더 풍성한 영상이 돼요!</div></div></div>
+      <div class="step blu"><div class="sn blu">3</div><div class="sb"><div class="st">원하는 내용 입력하기</div><div class="sd">채팅창에 어떤 영상을 만들고 싶은지 써요<br>예: "여행 추억 영상 만들어줘"</div></div></div>
+      <div class="step"><div class="sn">4</div><div class="sb"><div class="st">전송 버튼(➤) 누르기</div><div class="sd">AI가 영상을 만들기 시작해요. 잠시 기다려요!</div></div></div>
+      <div class="step grn"><div class="sn grn">🎉</div><div class="sb"><div class="st">영상 완성!</div><div class="sd">보통 1~5분 정도 기다리면 완성된 영상이 나타나요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>💬</span> 채팅창에 이렇게 써보세요!</div>
+    <p style="margin-bottom:12px">AI에게 말하듯이 편하게 써주면 돼요. 어려운 용어가 필요 없어요!</p>
+    <div class="chat-wrap">
+      <div class="chat-msg chat-user">여행 사진으로 추억 영상 만들어줘. 자막도 넣어줘!</div>
+      <div class="chat-msg chat-ai">🎬 사진을 분석하고 있어요... 잠시만 기다려 주세요!</div>
+      <div class="chat-msg chat-ai">✅ 영상이 완성되었어요! 확인해 보세요.</div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">📝</span>
+      <p><strong>이런 말도 해볼 수 있어요!</strong><br>
+      "손주 생일 축하 영상 만들어줘"<br>
+      "봄나들이 사진으로 브이로그 만들어줘"<br>
+      "가족 모임 사진을 감동적인 영상으로 만들어줘"</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🎵</span> 음성/음악 옵션 선택하기</div>
+    <p style="margin-bottom:12px">영상에 넣을 소리를 고를 수 있어요.</p>
+    <div class="type-grid">
+      <div class="tg-item"><span class="tg-ico">🎶</span><div class="tg-name">추천 음악</div><div class="tg-desc">AI가 영상에 어울리는 음악을 골라줘요</div></div>
+      <div class="tg-item"><span class="tg-ico">🗣️</span><div class="tg-name">AI 목소리</div><div class="tg-desc">AI가 내레이션을 읽어줘요</div></div>
+      <div class="tg-item"><span class="tg-ico">🎤</span><div class="tg-name">내 목소리</div><div class="tg-desc">직접 녹음한 목소리를 넣을 수 있어요</div></div>
+      <div class="tg-item"><span class="tg-ico">🔇</span><div class="tg-name">소리 없음</div><div class="tg-desc">음악이나 목소리 없이 만들어요</div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">⭐</span>
+      <p><strong>처음에는 "추천 음악"을 선택하세요!</strong><br>
+      AI가 영상 분위기에 맞는 음악을 자동으로 골라줘서 가장 쉬워요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📐</span> 화면 비율 선택하기</div>
+    <div class="cmp">
+      <div class="ci good">
+        <span class="cl">📱</span>
+        <div class="cu">세로형 (9:16)</div>
+        <div class="cd">스마트폰에서 보기 좋아요<br><strong>기본값 — 추천!</strong></div>
+      </div>
+      <div class="ci" style="background:var(--step-bg);border:2px solid var(--accent2)">
+        <span class="cl">🖥️</span>
+        <div class="cu">가로형 (16:9)</div>
+        <div class="cd">TV나 컴퓨터에서 보기 좋아요</div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>세로 사진은 세로 영상으로, 가로 사진은 가로 영상으로!</strong><br>
+      사진 방향과 영상 비율을 맞추면 더 보기 좋은 결과가 나와요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 4: 편집/수정 ══════════ -->
+<div class="page" id="p4">
+  <div class="prog-bar"><div class="prog-fill" style="width:57%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>💬</span> 채팅으로 영상 수정하기</div>
+    <p style="margin-bottom:12px">영상이 마음에 들지 않으면 채팅으로 수정을 요청할 수 있어요!</p>
+    <div class="chat-wrap">
+      <div class="chat-msg chat-user">3번째 사진의 움직임을 더 느리게 해줘</div>
+      <div class="chat-msg chat-ai">✅ 3번 사진의 모션을 느리게 수정했어요!</div>
+    </div>
+    <div class="chat-wrap" style="margin-top:4px">
+      <div class="chat-msg chat-user">배경음악을 좀 더 밝은 느낌으로 바꿔줘</div>
+      <div class="chat-msg chat-ai">🎵 밝은 분위기의 BGM으로 교체했어요!</div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">⭐</span>
+      <p><strong>한 번에 하나씩 요청하면 더 정확해요!</strong><br>
+      "자막 바꾸고 음악도 바꾸고 속도도 바꿔줘" 보다는<br>하나씩 요청하는 것이 더 좋은 결과를 만들어요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📝</span> 자막 수정하기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">자막을 직접 눌러서 수정</div><div class="sd">영상 위의 자막을 클릭하면 위치와 크기를 바꿀 수 있어요</div></div></div>
+      <div class="step blu"><div class="sn blu">2</div><div class="sb"><div class="st">채팅으로 자막 내용 변경</div><div class="sd">예: "자막을 한국어로 바꿔줘" 또는 "자막을 없애줘"</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔄</span> 이런 수정을 할 수 있어요!</div>
+    <div class="parts">
+      <div class="pi"><span class="pi-ico">🏃</span><div><div class="pi-name">사진 움직임 변경</div><div class="pi-desc">"2번 사진을 좌우로 움직여줘"</div></div></div>
+      <div class="pi"><span class="pi-ico">🎵</span><div><div class="pi-name">배경음악 변경</div><div class="pi-desc">"음악을 잔잔한 느낌으로 바꿔줘"</div></div></div>
+      <div class="pi"><span class="pi-ico">📝</span><div><div class="pi-name">자막 수정</div><div class="pi-desc">"자막을 더 크게 해줘"</div></div></div>
+      <div class="pi"><span class="pi-ico">⏱️</span><div><div class="pi-name">속도 조절</div><div class="pi-desc">"전체 영상을 좀 더 느리게 해줘"</div></div></div>
+      <div class="pi"><span class="pi-ico">🖼️</span><div><div class="pi-name">사진 순서 변경</div><div class="pi-desc">"5번 사진을 맨 앞으로 옮겨줘"</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🎥</span> 모든 사진을 움직이게 하려면?</div>
+    <div class="warn" style="margin-bottom:12px">
+      <span class="wi">⚠️</span>
+      <div class="wb">
+        <strong>AI가 일부 사진만 움직이게 할 수 있어요!</strong>
+        <p>기본 설정에서는 AI가 판단하여 일부 사진만 동영상으로 변환해요. 나머지는 슬라이드쇼처럼 보일 수 있어요.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">채팅에 "모든 사진을 동영상으로 변환해줘" 라고 써요</div><div class="sd">이렇게 요청하면 모든 사진에 움직임이 추가돼요!</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 5: 저장/공유 ══════════ -->
+<div class="page" id="p5">
+  <div class="prog-bar"><div class="prog-fill" style="width:71%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>⬇️</span> 완성된 영상 저장하기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">영상이 마음에 들면 확인!</div><div class="sd">재생 버튼(▶)을 눌러 영상을 처음부터 끝까지 봐요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st"><span class="lbl pur">⬇️ 다운로드</span> 버튼 클릭</div><div class="sd">화면 아래쪽 또는 오른쪽 위에 있어요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">내 폰/컴퓨터에 저장 완료!</div><div class="sd">갤러리 또는 다운로드 폴더에서 영상을 확인할 수 있어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📤</span> 영상 공유하기</div>
+    <div class="flow-row">
+      <div class="fl-box"><span class="fl-ico">🎥</span>완성 영상</div>
+      <div class="fl-arr">→</div>
+      <div class="fl-box"><span class="fl-ico">💬</span>카카오톡</div>
+      <div class="fl-arr">→</div>
+      <div class="fl-box"><span class="fl-ico">👨‍👩‍👧</span>가족·친구</div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">저장된 영상을 갤러리에서 열어요</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st"><span class="lbl pur">📤 공유</span> 버튼 클릭</div><div class="sd">공유 아이콘(위쪽 화살표)을 눌러요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">카카오톡 선택 후 보내기</div><div class="sd">가족이나 친구를 선택해서 보내면 돼요!</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>유튜브에 올릴 수도 있어요!</strong><br>
+      유튜브 앱에서 "+" 버튼 → 동영상 업로드로 V스토리 영상을 올릴 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📂</span> 만든 영상 다시 보기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">V스토리 사이트에 로그인</div><div class="sd">vstory.io 접속 후 로그인해요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">이전에 만든 프로젝트 목록이 보여요</div><div class="sd">원하는 영상을 클릭하면 다시 볼 수 있고, 추가 수정도 가능해요!</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 6: 주의사항/꿀팁 ══════════ -->
+<div class="page" id="p6">
+  <div class="prog-bar"><div class="prog-fill" style="width:85%"></div></div>
+
+  <div class="warn danger">
+    <span class="wi">🚨</span>
+    <div class="wb">
+      <strong>이것만은 꼭 기억해 주세요!</strong>
+      <p>V스토리를 편하고 안전하게 쓰려면 꼭 알아야 해요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📶</span> 인터넷 연결 필수!</div>
+    <div class="cmp">
+      <div class="ci good">
+        <span class="cl">📶</span>
+        <div class="cu">와이파이 사용</div>
+        <div class="cd">영상 만들기·다운로드 시 데이터 요금 걱정 없어요</div>
+      </div>
+      <div class="ci bad">
+        <span class="cl">📡</span>
+        <div class="cu">데이터 사용</div>
+        <div class="cd">영상은 용량이 크니까 데이터 요금 주의!</div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>집에서 와이파이 연결 후 사용하세요!</strong><br>
+      영상 만들기와 다운로드 모두 데이터를 많이 쓰니, 와이파이에서 하는 게 안전해요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📸</span> 좋은 사진을 올리면 좋은 영상이 나와요!</div>
+    <div class="cmp">
+      <div class="ci good">
+        <span class="cl">👍</span>
+        <div class="cu">좋은 사진</div>
+        <div class="cd">밝고 선명한 사진<br>흔들림 없는 사진</div>
+      </div>
+      <div class="ci bad">
+        <span class="cl">👎</span>
+        <div class="cu">안 좋은 사진</div>
+        <div class="cd">흐릿하고 어두운 사진<br>너무 작은 사진</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">세로 사진은 세로 영상으로 만들어요</div><div class="sd">사진 방향과 영상 비율을 맞추면 훨씬 보기 좋아요!</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">사진을 5~10장 정도 올리면 가장 좋아요</div><div class="sd">너무 적으면 영상이 짧고, 너무 많으면 시간이 오래 걸려요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>⏱️</span> 영상 길이와 시간</div>
+    <div class="parts">
+      <div class="pi"><span class="pi-ico">⏳</span><div><div class="pi-name">만드는 데 1~5분</div><div class="pi-desc">사진 수와 영상 길이에 따라 시간이 달라져요</div></div></div>
+      <div class="pi"><span class="pi-ico">🎬</span><div><div class="pi-name">영상 길이는 약 1~3분</div><div class="pi-desc">사진 10장이면 약 1~2분 정도 영상이 돼요</div></div></div>
+    </div>
+    <div class="warn" style="margin-top:12px">
+      <span class="wi">⚠️</span>
+      <div class="wb">
+        <strong>영상을 만드는 동안 앱을 끄지 마세요!</strong>
+        <p>AI가 영상을 만드는 중에 화면을 닫으면 처음부터 다시 해야 할 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔒</span> 개인정보 주의</div>
+    <div class="steps">
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">주민등록증·통장 사진은 올리지 마세요!</div><div class="sd">개인정보가 담긴 사진은 인터넷에 올리면 위험해요</div></div></div>
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">다른 사람 사진은 허락을 받으세요</div><div class="sd">다른 분의 사진을 영상으로 만들어 공유하려면 꼭 동의를 받아야 해요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">가족·풍경·음식 사진은 자유롭게!</div><div class="sd">내 사진, 가족 사진, 풍경·음식 사진은 걱정 없이 올려도 돼요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>💰</span> 요금 안내</div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>기본 사용은 무료예요!</strong><br>
+      무료로 영상을 만들어 볼 수 있어요. 더 많은 기능이나 더 긴 영상이 필요하면 유료 플랜을 선택할 수 있어요. 최신 요금은 vstory.io에서 확인해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 7: 연습문제 ══════════ -->
+<div class="page" id="p7">
+  <div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div>
+
+  <div class="card" style="text-align:center">
+    <div style="font-size:2.5rem;margin-bottom:8px">✏️</div>
+    <div style="font-weight:900;font-size:1.2rem;margin-bottom:5px">오늘 배운 내용 확인!</div>
+    <div style="color:var(--fg2);font-size:.9rem">총 5문제 — 답을 누르면 바로 확인돼요</div>
+  </div>
+
+  <div class="qcard" id="q1">
+    <div class="qn">문제 1 / 5</div>
+    <div class="qq">🎬 V스토리는 어떤 서비스인가요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q1',false)">① 사진을 보정하는 앱이에요</button>
+      <button class="qo" onclick="ans(this,'q1',true)">② 사진을 올리면 AI가 자동으로 영상을 만들어 주는 서비스예요</button>
+      <button class="qo" onclick="ans(this,'q1',false)">③ 영상 통화를 하는 앱이에요</button>
+      <button class="qo" onclick="ans(this,'q1',false)">④ 사진을 인쇄해 주는 서비스예요</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+
+  <div class="qcard" id="q2">
+    <div class="qn">문제 2 / 5</div>
+    <div class="qq">📲 V스토리에 접속하려면 어디로 가야 하나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q2',false)">① 카카오톡을 열어요</button>
+      <button class="qo" onclick="ans(this,'q2',false)">② 전화 앱을 열어요</button>
+      <button class="qo" onclick="ans(this,'q2',true)">③ 인터넷 브라우저에서 vstory.io에 접속해요</button>
+      <button class="qo" onclick="ans(this,'q2',false)">④ 카메라 앱을 열어요</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+
+  <div class="qcard" id="q3">
+    <div class="qn">문제 3 / 5</div>
+    <div class="qq">💬 V스토리에서 영상을 수정하고 싶을 때 어떻게 하나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q3',false)">① 처음부터 다시 만들어야 해요</button>
+      <button class="qo" onclick="ans(this,'q3',true)">② 채팅창에 수정하고 싶은 내용을 글로 써요</button>
+      <button class="qo" onclick="ans(this,'q3',false)">③ 고객센터에 전화해요</button>
+      <button class="qo" onclick="ans(this,'q3',false)">④ 수정은 불가능해요</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+
+  <div class="qcard" id="q4">
+    <div class="qn">문제 4 / 5</div>
+    <div class="qq">📶 V스토리로 영상을 만들 때 어떤 환경이 좋나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q4',true)">① 와이파이에 연결된 상태에서 사용해요</button>
+      <button class="qo" onclick="ans(this,'q4',false)">② 비행기 모드에서 사용해요</button>
+      <button class="qo" onclick="ans(this,'q4',false)">③ 인터넷이 없어도 돼요</button>
+      <button class="qo" onclick="ans(this,'q4',false)">④ 데이터로 사용하는 게 더 빨라요</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+
+  <div class="qcard" id="q5">
+    <div class="qn">문제 5 / 5</div>
+    <div class="qq">📸 V스토리에 올리면 안 되는 사진은 무엇인가요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q5',false)">① 꽃 사진</button>
+      <button class="qo" onclick="ans(this,'q5',false)">② 여행 사진</button>
+      <button class="qo" onclick="ans(this,'q5',true)">③ 주민등록증, 통장 등 개인정보가 있는 사진</button>
+      <button class="qo" onclick="ans(this,'q5',false)">④ 음식 사진</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+
+  <div class="score-wrap" id="scoreWrap">
+    <div class="sc-num" id="scNum">0 / 5</div>
+    <div class="sc-msg" id="scMsg"></div>
+  </div>
+  <button class="reset-btn" onclick="resetQ()">🔄 다시 풀기</button>
+</div>
+
+<!-- ══ BOTTOM BAR ══ -->
+<nav class="bottom-bar">
+  <button class="bb-btn active" onclick="goPage(1,this)"><span class="bb-ico">🎬</span><span class="bb-lbl">V스토리란?</span></button>
+  <button class="bb-btn" onclick="goPage(2,this)"><span class="bb-ico">🚀</span><span class="bb-lbl">시작하기</span></button>
+  <button class="bb-btn" onclick="goPage(3,this)"><span class="bb-ico">📸</span><span class="bb-lbl">영상만들기</span></button>
+  <button class="bb-btn" onclick="goPage(4,this)"><span class="bb-ico">✏️</span><span class="bb-lbl">편집/수정</span></button>
+  <button class="bb-btn" onclick="goPage(5,this)"><span class="bb-ico">📤</span><span class="bb-lbl">저장/공유</span></button>
+  <button class="bb-btn" onclick="goPage(6,this)"><span class="bb-ico">⚠️</span><span class="bb-lbl">주의사항</span></button>
+  <button class="bb-btn" onclick="goPage(7,this)"><span class="bb-ico">✏️</span><span class="bb-lbl">연습문제</span></button>
+</nav>
+
+<script>
+function goPage(n, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bb-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('p' + n).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const EXP = {
+  q1:{ok:'🎉 정답! V스토리는 사진을 올리면 AI가 자동으로 멋진 영상을 만들어 주는 서비스예요.',ng:'아쉬워요. V스토리는 사진을 올리고 원하는 내용을 쓰면 AI가 자동으로 영상을 만들어 줘요!'},
+  q2:{ok:'🎉 정답! 인터넷 브라우저에서 vstory.io에 접속하면 바로 쓸 수 있어요.',ng:'아쉬워요. V스토리는 인터넷 브라우저(크롬 등)에서 vstory.io 주소로 접속하면 돼요!'},
+  q3:{ok:'🎉 정답! 채팅창에 원하는 수정 사항을 글로 쓰면 AI가 알아서 수정해 줘요.',ng:'아쉬워요. V스토리에서는 채팅창에 "음악을 바꿔줘", "자막을 넣어줘" 같이 쓰면 AI가 수정해 줘요!'},
+  q4:{ok:'🎉 정답! 영상을 만들고 다운로드할 때 데이터가 많이 쓰이니까 와이파이에서 사용하는 게 좋아요.',ng:'아쉬워요. V스토리는 인터넷이 꼭 필요하고, 데이터 요금 걱정 없으려면 와이파이에서 사용하세요!'},
+  q5:{ok:'🎉 정답! 주민등록증, 통장 등 개인정보가 있는 사진은 절대 올리면 안 돼요!',ng:'아쉬워요. 주민등록증, 통장, 카드 사진 등 개인정보가 있는 사진은 인터넷에 올리면 위험해요!'}
+};
+let answered = {}, score = 0;
+
+function ans(btn, qid, correct) {
+  if (answered[qid]) return;
+  answered[qid] = true;
+  const opts = btn.closest('.qcard').querySelectorAll('.qo');
+  opts.forEach(o => o.disabled = true);
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) opts.forEach(o => { if (o.getAttribute('onclick')?.includes('true')) o.classList.add('correct'); });
+  const fb = document.getElementById(qid + '-fb');
+  fb.textContent = correct ? EXP[qid].ok : EXP[qid].ng;
+  fb.className = 'qfb show ' + (correct ? 'ok' : 'ng');
+  if (correct) score++;
+  if (Object.keys(answered).length === 5) showScore();
+}
+
+function showScore() {
+  const msgs = ['다시 한 번 복습해요! 💪','조금 더 연습해요 😊','잘 하셨어요! 👍','아주 잘 하셨어요! 👏','완벽해요! 훌륭하세요! 🎉🎉'];
+  document.getElementById('scNum').textContent = score + ' / 5';
+  document.getElementById('scMsg').textContent = msgs[score];
+  document.getElementById('scoreWrap').classList.add('show');
+}
+
+function resetQ() {
+  answered = {}; score = 0;
+  ['q1','q2','q3','q4','q5'].forEach(qid => {
+    document.getElementById(qid).querySelectorAll('.qo').forEach(o => { o.disabled = false; o.classList.remove('correct','wrong'); });
+    const fb = document.getElementById(qid + '-fb');
+    fb.className = 'qfb'; fb.textContent = '';
+  });
+  document.getElementById('scoreWrap').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

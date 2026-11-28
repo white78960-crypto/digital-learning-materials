@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>구글 포토 쉽게 배우기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root {
+  --bg: #fff8f0;
+  --card: #ffffff;
+  --fg: #1f1f1f;
+  --fg2: #5f6368;
+  --accent: #ea4335;
+  --accent2: #fbbc04;
+  --accent3: #34a853;
+  --accent4: #4285f4;
+  --warn: #e67700;
+  --red: #ea4335;
+  --border: #fce4d6;
+  --tab-bar: #ffffff;
+  --step-bg: #fff3f0;
+  --shadow: 0 2px 16px rgba(234,67,53,.1);
+  --radius: 20px;
+  --bottom-h: 72px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#1a0f0a;--card:#221510;--fg:#fce8e6;--fg2:#c4a09a;
+    --accent:#ff7066;--accent2:#fdd663;--accent3:#57bb8a;--accent4:#669df6;
+    --warn:#ffa94d;--red:#ff7066;--border:#3d1a14;
+    --tab-bar:#221510;--step-bg:#2d1510;
+    --shadow:0 2px 16px rgba(0,0,0,.45);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#1a0f0a;--card:#221510;--fg:#fce8e6;--fg2:#c4a09a;
+  --accent:#ff7066;--accent2:#fdd663;--accent3:#57bb8a;--accent4:#669df6;
+  --warn:#ffa94d;--red:#ff7066;--border:#3d1a14;
+  --tab-bar:#221510;--step-bg:#2d1510;
+  --shadow:0 2px 16px rgba(0,0,0,.45);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--bg);color:var(--fg);
+  font-size:18px;line-height:1.65;
+  padding-bottom:calc(var(--bottom-h) + env(safe-area-inset-bottom,0px) + 16px);
+  overflow-x:hidden;
+}
+
+/* ══ HEADER ══ */
+.top-header{
+  background:linear-gradient(135deg,#ea4335 0%,#fbbc04 50%,#34a853 100%);
+  color:#fff;padding:20px 20px 18px;
+  display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 12px rgba(234,67,53,.35);
+}
+.top-header .hi{font-size:2.2rem}
+.top-header h1{font-size:1.25rem;font-weight:900;line-height:1.2}
+.top-header p{font-size:.82rem;opacity:.92;margin-top:2px}
+
+/* ══ BOTTOM NAV ══ */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  height:calc(var(--bottom-h) + env(safe-area-inset-bottom,0px));
+  background:var(--tab-bar);border-top:1.5px solid var(--border);
+  display:flex;align-items:flex-start;padding-top:6px;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.08);
+  overflow-x:auto;scrollbar-width:none;
+}
+.bottom-bar::-webkit-scrollbar{display:none}
+.bb-btn{
+  flex:0 0 auto;min-width:60px;background:none;border:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 8px;cursor:pointer;
+  color:var(--fg2);font-family:inherit;transition:color .2s;min-height:52px;
+}
+.bb-btn.active{color:var(--accent)}
+.bb-ico{font-size:1.4rem;line-height:1}
+.bb-lbl{font-size:.62rem;font-weight:700;white-space:nowrap}
+.bb-btn.active .bb-ico{transform:scale(1.15)}
+
+/* ══ PAGE ══ */
+.page{display:none;padding:14px 14px 0}
+.page.active{display:block}
+
+/* ══ PROGRESS ══ */
+.prog-bar{height:3px;background:var(--border);margin-bottom:14px;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;transition:width .3s;
+  background:linear-gradient(90deg,#ea4335,#fbbc04,#34a853,#4285f4)}
+
+/* ══ HERO ══ */
+.hero{
+  border-radius:var(--radius);padding:24px 20px;margin-bottom:14px;text-align:center;
+  background:linear-gradient(135deg,#ea4335 0%,#fbbc04 50%,#34a853 100%);color:#fff;
+}
+.hero .h-ico{font-size:3.5rem;display:block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h2{font-size:1.3rem;font-weight:900;margin:10px 0 6px}
+.hero p{font-size:.9rem;opacity:.93}
+
+/* ══ CARD ══ */
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px 18px;margin-bottom:14px;
+  border:1.5px solid var(--border);
+}
+.section-title{
+  font-size:1.1rem;font-weight:900;color:var(--accent);
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+
+/* ══ STEPS ══ */
+.steps{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+.step{
+  display:flex;gap:13px;align-items:flex-start;
+  background:var(--step-bg);border-radius:14px;padding:13px 15px;
+  border-left:5px solid var(--accent);
+}
+.step.grn{border-left-color:var(--accent3)}
+.step.blu{border-left-color:var(--accent4)}
+.step.yel{border-left-color:var(--accent2)}
+.step.red{border-left-color:var(--red)}
+.sn{
+  background:var(--accent);color:#fff;
+  min-width:33px;height:33px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:.95rem;flex-shrink:0;
+}
+.sn.grn{background:var(--accent3)} .sn.blu{background:var(--accent4)}
+.sn.yel{background:var(--accent2);color:#333} .sn.red{background:var(--red)}
+.sb{flex:1;min-width:0}
+.st{font-weight:700;font-size:1rem}
+.sd{color:var(--fg2);font-size:.87rem;margin-top:3px}
+
+/* ══ TIP ══ */
+.tip{
+  background:var(--step-bg);border-radius:14px;padding:13px 15px;margin:12px 0;
+  display:flex;gap:10px;align-items:flex-start;
+  border-left:5px solid var(--accent3);
+}
+.tip-i{font-size:1.3rem;flex-shrink:0}
+.tip p{font-size:.9rem;color:var(--fg2)}
+.tip strong{color:var(--fg)}
+
+/* ══ WARN ══ */
+.warn{
+  background:#fff9e6;border:2px solid var(--warn);border-radius:14px;
+  padding:13px 15px;margin-bottom:13px;display:flex;gap:10px;align-items:flex-start;
+}
+.warn.danger{background:#fff0f0;border-color:var(--red)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .warn{background:rgba(255,165,0,.1)}
+  :root:not([data-theme="light"]) .warn.danger{background:rgba(234,67,53,.1)}
+}
+:root[data-theme="dark"] .warn{background:rgba(255,165,0,.1)}
+:root[data-theme="dark"] .warn.danger{background:rgba(234,67,53,.1)}
+.wi{font-size:1.5rem;flex-shrink:0}
+.wb strong{display:block;font-weight:700;font-size:.98rem;color:var(--warn);margin-bottom:3px}
+.warn.danger .wb strong{color:var(--red)}
+.wb p{font-size:.87rem;color:var(--fg2)}
+
+/* ══ PHONE MOCKUP ══ */
+.ph-wrap{display:flex;justify-content:center;margin:14px 0}
+.ph{
+  width:255px;background:var(--card);border-radius:28px;
+  border:3px solid var(--border);overflow:hidden;box-shadow:var(--shadow);
+}
+.ph-statusbar{
+  background:var(--fg);padding:6px 14px 5px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.7rem;color:#fff;font-weight:700;
+}
+.ph-appbar{
+  background:#fff;padding:9px 12px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid #f0f0f0;
+}
+.ph-appbar .app-t{font-size:.85rem;font-weight:700;color:#202124;flex:1}
+.ph-body{padding:10px;background:var(--card);min-height:160px}
+
+/* ══ PHOTO GRID ══ */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:4px 0}
+.pg-cell{
+  aspect-ratio:1;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  animation:pfade .4s ease both;
+}
+.pg-cell:nth-child(1){background:#fce8e6;animation-delay:.05s}
+.pg-cell:nth-child(2){background:#e8f0fe;animation-delay:.1s}
+.pg-cell:nth-child(3){background:#e6f4ea;animation-delay:.15s}
+.pg-cell:nth-child(4){background:#fef9e7;animation-delay:.2s}
+.pg-cell:nth-child(5){background:#f3e8fd;animation-delay:.25s}
+.pg-cell:nth-child(6){background:#fce8e6;animation-delay:.3s}
+.pg-cell:nth-child(7){background:#e8f0fe;animation-delay:.35s}
+.pg-cell:nth-child(8){background:#e6f4ea;animation-delay:.4s}
+.pg-cell:nth-child(9){background:#fef9e7;animation-delay:.45s}
+@keyframes pfade{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+
+/* ══ ALBUM GRID ══ */
+.album-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.al-item{
+  background:var(--step-bg);border-radius:14px;padding:14px 12px;
+  text-align:center;border:1.5px solid var(--border);
+  transition:transform .15s;
+}
+.al-item:active{transform:scale(.97)}
+.al-ico{font-size:2rem;display:block;margin-bottom:6px}
+.al-name{font-size:.9rem;font-weight:700}
+.al-cnt{font-size:.75rem;color:var(--fg2);margin-top:3px}
+
+/* ══ COMPARE ══ */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ci{border-radius:14px;padding:14px 12px;text-align:center}
+.ci.good{background:#e6fff4;border:2px solid #34a853}
+.ci.bad{background:#fff0f0;border:2px solid var(--red)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ci.good{background:rgba(52,168,83,.14)}
+  :root:not([data-theme="light"]) .ci.bad{background:rgba(234,67,53,.1)}
+}
+:root[data-theme="dark"] .ci.good{background:rgba(52,168,83,.14)}
+:root[data-theme="dark"] .ci.bad{background:rgba(234,67,53,.1)}
+.ci .cl{font-size:1.3rem;display:block;margin-bottom:4px}
+.ci .cu{font-size:.88rem;font-weight:700}
+.ci .cd{font-size:.74rem;color:var(--fg2);margin-top:4px}
+
+/* ══ LABEL ══ */
+.lbl{display:inline-block;border-radius:50px;padding:3px 10px;font-size:.77rem;font-weight:700;margin:0 2px}
+.lbl.red{background:var(--accent);color:#fff}
+.lbl.blu{background:var(--accent4);color:#fff}
+.lbl.grn{background:var(--accent3);color:#fff}
+.lbl.yel{background:var(--accent2);color:#333}
+
+/* ══ PARTS ══ */
+.parts{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pi{background:var(--step-bg);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;border:1.5px solid var(--border)}
+.pi-ico{font-size:1.6rem;flex-shrink:0}
+.pi-name{font-weight:700;font-size:.97rem}
+.pi-desc{font-size:.82rem;color:var(--fg2);margin-top:2px}
+
+/* ══ BACKUP ANIM ══ */
+.backup-anim{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:16px 0;flex-wrap:wrap;
+}
+.ba-phone{
+  background:var(--step-bg);border-radius:16px;padding:14px 18px;
+  text-align:center;font-size:2rem;border:2px solid var(--border);
+}
+.ba-arrow{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:var(--accent);font-weight:700;font-size:.85rem;
+}
+.ba-arr-ico{font-size:1.6rem;animation:uparr 1.4s ease-in-out infinite}
+@keyframes uparr{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-6px);opacity:1}}
+.ba-cloud{
+  background:linear-gradient(135deg,#ea4335,#fbbc04,#34a853);
+  border-radius:16px;padding:14px 18px;
+  text-align:center;font-size:2rem;color:#fff;
+}
+
+/* ══ EDIT TOOLS ══ */
+.edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.et-item{
+  background:var(--step-bg);border-radius:14px;padding:14px 12px;
+  text-align:center;border:1.5px solid var(--border);
+}
+.et-ico{font-size:1.8rem;display:block;margin-bottom:6px}
+.et-name{font-size:.88rem;font-weight:700}
+.et-desc{font-size:.75rem;color:var(--fg2);margin-top:3px}
+
+/* ══ BEFORE/AFTER ══ */
+.ba-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ba-box{border-radius:14px;overflow:hidden;border:2px solid var(--border)}
+.ba-label{
+  text-align:center;padding:6px;font-size:.82rem;font-weight:700;
+  background:var(--step-bg);
+}
+.ba-img{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;position:relative;overflow:hidden;
+}
+.ba-img.before{background:#d0cfc8;filter:grayscale(60%) contrast(0.8)}
+.ba-img.after{background:linear-gradient(135deg,#ffe6b8,#ffd6cc,#d4f8e8)}
+
+/* ══ SHARE ANIM ══ */
+.share-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;margin:14px 0;flex-wrap:wrap;
+}
+.sh-box{
+  background:var(--step-bg);border-radius:14px;
+  padding:12px 14px;text-align:center;
+  font-size:.82rem;font-weight:700;border:1.5px solid var(--border);
+}
+.sh-ico{font-size:1.6rem;display:block;margin-bottom:4px}
+.sh-arr{font-size:1.4rem;color:var(--accent);animation:sha 1.5s ease-in-out infinite}
+@keyframes sha{0%,100%{transform:translateX(0);opacity:.6}50%{transform:translateX(5px);opacity:1}}
+
+/* ══ MEMORY CARD ══ */
+.memory-card{
+  border-radius:16px;overflow:hidden;
+  border:2px solid var(--border);margin:12px 0;
+}
+.mc-top{
+  background:linear-gradient(135deg,#4285f4,#34a853);
+  padding:14px 16px;color:#fff;
+}
+.mc-title{font-size:1rem;font-weight:700}
+.mc-date{font-size:.78rem;opacity:.88;margin-top:2px}
+.mc-photos{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  background:#000;padding:2px;
+}
+.mc-p{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.mc-p:nth-child(1){background:#fce8e6}
+.mc-p:nth-child(2){background:#e8f0fe}
+.mc-p:nth-child(3){background:#e6f4ea}
+
+/* ══ STORAGE METER ══ */
+.storage-box{
+  background:var(--step-bg);border-radius:14px;padding:15px 17px;margin:12px 0;
+  border:1.5px solid var(--border);
+}
+.st-label{font-size:.87rem;color:var(--fg2);margin-bottom:7px;font-weight:700}
+.st-bar-wrap{background:var(--border);border-radius:50px;height:14px;overflow:hidden;margin-bottom:7px}
+.st-bar-p{height:100%;border-radius:50px;background:linear-gradient(90deg,#ea4335,#fbbc04,#34a853);width:0;transition:width 1s .6s}
+.st-info{display:flex;justify-content:space-between;font-size:.8rem;color:var(--fg2)}
+
+/* ══ QUIZ ══ */
+.qcard{background:var(--card);border-radius:var(--radius);padding:19px 17px;margin-bottom:13px;border:1.5px solid var(--border);box-shadow:var(--shadow)}
+.qn{font-size:.85rem;color:var(--accent);font-weight:700;margin-bottom:7px}
+.qq{font-size:1.05rem;font-weight:700;margin-bottom:13px;line-height:1.5}
+.qopts{display:flex;flex-direction:column;gap:9px}
+.qo{
+  background:var(--step-bg);border:2px solid var(--border);border-radius:14px;
+  padding:13px 15px;font-size:1rem;font-family:inherit;
+  cursor:pointer;text-align:left;color:var(--fg);font-weight:500;
+  transition:all .15s;min-height:52px;display:flex;align-items:center;
+}
+.qo:active:not(:disabled){transform:scale(.98)}
+.qo.correct{background:#e6fff4;border-color:#34a853;color:#0a6b4e}
+.qo.wrong{background:#fff0f0;border-color:var(--red);color:var(--red)}
+.qfb{margin-top:9px;padding:11px 13px;border-radius:10px;font-size:.9rem;font-weight:500;display:none}
+.qfb.show{display:block}
+.qfb.ok{background:#e6fff4;color:#0a6b4e}
+.qfb.ng{background:#fff0f0;color:var(--red)}
+.score-wrap{
+  background:linear-gradient(135deg,#ea4335,#fbbc04,#34a853);
+  color:#fff;border-radius:var(--radius);padding:26px 20px;
+  text-align:center;margin-top:15px;display:none;
+}
+.score-wrap.show{display:block}
+.sc-num{font-size:3rem;font-weight:900}
+.sc-msg{font-size:1rem;margin-top:7px;opacity:.93}
+.reset-btn{
+  background:var(--accent);color:#fff;border:none;border-radius:50px;
+  padding:15px 36px;font-size:1.05rem;font-family:inherit;font-weight:700;
+  cursor:pointer;display:block;margin:17px auto 0;
+  box-shadow:0 4px 16px rgba(234,67,53,.35);transition:transform .15s;min-height:54px;
+}
+.reset-btn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <span class="hi">📸</span>
+  <div>
+    <h1>구글 포토 쉽게 배우기</h1>
+    <p>스마트폰 사진을 안전하게 보관하고 가족과 나눠요</p>
+  </div>
+</header>
+
+<!-- ══════════ PAGE 1: 구글 포토란? ══════════ -->
+<div class="page active" id="p1">
+  <div class="prog-bar"><div class="prog-fill" style="width:13%"></div></div>
+
+  <div class="hero">
+    <span class="h-ico">📸</span>
+    <h2>구글 포토가 뭔가요?</h2>
+    <p>스마트폰의 사진·동영상을 <strong>자동으로 백업</strong>하고<br>
+    언제 어디서든 볼 수 있게 해주는 무료 앱이에요!</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🌟</span> 구글 포토의 가장 큰 장점</div>
+    <div class="backup-anim">
+      <div class="ba-phone">📱<div style="font-size:.75rem;margin-top:4px;font-weight:700">내 스마트폰</div></div>
+      <div class="ba-arrow">
+        <span class="ba-arr-ico">⬆️</span>
+        <span>자동 백업</span>
+      </div>
+      <div class="ba-cloud">☁️<div style="font-size:.75rem;margin-top:4px;font-weight:700">구글 포토</div></div>
+    </div>
+    <div class="tip" style="margin-top:4px">
+      <span class="tip-i">🛡️</span>
+      <p><strong>폰이 망가지거나 분실해도 사진이 사라지지 않아요!</strong><br>
+      구글 포토에 백업되어 있으면 새 폰에서도 모든 사진을 그대로 볼 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>✨</span> 구글 포토로 할 수 있는 것들</div>
+    <div class="parts">
+      <div class="pi"><span class="pi-ico">🔄</span><div><div class="pi-name">자동 백업</div><div class="pi-desc">와이파이 연결 시 사진이 자동으로 저장돼요</div></div></div>
+      <div class="pi"><span class="pi-ico">🔍</span><div><div class="pi-name">스마트 검색</div><div class="pi-desc">"꽃", "강아지", "여행" 등으로 사진을 찾을 수 있어요</div></div></div>
+      <div class="pi"><span class="pi-ico">📅</span><div><div class="pi-name">추억 되돌아보기</div><div class="pi-desc">1년 전 오늘 찍은 사진을 자동으로 보여줘요</div></div></div>
+      <div class="pi"><span class="pi-ico">👨‍👩‍👧</span><div><div class="pi-name">가족 공유</div><div class="pi-desc">사진을 가족과 쉽게 나눌 수 있어요</div></div></div>
+      <div class="pi"><span class="pi-ico">✏️</span><div><div class="pi-name">사진 편집</div><div class="pi-desc">밝기 조절, 보정 등 간단하게 꾸밀 수 있어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🆚</span> 구글 포토 vs 구글 드라이브 차이</div>
+    <div class="cmp">
+      <div class="ci good">
+        <span class="cl">📸</span>
+        <div class="cu">구글 포토</div>
+        <div class="cd"><strong>사진·동영상 전용</strong><br>자동 백업, 얼굴 인식, 추억 기능이 있어요</div>
+      </div>
+      <div class="ci" style="background:var(--step-bg);border-color:var(--accent4)">
+        <span class="cl">☁️</span>
+        <div class="cu">구글 드라이브</div>
+        <div class="cd"><strong>모든 파일 보관</strong><br>문서·PDF·음악 등 모든 종류를 저장해요</div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>사진은 구글 포토, 문서는 구글 드라이브!</strong><br>
+      둘 다 같은 구글 계정으로 쓰고, 용량도 합쳐서 15GB예요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 2: 시작하기 ══════════ -->
+<div class="page" id="p2">
+  <div class="prog-bar"><div class="prog-fill" style="width:26%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>📲</span> 앱 설치하기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">Play 스토어(▶) 앱을 열어요</div><div class="sd">색깔 삼각형 모양 아이콘을 찾아요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">검색창에 "구글 포토" 입력</div><div class="sd">또는 "Google Photos" 로 검색해요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">설치 버튼 클릭</div><div class="sd">초록 버튼을 누르면 자동으로 설치돼요</div></div></div>
+      <div class="step grn"><div class="sn grn">🎉</div><div class="sb"><div class="st">설치 완료!</div><div class="sd">홈 화면에 사진 바람개비 모양 아이콘이 생겨요</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>갤럭시에는 이미 설치되어 있을 수 있어요!</strong><br>
+      앱 목록에서 "포토" 또는 "Photos"를 먼저 찾아보세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔑</span> 처음 열었을 때 — 백업 설정</div>
+    <div class="ph-wrap">
+      <div class="ph">
+        <div class="ph-statusbar"><span>9:41</span><span>🔋</span></div>
+        <div class="ph-appbar">
+          <span style="font-size:1rem;color:#ea4335">●</span>
+          <span class="app-t" style="color:#202124">Google 포토</span>
+          <span style="font-size:.9rem">🔍</span>
+          <span style="font-size:.9rem">👤</span>
+        </div>
+        <div class="ph-body" style="text-align:center;padding:16px 10px">
+          <div style="font-size:2rem;margin-bottom:8px">📸</div>
+          <div style="font-size:.82rem;font-weight:700;margin-bottom:6px">백업을 켜시겠어요?</div>
+          <div style="font-size:.73rem;color:#888;margin-bottom:12px">사진이 Google 포토에<br>자동 저장됩니다</div>
+          <div style="background:#1a73e8;color:#fff;border-radius:50px;padding:8px 16px;font-size:.78rem;font-weight:700;display:inline-block;margin-bottom:6px">백업 사용</div>
+          <br>
+          <div style="color:#888;font-size:.7rem">나중에</div>
+        </div>
+      </div>
+    </div>
+    <div class="steps" style="margin-top:4px">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">앱을 처음 열면 백업 설정 화면이 나와요</div><div class="sd"></div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st"><span class="lbl grn">백업 사용</span> 버튼을 꼭 눌러요!</div><div class="sd">이걸 눌러야 사진이 자동으로 저장돼요</div></div></div>
+      <div class="step blu"><div class="sn blu">2</div><div class="sb"><div class="st">구글 계정 로그인</div><div class="sd">@gmail.com 이메일과 비밀번호를 입력해요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🖥️</span> 구글 포토 화면 구성</div>
+    <div class="ph-wrap">
+      <div class="ph">
+        <div class="ph-statusbar"><span>9:41</span><span>🔋</span></div>
+        <div class="ph-appbar">
+          <span style="font-size:.85rem;font-weight:700;color:#202124">Google 포토</span>
+          <span style="flex:1"></span>
+          <span style="font-size:.9rem">🔍</span>
+          <span style="font-size:.9rem">👤</span>
+        </div>
+        <div class="ph-body" style="padding:6px">
+          <div style="font-size:.7rem;font-weight:700;color:#888;margin-bottom:4px;padding:0 4px">오늘</div>
+          <div class="photo-grid">
+            <div class="pg-cell">🌸</div><div class="pg-cell">🏔️</div><div class="pg-cell">👶</div>
+            <div class="pg-cell">🌊</div><div class="pg-cell">🍜</div><div class="pg-cell">🌳</div>
+          </div>
+          <!-- Bottom nav of Google Photos -->
+          <div style="display:flex;justify-content:space-around;padding:10px 4px 4px;border-top:1px solid #f0f0f0;margin-top:6px">
+            <div style="text-align:center;font-size:.65rem;color:#ea4335;font-weight:700"><div style="font-size:1rem">📸</div>포토</div>
+            <div style="text-align:center;font-size:.65rem;color:#888;font-weight:700"><div style="font-size:1rem">🔍</div>검색</div>
+            <div style="text-align:center;font-size:.65rem;color:#888;font-weight:700"><div style="font-size:1rem">📚</div>라이브러리</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="parts" style="margin-top:14px">
+      <div class="pi"><span class="pi-ico">📸</span><div><div class="pi-name">포토 탭</div><div class="pi-desc">날짜별로 모든 사진을 볼 수 있어요</div></div></div>
+      <div class="pi"><span class="pi-ico">🔍</span><div><div class="pi-name">검색 탭</div><div class="pi-desc">사람·장소·사물로 사진을 찾을 수 있어요</div></div></div>
+      <div class="pi"><span class="pi-ico">📚</span><div><div class="pi-name">라이브러리 탭</div><div class="pi-desc">앨범, 즐겨찾기, 휴지통이 있어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔄</span> 백업 상태 확인하기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">앱 오른쪽 위 프로필 사진(👤) 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">백업 상태 확인</div><div class="sd">"백업 완료" 라고 나오면 모든 사진이 저장된 거예요!</div></div></div>
+    </div>
+    <div class="cmp" style="margin-top:12px">
+      <div class="ci good"><span class="cl">✅</span><div class="cu">백업 완료</div><div class="cd">모든 사진이 안전하게 저장됨</div></div>
+      <div class="ci bad"><span class="cl">⏳</span><div class="cu">백업 중</div><div class="cd">와이파이 연결하고 기다려요</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 3: 사진 보기/검색 ══════════ -->
+<div class="page" id="p3">
+  <div class="prog-bar"><div class="prog-fill" style="width:40%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>🖼️</span> 사진 보기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">앱 아래 <span class="lbl red">포토</span> 탭 클릭</div><div class="sd">날짜별로 사진이 쭉 나열돼요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">보고 싶은 사진 클릭</div><div class="sd">한 번 누르면 크게 볼 수 있어요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">손가락으로 확대/축소</div><div class="sd">두 손가락으로 벌리면 크게, 오므리면 작게!</div></div></div>
+      <div class="step grn"><div class="sn grn">←→</div><div class="sb"><div class="st">좌우로 넘겨서 다음 사진 보기</div><div class="sd">손가락으로 쓸어넘기면 돼요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔍</span> 스마트 검색 — 말로 찾기!</div>
+    <p style="margin-bottom:12px">구글 포토의 가장 신기한 기능! 사진 속 내용으로 검색할 수 있어요.</p>
+    <div class="album-grid">
+      <div class="al-item">
+        <span class="al-ico">👨‍👩‍👧</span>
+        <div class="al-name">"가족" 검색</div>
+        <div class="al-cnt">가족 사진 모두 나와요</div>
+      </div>
+      <div class="al-item">
+        <span class="al-ico">🌸</span>
+        <div class="al-name">"꽃" 검색</div>
+        <div class="al-cnt">꽃 사진 모두 나와요</div>
+      </div>
+      <div class="al-item">
+        <span class="al-ico">🏖️</span>
+        <div class="al-name">"바다" 검색</div>
+        <div class="al-cnt">바다·해수욕장 사진</div>
+      </div>
+      <div class="al-item">
+        <span class="al-ico">🍜</span>
+        <div class="al-name">"음식" 검색</div>
+        <div class="al-cnt">맛있는 음식 사진들</div>
+      </div>
+    </div>
+    <div class="steps" style="margin-top:14px">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">아래 <span class="lbl red">검색</span> 탭 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">검색창에 원하는 단어 입력</div><div class="sd">예: "생일", "졸업식", "강아지", "2023년"</div></div></div>
+      <div class="step grn"><div class="sn grn">🎉</div><div class="sb"><div class="st">관련 사진이 모두 나타나요!</div><div class="sd">직접 찾지 않아도 구글이 알아서 모아줘요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📅</span> 추억 — 옛날 사진 다시 보기</div>
+    <div class="memory-card">
+      <div class="mc-top">
+        <div class="mc-title">🎉 1년 전 오늘의 추억</div>
+        <div class="mc-date">2023년 11월 10일 · 사진 5장</div>
+      </div>
+      <div class="mc-photos">
+        <div class="mc-p">🌸</div><div class="mc-p">👨‍👩‍👧</div><div class="mc-p">🎂</div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💫</span>
+      <p><strong>앱을 열 때마다 "추억"을 보여줘요!</strong><br>
+      1년 전, 2년 전, 3년 전 오늘 찍은 사진을 자동으로 모아서 보여줘요. 깜짝 선물 같아요!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📚</span> 앨범 만들기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">아래 <span class="lbl red">라이브러리</span> 탭 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st"><span class="lbl red">+ 새 앨범</span> 버튼 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">앨범 이름 입력</div><div class="sd">예: "손녀 돌잔치", "2024 여행", "가족 모임"</div></div></div>
+      <div class="step"><div class="sn">4</div><div class="sb"><div class="st">사진 선택 후 추가</div><div class="sd">원하는 사진을 여러 장 골라서 넣어요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">앨범 완성!</div><div class="sd">가족과 공유할 수도 있어요</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 4: 사진 편집 ══════════ -->
+<div class="page" id="p4">
+  <div class="prog-bar"><div class="prog-fill" style="width:53%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>✏️</span> 사진 편집하기 — 더 예쁘게!</div>
+    <p style="margin-bottom:12px">어두운 사진을 밝게, 흐린 사진을 선명하게 바꿀 수 있어요!</p>
+    <div class="ba-compare">
+      <div class="ba-box">
+        <div class="ba-label">편집 전</div>
+        <div class="ba-img before">🌄</div>
+      </div>
+      <div class="ba-box">
+        <div class="ba-label" style="background:linear-gradient(90deg,#fbbc04,#ea4335);color:#fff">편집 후 ✨</div>
+        <div class="ba-img after">🌄</div>
+      </div>
+    </div>
+    <div class="steps" style="margin-top:14px">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">편집할 사진 클릭</div><div class="sd">사진을 한 번 눌러서 크게 봐요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">아래 <span class="lbl red">✏️ 수정</span> 버튼 클릭</div><div class="sd">연필 모양 버튼이에요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">원하는 편집 도구 선택</div><div class="sd">밝기·색상·자르기 등을 조절해요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st"><span class="lbl grn">저장</span> 버튼 클릭</div><div class="sd">편집된 사진이 저장돼요!</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🎨</span> 주요 편집 도구</div>
+    <div class="edit-grid">
+      <div class="et-item">
+        <span class="et-ico">☀️</span>
+        <div class="et-name">밝기</div>
+        <div class="et-desc">사진이 너무 어두울 때 밝게 해요</div>
+      </div>
+      <div class="et-item">
+        <span class="et-ico">🎨</span>
+        <div class="et-name">색상</div>
+        <div class="et-desc">색감을 더 선명하게 바꿔요</div>
+      </div>
+      <div class="et-item">
+        <span class="et-ico">✂️</span>
+        <div class="et-name">자르기</div>
+        <div class="et-desc">사진의 불필요한 부분을 잘라요</div>
+      </div>
+      <div class="et-item">
+        <span class="et-ico">🔄</span>
+        <div class="et-name">회전</div>
+        <div class="et-desc">옆으로 찍힌 사진을 바르게 돌려요</div>
+      </div>
+      <div class="et-item">
+        <span class="et-ico">✨</span>
+        <div class="et-name">자동 보정</div>
+        <div class="et-desc">한 번에 자동으로 예쁘게!</div>
+      </div>
+      <div class="et-item">
+        <span class="et-ico">🖊️</span>
+        <div class="et-name">필터</div>
+        <div class="et-desc">사진 분위기를 바꾸는 색조 필터</div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">⭐</span>
+      <p><strong>✨ 자동 보정만 눌러도 사진이 훨씬 예뻐져요!</strong><br>
+      편집이 어려우면 "자동 보정" 하나만 써보세요. 구글이 알아서 조절해줘요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>↩️</span> 편집 취소하기</div>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">편집을 잘못했을 때 — 원본으로 복원</div><div class="sd">수정 화면 → <span class="lbl red">더보기</span> → <span class="lbl grn">원본으로 복원</span><br>원래 사진으로 되돌아가요!</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">🛡️</span>
+      <p><strong>편집해도 원본은 항상 보존돼요!</strong><br>
+      실수로 잘못 편집해도 언제든 원래대로 돌릴 수 있으니 걱정 마세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 5: 공유하기 ══════════ -->
+<div class="page" id="p5">
+  <div class="prog-bar"><div class="prog-fill" style="width:67%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>📤</span> 사진 한 장 보내기</div>
+    <div class="share-row">
+      <div class="sh-box"><span class="sh-ico">📸</span>내 사진</div>
+      <div class="sh-arr">→</div>
+      <div class="sh-box"><span class="sh-ico">💬</span>카카오톡</div>
+      <div class="sh-arr">→</div>
+      <div class="sh-box"><span class="sh-ico">👨‍👩‍👧</span>가족</div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">보내고 싶은 사진 클릭</div><div class="sd">크게 열어요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">아래 <span class="lbl red">📤 공유</span> 버튼 클릭</div><div class="sd">위쪽 화살표 모양 버튼이에요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">카카오톡 선택</div><div class="sd">공유 목록에서 카카오톡을 눌러요</div></div></div>
+      <div class="step"><div class="sn">4</div><div class="sb"><div class="st">대화 상대 선택 후 전송</div><div class="sd">가족·친구를 선택하고 보내기!</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🖼️</span> 여러 장 한꺼번에 보내기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">첫 번째 사진을 <strong>길게 누르기</strong></div><div class="sd">꾹 누르면 선택 모드가 돼요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">나머지 사진들도 클릭해서 추가</div><div class="sd">선택된 사진에 파란 체크(✓)가 생겨요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">위쪽 <span class="lbl red">📤 공유</span> 버튼 클릭</div><div class="sd">선택한 사진이 모두 한꺼번에 보내져요!</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>카카오톡으로 사진 보내는 것보다 훨씬 편해요!</strong><br>
+      한 번에 최대 20장까지 한꺼번에 보낼 수 있어요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📁</span> 앨범 공유하기 — 가족 앨범 만들기</div>
+    <p style="margin-bottom:12px">가족 앨범을 만들어 함께 사진을 올리고 볼 수 있어요!</p>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">라이브러리 → 앨범 선택</div><div class="sd">공유할 앨범을 열어요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">오른쪽 위 <span class="lbl red">⋮ 메뉴</span> → 공유</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">가족 이메일 입력 또는 링크 복사</div><div class="sd">카카오톡으로 링크를 보낼 수도 있어요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">가족이 사진을 볼 수 있어요!</div><div class="sd">가족이 앨범에 사진을 추가할 수도 있어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>⬇️</span> 사진 내 폰에 저장하기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">저장할 사진 클릭</div><div class="sd"></div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">오른쪽 위 <span class="lbl red">⋮</span> 메뉴 클릭</div><div class="sd"></div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st"><span class="lbl grn">기기에 저장</span> 클릭</div><div class="sd">갤러리 앱에서도 볼 수 있게 저장돼요</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 6: 주의사항 ══════════ -->
+<div class="page" id="p6">
+  <div class="prog-bar"><div class="prog-fill" style="width:80%"></div></div>
+
+  <div class="warn danger">
+    <span class="wi">🚨</span>
+    <div class="wb">
+      <strong>이것만은 꼭 기억해 주세요!</strong>
+      <p>구글 포토를 안전하고 올바르게 쓰려면 꼭 알아야 해요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📶</span> 반드시 와이파이에서 백업!</div>
+    <div class="cmp">
+      <div class="ci good">
+        <span class="cl">📶</span>
+        <div class="cu">와이파이 사용</div>
+        <div class="cd">무료! 사진·영상 마음껏 백업해도 요금 없어요</div>
+      </div>
+      <div class="ci bad">
+        <span class="cl">📡</span>
+        <div class="cu">데이터 사용</div>
+        <div class="cd">사진 많으면 요금 폭탄! 꼭 조심하세요</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">데이터 절약 설정 확인하기</div><div class="sd">앱 설정 → 백업 → "Wi-Fi에서만 백업" 켜기</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>💾</span> 용량 주의사항</div>
+    <div class="storage-box">
+      <div class="st-label">구글 계정 전체 용량 (포토+드라이브 합산)</div>
+      <div class="st-bar-wrap"><div class="st-bar-p" id="gStBar"></div></div>
+      <div class="st-info"><span>현재 사용 중</span><span>총 15GB (무료)</span></div>
+    </div>
+    <div class="warn" style="margin-bottom:12px">
+      <span class="wi">⚠️</span>
+      <div class="wb">
+        <strong>15GB가 꽉 차면 백업이 멈춰요!</strong>
+        <p>구글 포토와 드라이브가 용량을 함께 써요. 용량이 부족하면 사진이 더 이상 저장되지 않아요.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">저화질로 저장하면 용량 절약!</div><div class="sd">설정 → 백업 화질 → "저장용량 절약"으로 설정하면 사진이 더 많이 들어가요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔒</span> 개인 사진 공유 주의</div>
+    <div class="warn" style="margin-bottom:12px">
+      <span class="wi">⚠️</span>
+      <div class="wb">
+        <strong>주민등록증·통장·카드 사진은 공유 금지!</strong>
+        <p>중요한 개인 정보가 있는 사진은 절대 링크로 공유하지 마세요.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">모르는 사람에게 앨범 링크 금지</div><div class="sd">링크만 있으면 누구나 볼 수 있어요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">공유 후 필요 없으면 공유 해제</div><div class="sd">앨범 → ⋮ → 공유 중지</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🗑️</span> 사진 삭제와 복구</div>
+    <div class="steps">
+      <div class="step yel"><div class="sn yel">!</div><div class="sb"><div class="st">삭제해도 60일간 복구 가능!</div><div class="sd">삭제된 사진은 휴지통에 60일간 보관돼요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">실수로 삭제했을 때 복구 방법</div><div class="sd">라이브러리 → 휴지통 → 복원하고 싶은 사진 선택 → 복원</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">⚠️</span>
+      <p><strong>폰에서 삭제하면 구글 포토에서도 삭제돼요!</strong><br>
+      폰 갤러리에서 사진을 지우면 구글 포토에서도 함께 삭제되니 조심하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔑</span> 계정 보안</div>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">구글 계정 비밀번호 꼭 메모해 두세요</div><div class="sd">잊어버리면 모든 사진에 접근 불가능해요</div></div></div>
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">비밀번호를 다른 사람에게 알려주지 마세요</div><div class="sd">가족이라도 계정은 본인만 사용하는 게 안전해요</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 7: 연습문제 ══════════ -->
+<div class="page" id="p7">
+  <div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div>
+
+  <div class="card" style="text-align:center">
+    <div style="font-size:2.5rem;margin-bottom:8px">✏️</div>
+    <div style="font-weight:900;font-size:1.2rem;margin-bottom:5px">오늘 배운 내용 확인!</div>
+    <div style="color:var(--fg2);font-size:.9rem">총 5문제 — 답을 누르면 바로 확인돼요</div>
+  </div>
+
+  <div class="qcard" id="q1">
+    <div class="qn">문제 1 / 5</div>
+    <div class="qq">📸 구글 포토의 가장 큰 장점은 무엇인가요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q1',false)">① 사진을 직접 찍을 수 있어요</button>
+      <button class="qo" onclick="ans(this,'q1',true)">② 사진을 자동으로 백업해서 폰이 망가져도 사진이 사라지지 않아요</button>
+      <button class="qo" onclick="ans(this,'q1',false)">③ 사진을 종이로 인쇄해 줘요</button>
+      <button class="qo" onclick="ans(this,'q1',false)">④ 사진을 자동으로 SNS에 올려줘요</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+
+  <div class="qcard" id="q2">
+    <div class="qn">문제 2 / 5</div>
+    <div class="qq">🔍 구글 포토에서 "꽃" 이라고 검색하면 어떻게 되나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q2',false)">① 꽃을 살 수 있는 쇼핑몰로 연결돼요</button>
+      <button class="qo" onclick="ans(this,'q2',true)">② 내가 찍은 사진 중 꽃이 있는 사진들이 모두 나와요</button>
+      <button class="qo" onclick="ans(this,'q2',false)">③ 꽃 그림이 그려져요</button>
+      <button class="qo" onclick="ans(this,'q2',false)">④ 꽃 이름을 알려줘요</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+
+  <div class="qcard" id="q3">
+    <div class="qn">문제 3 / 5</div>
+    <div class="qq">📶 대용량 사진을 백업할 때 어떻게 하는 게 좋나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q3',false)">① 언제든 데이터로 백업한다</button>
+      <button class="qo" onclick="ans(this,'q3',true)">② 와이파이에 연결된 상태에서 백업한다</button>
+      <button class="qo" onclick="ans(this,'q3',false)">③ 한 장씩 수동으로 올린다</button>
+      <button class="qo" onclick="ans(this,'q3',false)">④ 백업하지 않는다</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+
+  <div class="qcard" id="q4">
+    <div class="qn">문제 4 / 5</div>
+    <div class="qq">↩️ 사진을 잘못 편집했을 때 어떻게 하면 되나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q4',false)">① 어쩔 수 없이 그냥 써야 해요</button>
+      <button class="qo" onclick="ans(this,'q4',false)">② 사진을 삭제하고 다시 찍어요</button>
+      <button class="qo" onclick="ans(this,'q4',true)">③ "원본으로 복원" 기능을 사용하면 돼요</button>
+      <button class="qo" onclick="ans(this,'q4',false)">④ 앱을 삭제하고 다시 설치해요</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+
+  <div class="qcard" id="q5">
+    <div class="qn">문제 5 / 5</div>
+    <div class="qq">🗑️ 실수로 사진을 삭제했어요. 어디서 복구할 수 있나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q5',false)">① 복구가 불가능해요</button>
+      <button class="qo" onclick="ans(this,'q5',false)">② 구글에 전화해서 부탁해요</button>
+      <button class="qo" onclick="ans(this,'q5',true)">③ 라이브러리 → 휴지통에서 복원할 수 있어요</button>
+      <button class="qo" onclick="ans(this,'q5',false)">④ 앱을 다시 설치하면 복구돼요</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+
+  <div class="score-wrap" id="scoreWrap">
+    <div class="sc-num" id="scNum">0 / 5</div>
+    <div class="sc-msg" id="scMsg"></div>
+  </div>
+  <button class="reset-btn" onclick="resetQ()">🔄 다시 풀기</button>
+</div>
+
+<!-- ══ BOTTOM BAR ══ -->
+<nav class="bottom-bar">
+  <button class="bb-btn active" onclick="goPage(1,this)"><span class="bb-ico">📸</span><span class="bb-lbl">포토란?</span></button>
+  <button class="bb-btn" onclick="goPage(2,this)"><span class="bb-ico">🚀</span><span class="bb-lbl">시작하기</span></button>
+  <button class="bb-btn" onclick="goPage(3,this)"><span class="bb-ico">🔍</span><span class="bb-lbl">보기/검색</span></button>
+  <button class="bb-btn" onclick="goPage(4,this)"><span class="bb-ico">✏️</span><span class="bb-lbl">편집</span></button>
+  <button class="bb-btn" onclick="goPage(5,this)"><span class="bb-ico">📤</span><span class="bb-lbl">공유</span></button>
+  <button class="bb-btn" onclick="goPage(6,this)"><span class="bb-ico">⚠️</span><span class="bb-lbl">주의사항</span></button>
+  <button class="bb-btn" onclick="goPage(7,this)"><span class="bb-ico">✏️</span><span class="bb-lbl">연습문제</span></button>
+</nav>
+
+<script>
+// ── NAV ──
+function goPage(n, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bb-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('p' + n).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── STORAGE BAR ──
+setTimeout(() => {
+  const b = document.getElementById('gStBar');
+  if (b) b.style.width = '38%';
+}, 700);
+
+// ── QUIZ ──
+const EXP = {
+  q1:{ok:'🎉 정답! 구글 포토는 사진을 자동으로 백업해 폰이 망가져도 사진을 지킬 수 있어요.',ng:'아쉬워요. 구글 포토의 가장 큰 장점은 사진 자동 백업이에요! 폰이 망가져도 사진이 사라지지 않아요.'},
+  q2:{ok:'🎉 정답! 구글 포토의 스마트 검색은 사진 속 내용을 인식해 관련 사진을 모아줘요.',ng:'아쉬워요. 구글 포토에서 "꽃"을 검색하면 꽃이 있는 사진들이 모두 나와요. 정말 신기하죠?'},
+  q3:{ok:'🎉 정답! 사진·영상은 용량이 커서 반드시 와이파이에서 백업해야 요금 걱정이 없어요.',ng:'아쉬워요. 대용량 파일은 반드시 와이파이에서 백업해야 데이터 요금이 나오지 않아요!'},
+  q4:{ok:'🎉 정답! 편집해도 원본은 항상 보존되고, "원본으로 복원" 기능으로 되돌릴 수 있어요.',ng:'아쉬워요. 편집을 잘못했을 때는 수정 화면 → 더보기 → "원본으로 복원"을 누르면 돼요!'},
+  q5:{ok:'🎉 정답! 삭제한 사진은 60일간 휴지통에 보관돼요. 라이브러리 → 휴지통에서 복원하세요!',ng:'아쉬워요. 삭제한 사진은 라이브러리 → 휴지통에서 60일 안에 복원할 수 있어요!'}
+};
+let answered = {}, score = 0;
+
+function ans(btn, qid, correct) {
+  if (answered[qid]) return;
+  answered[qid] = true;
+  const opts = btn.closest('.qcard').querySelectorAll('.qo');
+  opts.forEach(o => o.disabled = true);
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) opts.forEach(o => { if (o.getAttribute('onclick')?.includes('true')) o.classList.add('correct'); });
+  const fb = document.getElementById(qid + '-fb');
+  fb.textContent = correct ? EXP[qid].ok : EXP[qid].ng;
+  fb.className = 'qfb show ' + (correct ? 'ok' : 'ng');
+  if (correct) score++;
+  if (Object.keys(answered).length === 5) showScore();
+}
+
+function showScore() {
+  const msgs = ['다시 한 번 복습해요! 💪','조금 더 연습해요 😊','잘 하셨어요! 👍','아주 잘 하셨어요! 👏','완벽해요! 훌륭하세요! 🎉🎉'];
+  document.getElementById('scNum').textContent = score + ' / 5';
+  document.getElementById('scMsg').textContent = msgs[score];
+  document.getElementById('scoreWrap').classList.add('show');
+}
+
+function resetQ() {
+  answered = {}; score = 0;
+  ['q1','q2','q3','q4','q5'].forEach(qid => {
+    document.getElementById(qid).querySelectorAll('.qo').forEach(o => { o.disabled = false; o.classList.remove('correct','wrong'); });
+    const fb = document.getElementById(qid + '-fb');
+    fb.className = 'qfb'; fb.textContent = '';
+  });
+  document.getElementById('scoreWrap').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

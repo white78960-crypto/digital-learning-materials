@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>웹브라우저 쉽게 배우기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root {
+  --bg: #f0f4ff;
+  --card: #ffffff;
+  --fg: #1a1a2e;
+  --fg2: #555577;
+  --accent: #3b5bdb;
+  --accent2: #7048e8;
+  --accent3: #0ca678;
+  --warn: #e67700;
+  --red: #c92a2a;
+  --border: #d0d8ff;
+  --tab-bar: #ffffff;
+  --tab-active: #3b5bdb;
+  --step-bg: #eef2ff;
+  --shadow: 0 2px 16px rgba(59,91,219,.12);
+  --radius: 20px;
+  --bottom-h: 72px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0f1e; --card: #161829; --fg: #e8ecff; --fg2: #8892cc;
+    --accent: #748ffc; --accent2: #9775fa; --accent3: #38d9a9;
+    --warn: #ffa94d; --red: #ff6b6b; --border: #252850;
+    --tab-bar: #161829; --tab-active: #748ffc;
+    --step-bg: #1a1d35; --shadow: 0 2px 16px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#0d0f1e;--card:#161829;--fg:#e8ecff;--fg2:#8892cc;
+  --accent:#748ffc;--accent2:#9775fa;--accent3:#38d9a9;
+  --warn:#ffa94d;--red:#ff6b6b;--border:#252850;
+  --tab-bar:#161829;--tab-active:#748ffc;
+  --step-bg:#1a1d35;--shadow:0 2px 16px rgba(0,0,0,.4);color-scheme:dark;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html { overflow-x: hidden; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 18px;
+  line-height: 1.65;
+  padding-bottom: calc(var(--bottom-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  overflow-x: hidden;
+}
+
+/* ══ HEADER ══ */
+.top-header {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  color: #fff;
+  padding: 20px 20px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(59,91,219,.35);
+}
+.top-header .hi { font-size: 2rem; }
+.top-header h1 { font-size: 1.25rem; font-weight: 900; line-height: 1.2; }
+.top-header p  { font-size: .82rem; opacity: .88; margin-top: 2px; }
+
+/* ══ BOTTOM TAB BAR ══ */
+.bottom-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: calc(var(--bottom-h) + env(safe-area-inset-bottom, 0px));
+  background: var(--tab-bar);
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 6px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 100;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.08);
+}
+.bb-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  cursor: pointer;
+  color: var(--fg2);
+  font-family: inherit;
+  transition: color .2s;
+  min-height: 52px;
+}
+.bb-btn.active { color: var(--tab-active); }
+.bb-ico { font-size: 1.5rem; line-height: 1; }
+.bb-lbl { font-size: .68rem; font-weight: 700; white-space: nowrap; }
+.bb-btn.active .bb-ico { transform: scale(1.15); }
+
+/* ══ PAGES ══ */
+.page { display: none; padding: 16px 16px 0; }
+.page.active { display: block; }
+
+/* ══ SECTION CARD ══ */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px;
+  margin-bottom: 16px;
+  border: 1.5px solid var(--border);
+}
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ══ HERO BANNER ══ */
+.hero {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.hero .h-ico { font-size: 3.5rem; display: block; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.hero h2 { font-size: 1.3rem; font-weight: 900; margin: 10px 0 6px; }
+.hero p { font-size: .92rem; opacity: .9; }
+
+/* ══ ANALOGY ROW ══ */
+.ana-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.ana-box {
+  background: var(--step-bg);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: center;
+  font-size: .88rem;
+  font-weight: 700;
+  min-width: 90px;
+}
+.ana-box small { display: block; font-weight: 400; color: var(--fg2); font-size: .78rem; margin-top: 3px; }
+.ana-arr { font-size: 1.4rem; color: var(--accent); animation: ap 1.5s ease-in-out infinite; }
+@keyframes ap { 0%,100%{transform:translateX(0);opacity:.6} 50%{transform:translateX(4px);opacity:1} }
+
+/* ══ ICON GRID ══ */
+.icon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+.ig-item {
+  background: var(--step-bg);
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  border: 1.5px solid var(--border);
+  active-scale: .97;
+}
+.ig-ico { font-size: 2rem; display: block; margin-bottom: 6px; }
+.ig-name { font-size: .82rem; font-weight: 700; }
+.ig-desc { font-size: .73rem; color: var(--fg2); margin-top: 3px; }
+
+/* ══ URL BAR ══ */
+.url-bar {
+  background: var(--step-bg);
+  border-radius: 50px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--border);
+  margin: 14px 0;
+}
+.url-lock { font-size: 1.2rem; color: var(--accent3); }
+.url-txt  { font-size: 1rem; font-weight: 700; color: var(--accent); }
+
+/* ══ BROWSER CARDS ══ */
+.b-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.b-card {
+  background: var(--step-bg);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+  border: 1.5px solid var(--border);
+  transition: transform .15s;
+}
+.b-card:active { transform: scale(.97); }
+.b-ico  { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+.b-name { font-size: .95rem; font-weight: 700; }
+.b-sub  { font-size: .78rem; color: var(--fg2); margin-top: 4px; }
+.b-badge {
+  display: inline-block;
+  background: var(--accent3);
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 700;
+  border-radius: 50px;
+  padding: 2px 8px;
+  margin-top: 6px;
+}
+
+/* ══ STEPS ══ */
+.steps { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--step-bg);
+  border-radius: 14px;
+  padding: 14px 16px;
+  border-left: 5px solid var(--accent);
+}
+.step.red  { border-left-color: var(--red); }
+.step.grn  { border-left-color: var(--accent3); }
+.sn {
+  background: var(--accent);
+  color: #fff;
+  min-width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1rem;
+  flex-shrink: 0;
+}
+.sn.red { background: var(--red); }
+.sn.grn { background: var(--accent3); }
+.sb { flex: 1; min-width: 0; }
+.st { font-weight: 700; font-size: 1rem; }
+.sd { color: var(--fg2); font-size: .88rem; margin-top: 3px; }
+
+/* ══ TIP ══ */
+.tip {
+  background: var(--step-bg);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border-left: 5px solid var(--accent3);
+}
+.tip-i { font-size: 1.3rem; flex-shrink: 0; }
+.tip p  { font-size: .9rem; color: var(--fg2); }
+.tip strong { color: var(--fg); }
+
+/* ══ WARN ══ */
+.warn {
+  background: #fff9e6;
+  border: 2px solid var(--warn);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.warn.danger { background: #fff0f0; border-color: var(--red); }
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .warn { background:rgba(255,165,0,.1); }
+  :root:not([data-theme="light"]) .warn.danger { background:rgba(255,0,0,.09); }
+}
+:root[data-theme="dark"] .warn       { background:rgba(255,165,0,.1); }
+:root[data-theme="dark"] .warn.danger{ background:rgba(255,0,0,.09); }
+.wi { font-size: 1.5rem; flex-shrink: 0; }
+.wb strong { display: block; font-weight: 700; font-size: .98rem; color: var(--warn); margin-bottom: 3px; }
+.warn.danger .wb strong { color: var(--red); }
+.wb p { font-size: .88rem; color: var(--fg2); }
+
+/* ══ COMPARE ══ */
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.ci {
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.ci.good { background:#e6fff4; border: 2px solid #0ca678; }
+.ci.bad  { background:#fff0f0; border: 2px solid var(--red); }
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ci.good { background:rgba(12,166,120,.15); }
+  :root:not([data-theme="light"]) .ci.bad  { background:rgba(255,0,0,.1); }
+}
+:root[data-theme="dark"] .ci.good { background:rgba(12,166,120,.15); }
+:root[data-theme="dark"] .ci.bad  { background:rgba(255,0,0,.1); }
+.ci .cl { font-size: 1.3rem; display:block; margin-bottom:4px; }
+.ci .cu { font-size: .85rem; font-weight:700; word-break:break-all; }
+.ci .cd { font-size: .75rem; color:var(--fg2); margin-top:4px; }
+
+/* ══ PARTS LIST ══ */
+.parts { display: flex; flex-direction: column; gap: 10px; margin-top:10px; }
+.pi {
+  background: var(--step-bg);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1.5px solid var(--border);
+}
+.pi-ico { font-size: 1.6rem; flex-shrink:0; }
+.pi-name { font-weight:700; font-size:.98rem; }
+.pi-desc { font-size:.82rem; color:var(--fg2); margin-top:2px; }
+
+/* ══ FEAT LIST ══ */
+.feat-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.fl {
+  background: var(--step-bg);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform .15s;
+  border: 1.5px solid var(--border);
+}
+.fl:active { transform: scale(.98); }
+.fl .fi { font-size: 2rem; flex-shrink:0; }
+.fl .fn { font-weight:700; font-size:1rem; }
+.fl .fd { font-size:.85rem; color:var(--fg2); margin-top:3px; }
+
+/* ══ SEARCH DEMO ══ */
+.srch {
+  background: var(--step-bg);
+  border-radius: 50px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  border: 2px solid var(--accent);
+  animation: sglow 2.5s ease-in-out infinite;
+}
+@keyframes sglow {
+  0%,100%{box-shadow:0 0 0 0 rgba(59,91,219,0)}
+  50%{box-shadow:0 0 0 8px rgba(59,91,219,.12)}
+}
+.srch-i { font-size:1.4rem; color:var(--accent); }
+.srch-t { font-size:1rem; font-weight:700; color:var(--fg2); }
+
+/* ══ BOOKMARK ANIM ══ */
+.bk-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--step-bg);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+}
+.bk-star { font-size: 2.8rem; animation: ss 2.5s ease-in-out infinite; cursor:pointer; }
+@keyframes ss { 0%,100%{transform:scale(1) rotate(0)} 50%{transform:scale(1.3) rotate(15deg);filter:brightness(1.5)} }
+
+/* ══ HISTORY ══ */
+.hist { display:flex; flex-direction:column; gap:8px; margin:12px 0; }
+.hi-item {
+  background:var(--step-bg);
+  border-radius:10px;
+  padding:11px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:.9rem;
+  animation:sli .4s ease both;
+  border-left:4px solid var(--accent2);
+}
+.hi-item:nth-child(1){animation-delay:.1s}
+.hi-item:nth-child(2){animation-delay:.25s}
+.hi-item:nth-child(3){animation-delay:.4s}
+@keyframes sli{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+
+/* ══ ZOOM DEMO ══ */
+.zoom-demo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--step-bg);
+  border-radius:14px;
+  padding:14px 16px;
+  margin:12px 0;
+  flex-wrap:wrap;
+}
+.zoom-txt { animation:zsc 3s ease-in-out infinite; font-weight:700; }
+@keyframes zsc{0%,100%{font-size:1rem}50%{font-size:1.6rem}}
+
+/* ══ DL BAR ══ */
+.dl-row {
+  display:flex; align-items:center; gap:12px;
+  background:var(--step-bg); border-radius:14px; padding:14px 16px; margin:12px 0; flex-wrap:wrap;
+}
+.dl-wrap { flex:1; min-width:120px; background:var(--border); border-radius:50px; height:14px; overflow:hidden; }
+.dl-bar  { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent3)); border-radius:50px; animation:dlp 2.5s ease-in-out infinite; }
+@keyframes dlp{0%{width:5%}60%{width:95%}100%{width:5%}}
+
+/* ══ QUIZ ══ */
+.qcard {
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:20px 18px;
+  margin-bottom:14px;
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.qn { font-size:.85rem; color:var(--accent); font-weight:700; margin-bottom:8px; }
+.qq { font-size:1.05rem; font-weight:700; margin-bottom:14px; line-height:1.5; }
+.qopts { display:flex; flex-direction:column; gap:10px; }
+.qo {
+  background:var(--step-bg);
+  border:2px solid var(--border);
+  border-radius:14px;
+  padding:14px 16px;
+  font-size:1rem;
+  font-family:inherit;
+  cursor:pointer;
+  text-align:left;
+  color:var(--fg);
+  font-weight:500;
+  transition:all .15s;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+}
+.qo:active:not(:disabled){transform:scale(.98)}
+.qo.correct{background:#e6fff4;border-color:#0ca678;color:#0a6b4e}
+.qo.wrong  {background:#fff0f0;border-color:var(--red);color:var(--red)}
+.qfb {
+  margin-top:10px; padding:12px 14px;
+  border-radius:10px; font-size:.9rem; font-weight:500; display:none;
+}
+.qfb.show{display:block}
+.qfb.ok{background:#e6fff4;color:#0a6b4e}
+.qfb.ng{background:#fff0f0;color:var(--red)}
+.score-wrap {
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff; border-radius:var(--radius); padding:28px 20px;
+  text-align:center; margin-top:16px; display:none;
+}
+.score-wrap.show{display:block}
+.sc-num{font-size:3.2rem;font-weight:900}
+.sc-msg{font-size:1rem;margin-top:8px;opacity:.9}
+
+/* ══ RESET BTN ══ */
+.reset-btn {
+  background:var(--accent);color:#fff;border:none;border-radius:50px;
+  padding:16px 36px;font-size:1.05rem;font-family:inherit;font-weight:700;
+  cursor:pointer;display:block;margin:18px auto 0;
+  box-shadow:0 4px 16px rgba(59,91,219,.35);
+  transition:transform .15s;
+  min-height:54px;
+}
+.reset-btn:active{transform:scale(.97)}
+
+/* ══ PHONE MOCKUP ══ */
+.ph-wrap { display:flex; justify-content:center; margin:14px 0; }
+.ph {
+  width:260px;
+  background:var(--card);
+  border-radius:28px;
+  border:3px solid var(--border);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ph-bar {
+  background:var(--step-bg);
+  padding:8px 14px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  border-bottom:1.5px solid var(--border);
+  font-size:.75rem;
+}
+.ph-url { flex:1; background:var(--bg); border-radius:50px; padding:4px 10px; color:var(--accent); font-weight:700; display:flex; align-items:center; gap:5px; }
+.ph-body { padding:14px 14px 18px; min-height:120px; font-size:.82rem; }
+
+/* ══ LABEL BADGE ══ */
+.lbl {
+  display:inline-block; border-radius:50px;
+  padding:3px 10px; font-size:.78rem; font-weight:700;
+  margin:0 2px;
+}
+.lbl.blue { background:var(--accent); color:#fff; }
+.lbl.grn  { background:var(--accent3); color:#fff; }
+.lbl.red  { background:var(--red); color:#fff; }
+.lbl.warn { background:var(--warn); color:#fff; }
+
+/* ══ SECTION DIVIDER ══ */
+.sdiv { text-align:center; color:var(--fg2); font-size:.8rem; font-weight:700; margin:4px 0 14px; letter-spacing:.5px; opacity:.6; }
+
+/* ══ PROGRESS BAR (pages) ══ */
+.prog-bar {
+  height:3px;
+  background:var(--border);
+  margin-bottom:16px;
+  border-radius:3px;
+  overflow:hidden;
+}
+.prog-fill {
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:3px;
+  transition:width .3s;
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOP HEADER ══ -->
+<header class="top-header">
+  <span class="hi">🌐</span>
+  <div>
+    <h1>웹브라우저 쉽게 배우기</h1>
+    <p>스마트폰·컴퓨터 인터넷 완전 정복</p>
+  </div>
+</header>
+
+<!-- ══════════ PAGE 1: 브라우저란? ══════════ -->
+<div class="page active" id="p1">
+  <div class="prog-bar"><div class="prog-fill" style="width:17%"></div></div>
+
+  <div class="hero">
+    <span class="h-ico">🌐</span>
+    <h2>웹브라우저가 뭔가요?</h2>
+    <p>인터넷 세상으로 연결해 주는 <strong>창문</strong>이에요!<br>크롬, 사파리, 삼성 인터넷 같은 프로그램이에요.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🏠</span> 쉬운 비유로 이해하기</div>
+    <p style="margin-bottom:12px">인터넷은 거대한 <strong>도서관</strong>이에요.<br>
+    그 도서관에 들어가려면 <strong>문</strong>이 필요해요.<br>
+    웹브라우저가 바로 그 <strong>문 역할</strong>이에요!</p>
+    <div class="ana-row">
+      <div class="ana-box">📚<br><strong>인터넷</strong><small>정보 가득한<br>도서관</small></div>
+      <div class="ana-arr">→</div>
+      <div class="ana-box">🌐<br><strong>브라우저</strong><small>도서관 가는<br>문</small></div>
+      <div class="ana-arr">→</div>
+      <div class="ana-box">👓<br><strong>나</strong><small>정보 보는<br>사람</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>💡</span> 주소창 — 가장 중요한 부분</div>
+    <p style="margin-bottom:10px">브라우저 맨 위의 긴 칸이 <strong>주소창</strong>이에요.<br>
+    여기에 주소를 넣으면 그 곳으로 이동해요!</p>
+    <div class="url-bar">
+      <span class="url-lock">🔒</span>
+      <span class="url-txt" id="urlTxt">www.naver.com</span>
+    </div>
+    <div class="tip">
+      <span class="tip-i">🔒</span>
+      <p><strong>자물쇠(🔒)가 있으면 안전한 사이트예요!</strong><br>
+      개인 정보 입력 전에 꼭 확인하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>✨</span> 브라우저로 할 수 있는 것들</div>
+    <div class="icon-grid">
+      <div class="ig-item"><span class="ig-ico">🗞️</span><div class="ig-name">뉴스</div><div class="ig-desc">읽기</div></div>
+      <div class="ig-item"><span class="ig-ico">🛒</span><div class="ig-name">쇼핑</div><div class="ig-desc">하기</div></div>
+      <div class="ig-item"><span class="ig-ico">🏦</span><div class="ig-name">인터넷</div><div class="ig-desc">뱅킹</div></div>
+      <div class="ig-item"><span class="ig-ico">📺</span><div class="ig-name">동영상</div><div class="ig-desc">보기</div></div>
+      <div class="ig-item"><span class="ig-ico">🗺️</span><div class="ig-name">지도</div><div class="ig-desc">검색</div></div>
+      <div class="ig-item"><span class="ig-ico">📧</span><div class="ig-name">이메일</div><div class="ig-desc">확인</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 2: 종류 ══════════ -->
+<div class="page" id="p2">
+  <div class="prog-bar"><div class="prog-fill" style="width:33%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>🌐</span> 주요 브라우저 4가지</div>
+    <div class="b-grid">
+      <div class="b-card">
+        <span class="b-ico">🌈</span>
+        <div class="b-name">구글 크롬</div>
+        <div class="b-sub">가장 많이 쓰는<br>브라우저</div>
+      </div>
+      <div class="b-card">
+        <span class="b-ico">🌊</span>
+        <div class="b-name">엣지</div>
+        <div class="b-sub">Windows<br>기본 브라우저</div>
+        <span class="b-badge">PC 기본</span>
+      </div>
+      <div class="b-card">
+        <span class="b-ico">🧭</span>
+        <div class="b-name">사파리</div>
+        <div class="b-sub">아이폰·맥<br>전용</div>
+        <span class="b-badge">아이폰 기본</span>
+      </div>
+      <div class="b-card">
+        <span class="b-ico">🌐</span>
+        <div class="b-name">삼성 인터넷</div>
+        <div class="b-sub">갤럭시 전용<br>브라우저</div>
+        <span class="b-badge">갤럭시 기본</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📱</span> 내 기기에는 어떤 것이 있나요?</div>
+    <div class="steps">
+      <div class="step">
+        <div class="sn">💻</div>
+        <div class="sb">
+          <div class="st">Windows 컴퓨터</div>
+          <div class="sd"><span class="lbl blue">엣지(🌊)</span>가 기본으로 설치되어 있어요</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">🍎</div>
+        <div class="sb">
+          <div class="st">아이폰·아이패드</div>
+          <div class="sd"><span class="lbl blue">사파리(🧭)</span>가 기본이에요. 나침반 모양을 찾아요</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">📱</div>
+        <div class="sb">
+          <div class="st">갤럭시 스마트폰</div>
+          <div class="sd"><span class="lbl blue">삼성 인터넷(🌐)</span>이 기본이에요</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:14px">
+      <span class="tip-i">💡</span>
+      <p><strong>어떤 것이든 사용법은 거의 똑같아요!</strong><br>이미 설치된 것을 그냥 쓰시면 됩니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔎</span> 네이버 vs 브라우저 — 차이가 뭔가요?</div>
+    <div class="cmp">
+      <div class="ci good">
+        <span class="cl">🌐</span>
+        <div class="cu">웹브라우저</div>
+        <div class="cd">크롬·엣지 같은 <strong>프로그램</strong>. 인터넷 접속 도구</div>
+      </div>
+      <div class="ci" style="background:var(--step-bg);border-color:var(--accent2)">
+        <span class="cl">🔎</span>
+        <div class="cu">검색 사이트</div>
+        <div class="cd">네이버·구글 같은 <strong>웹사이트</strong>. 브라우저로 접속하는 곳</div>
+      </div>
+    </div>
+    <div class="ana-row" style="margin-top:10px">
+      <div class="ana-box">🚗<br><strong>자동차</strong><small>= 브라우저</small></div>
+      <div class="ana-arr">→</div>
+      <div class="ana-box">🗺️<br><strong>목적지</strong><small>= 네이버·구글</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 3: 사용법 ══════════ -->
+<div class="page" id="p3">
+  <div class="prog-bar"><div class="prog-fill" style="width:50%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>🖥️</span> 브라우저 화면 구성</div>
+    <div class="ph-wrap">
+      <div class="ph">
+        <div class="ph-bar">
+          <span style="font-size:.9rem">←</span>
+          <span style="font-size:.9rem">→</span>
+          <div class="ph-url">🔒 naver.com</div>
+          <span style="font-size:.9rem">🔄</span>
+          <span style="font-size:.9rem">⋮</span>
+        </div>
+        <div class="ph-body">
+          <div style="font-weight:700;font-size:.82rem;color:var(--accent);margin-bottom:8px">▶ 위 버튼들을 확인해 보세요</div>
+          <div style="font-size:.75rem;color:var(--fg2);line-height:1.9">
+            ← 뒤로가기<br>
+            → 앞으로가기<br>
+            🔒 주소창 (가고 싶은 곳 입력)<br>
+            🔄 새로고침 (화면 다시 불러오기)<br>
+            ⋮ 메뉴 더보기
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="parts">
+      <div class="pi"><span class="pi-ico">←→</span><div><div class="pi-name">뒤로/앞으로</div><div class="pi-desc">이전·다음 페이지로 이동</div></div></div>
+      <div class="pi"><span class="pi-ico">🔄</span><div><div class="pi-name">새로고침</div><div class="pi-desc">화면이 이상할 때 눌러요</div></div></div>
+      <div class="pi"><span class="pi-ico">🔒</span><div><div class="pi-name">주소창</div><div class="pi-desc">주소 또는 검색어 입력</div></div></div>
+      <div class="pi"><span class="pi-ico">📑</span><div><div class="pi-name">탭</div><div class="pi-desc">여러 페이지를 동시에 열어요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🏃</span> 첫 번째 인터넷 사용하기</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">브라우저 아이콘 찾기</div><div class="sd">🌐 🌊 🧭 모양 아이콘을 눌러요</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">주소창 클릭</div><div class="sd">맨 위 긴 칸을 눌러요</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">주소 또는 검색어 입력</div><div class="sd">"www.naver.com" 또는 "오늘 날씨" 처럼</div></div></div>
+      <div class="step"><div class="sn">4</div><div class="sb"><div class="st">Enter 키 / 이동 버튼 누르기</div><div class="sd">키보드 Enter, 스마트폰은 "이동" 버튼</div></div></div>
+      <div class="step grn"><div class="sn grn">🎉</div><div class="sb"><div class="st">화면이 나타납니다!</div><div class="sd">이제 궁금한 것을 검색해 보세요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>📑</span> 탭 사용하기</div>
+    <p style="margin-bottom:12px">탭으로 여러 사이트를 동시에 열 수 있어요!</p>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">+</div><div class="sb"><div class="st">새 탭 열기</div><div class="sd"><span class="lbl blue">+</span> 버튼을 누르면 새 탭이 열려요</div></div></div>
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">탭 닫기</div><div class="sd">탭 오른쪽 <span class="lbl red">✕</span>를 누르면 닫혀요</div></div></div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">⚡</span>
+      <p><strong>탭을 너무 많이 열면 느려져요!</strong><br>안 쓰는 탭은 ✕로 꼭 닫아주세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 4: 자주 쓰는 기능 ══════════ -->
+<div class="page" id="p4">
+  <div class="prog-bar"><div class="prog-fill" style="width:67%"></div></div>
+
+  <div class="card">
+    <div class="section-title"><span>🔍</span> 검색하기</div>
+    <div class="srch">
+      <span class="srch-i">🔍</span>
+      <span class="srch-t">가까운 병원 찾기</span>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="sb"><div class="st">주소창 클릭</div><div class="sd">주소 대신 검색어를 바로 입력해도 돼요!</div></div></div>
+      <div class="step"><div class="sn">2</div><div class="sb"><div class="st">검색어 입력</div><div class="sd">예: "오늘 날씨", "김치찌개 만드는 법"</div></div></div>
+      <div class="step"><div class="sn">3</div><div class="sb"><div class="st">Enter / 이동 누르기</div><div class="sd">결과가 나오면 원하는 것을 클릭!</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>⭐</span> 즐겨찾기(북마크)</div>
+    <p style="margin-bottom:10px">자주 가는 사이트를 저장해두면 매번 주소 입력 불필요!</p>
+    <div class="bk-row">
+      <div class="bk-star" onclick="this.textContent=this.textContent==='⭐'?'★':'⭐'">⭐</div>
+      <div>
+        <div style="font-weight:700">주소창 옆 별(⭐)을 눌러요!</div>
+        <div style="font-size:.85rem;color:var(--fg2);margin-top:4px">별을 눌러보세요 — 저장/해제가 돼요</div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>다음 번엔 즐겨찾기에서 클릭!</strong><br>주소 외울 필요 없이 한 번에 이동해요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🕐</span> 방문 기록</div>
+    <p style="margin-bottom:10px">예전에 봤던 사이트를 다시 찾고 싶을 때!</p>
+    <div class="hist">
+      <div class="hi-item">🕐 <strong>오늘 10:30</strong> — 네이버 뉴스</div>
+      <div class="hi-item">🕐 <strong>오늘 10:15</strong> — 날씨 검색</div>
+      <div class="hi-item">🕐 <strong>어제 15:40</strong> — 국민건강보험</div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">💡</span>
+      <p><strong>여는 방법:</strong> 메뉴(⋮) → 방문 기록<br>또는 키보드 <span class="lbl blue">Ctrl + H</span></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔡</span> 화면 크게/작게</div>
+    <div class="zoom-demo">
+      <span>가</span>
+      <span class="zoom-txt">가</span>
+      <span style="font-size:1.8rem;font-weight:700">가</span>
+    </div>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">💻</div><div class="sb"><div class="st">컴퓨터</div><div class="sd"><span class="lbl blue">Ctrl + +</span> 크게 &nbsp; <span class="lbl blue">Ctrl + -</span> 작게 &nbsp; <span class="lbl blue">Ctrl + 0</span> 원래대로</div></div></div>
+      <div class="step grn"><div class="sn grn">📱</div><div class="sb"><div class="st">스마트폰</div><div class="sd">손가락 두 개로 벌리면 크게, 오므리면 작게!</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>⬇️</span> 파일 다운로드</div>
+    <div class="dl-row">
+      <span style="font-size:1.5rem">📄</span>
+      <div style="flex:1;min-width:120px">
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:5px">파일 다운로드 중...</div>
+        <div class="dl-wrap"><div class="dl-bar"></div></div>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">📁</span>
+      <p><strong>다운받은 파일은 "다운로드" 폴더에!</strong><br>파일 탐색기에서 "다운로드"를 확인하세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 5: 주의사항 ══════════ -->
+<div class="page" id="p5">
+  <div class="prog-bar"><div class="prog-fill" style="width:83%"></div></div>
+
+  <div class="warn danger">
+    <span class="wi">🚨</span>
+    <div class="wb">
+      <strong>가장 중요한 주의사항!</strong>
+      <p>인터넷에는 가짜 사이트와 사기가 있어요. 꼭 기억해 주세요!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🎣</span> 가짜 사이트(피싱) 조심</div>
+    <div class="cmp">
+      <div class="ci good"><span class="cl">✅</span><div class="cu">www.naver.com</div><div class="cd">진짜 주소</div></div>
+      <div class="ci bad"><span class="cl">❌</span><div class="cu">www.nav3r.com<br>naver-event.xyz</div><div class="cd">가짜 주소!</div></div>
+    </div>
+    <div class="warn" style="margin-top:12px">
+      <span class="wi">⚠️</span>
+      <div class="wb">
+        <strong>주소창을 꼭 확인하세요!</strong>
+        <p>주소가 조금이라도 이상하면 개인 정보를 절대 입력하지 마세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🛡️</span> 가짜 팝업 광고 조심</div>
+    <div class="warn danger" style="margin-bottom:12px">
+      <span class="wi">🚨</span>
+      <div class="wb">
+        <strong>이런 메시지는 100% 가짜예요!</strong>
+        <p>"바이러스가 발견되었습니다!"<br>
+        "000-0000-0000으로 전화하세요!"<br>
+        "당신의 컴퓨터가 위험합니다!"</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">절대 클릭하지 마세요</div><div class="sd">팝업 안 버튼은 모두 위험해요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">✕ 버튼으로 창을 닫으세요</div><div class="sd">팝업 맨 위 오른쪽의 ✕ 를 눌러요</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">그래도 안 닫히면</div><div class="sd">키보드 <span class="lbl blue">Alt + F4</span> 로 창 전체를 닫아요</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔑</span> 비밀번호 저장 주의</div>
+    <div class="warn" style="margin-bottom:12px">
+      <span class="wi">⚠️</span>
+      <div class="wb">
+        <strong>"비밀번호를 저장하시겠습니까?"</strong>
+        <p>공용 컴퓨터에서는 반드시 <strong>"저장 안 함"</strong>을 선택하세요!</p>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-i">🏠</span>
+      <p>나만 쓰는 기기라면 저장해도 괜찮아요.<br><strong>단, 은행·금융 비밀번호는 저장 안 하는 게 안전해요.</strong></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span>🔒</span> 개인 정보 입력 전 확인</div>
+    <div class="steps">
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">🔒 자물쇠 확인</div><div class="sd">주소창 왼쪽에 자물쇠가 있는 사이트만 신뢰</div></div></div>
+      <div class="step grn"><div class="sn grn">✓</div><div class="sb"><div class="st">"https://" 로 시작하는지 확인</div><div class="sd">"s"가 없는 "http://"는 안전하지 않아요</div></div></div>
+      <div class="step red"><div class="sn red">✕</div><div class="sb"><div class="st">모르는 사이트에 개인 정보 입력 금지</div><div class="sd">주민번호·카드번호·계좌번호는 반드시 확인 후!</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 6: 연습문제 ══════════ -->
+<div class="page" id="p6">
+  <div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div>
+
+  <div class="card" style="text-align:center">
+    <div style="font-size:2.5rem;margin-bottom:8px">✏️</div>
+    <div style="font-weight:900;font-size:1.2rem;margin-bottom:5px">오늘 배운 내용 확인!</div>
+    <div style="color:var(--fg2);font-size:.9rem">총 5문제 — 답을 누르면 바로 확인돼요</div>
+  </div>
+
+  <div class="qcard" id="q1">
+    <div class="qn">문제 1 / 5</div>
+    <div class="qq">🌐 웹브라우저는 무엇인가요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q1',false)">① 인터넷에 올리는 사진</button>
+      <button class="qo" onclick="ans(this,'q1',true)">② 인터넷을 볼 수 있게 해주는 프로그램</button>
+      <button class="qo" onclick="ans(this,'q1',false)">③ 스마트폰 충전기</button>
+      <button class="qo" onclick="ans(this,'q1',false)">④ 와이파이 연결 장치</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+
+  <div class="qcard" id="q2">
+    <div class="qn">문제 2 / 5</div>
+    <div class="qq">🍎 아이폰에 기본으로 설치된 브라우저는?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q2',false)">① 크롬 (Chrome)</button>
+      <button class="qo" onclick="ans(this,'q2',false)">② 삼성 인터넷</button>
+      <button class="qo" onclick="ans(this,'q2',true)">③ 사파리 (Safari)</button>
+      <button class="qo" onclick="ans(this,'q2',false)">④ 엣지 (Edge)</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+
+  <div class="qcard" id="q3">
+    <div class="qn">문제 3 / 5</div>
+    <div class="qq">🔒 주소창의 자물쇠(🔒)는 무엇을 의미하나요?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q3',false)">① 사이트가 잠겨서 못 들어가요</button>
+      <button class="qo" onclick="ans(this,'q3',true)">② 개인 정보가 보호되는 안전한 사이트</button>
+      <button class="qo" onclick="ans(this,'q3',false)">③ 비밀번호가 필요해요</button>
+      <button class="qo" onclick="ans(this,'q3',false)">④ 유료 사이트예요</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+
+  <div class="qcard" id="q4">
+    <div class="qn">문제 4 / 5</div>
+    <div class="qq">⭐ 자주 가는 사이트를 저장하는 기능은?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q4',false)">① 방문 기록</button>
+      <button class="qo" onclick="ans(this,'q4',false)">② 다운로드</button>
+      <button class="qo" onclick="ans(this,'q4',true)">③ 즐겨찾기(북마크)</button>
+      <button class="qo" onclick="ans(this,'q4',false)">④ 탭</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+
+  <div class="qcard" id="q5">
+    <div class="qn">문제 5 / 5</div>
+    <div class="qq">🚨 "바이러스 발견! 지금 전화하세요!" 팝업이 뜨면?</div>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q5',false)">① 팝업 번호로 전화한다</button>
+      <button class="qo" onclick="ans(this,'q5',false)">② 팝업 버튼을 눌러 해결한다</button>
+      <button class="qo" onclick="ans(this,'q5',true)">③ 가짜이므로 ✕로 창을 닫는다</button>
+      <button class="qo" onclick="ans(this,'q5',false)">④ 컴퓨터를 버린다</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+
+  <div class="score-wrap" id="scoreWrap">
+    <div class="sc-num" id="scNum">0 / 5</div>
+    <div class="sc-msg" id="scMsg"></div>
+  </div>
+  <button class="reset-btn" onclick="resetQ()">🔄 다시 풀기</button>
+</div>
+
+<!-- ══ BOTTOM BAR ══ -->
+<nav class="bottom-bar">
+  <button class="bb-btn active" onclick="goPage(1,this)"><span class="bb-ico">🌐</span><span class="bb-lbl">브라우저란?</span></button>
+  <button class="bb-btn" onclick="goPage(2,this)"><span class="bb-ico">🔍</span><span class="bb-lbl">종류</span></button>
+  <button class="bb-btn" onclick="goPage(3,this)"><span class="bb-ico">🖱️</span><span class="bb-lbl">사용법</span></button>
+  <button class="bb-btn" onclick="goPage(4,this)"><span class="bb-ico">⭐</span><span class="bb-lbl">주요기능</span></button>
+  <button class="bb-btn" onclick="goPage(5,this)"><span class="bb-ico">⚠️</span><span class="bb-lbl">주의사항</span></button>
+  <button class="bb-btn" onclick="goPage(6,this)"><span class="bb-ico">✏️</span><span class="bb-lbl">연습문제</span></button>
+</nav>
+
+<script>
+// ── NAVIGATION ──
+function goPage(n, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bb-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('p' + n).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── URL CYCLE ──
+const urls = ['www.naver.com', 'www.google.com', 'www.youtube.com', 'www.daum.net', 'www.kakao.com'];
+let ui = 0;
+setInterval(() => {
+  const el = document.getElementById('urlTxt');
+  if (el) { ui = (ui+1)%urls.length; el.textContent = urls[ui]; }
+}, 2200);
+
+// ── QUIZ ──
+const EXP = {
+  q1:{ok:'🎉 정답! 웹브라우저는 크롬·엣지·사파리처럼 인터넷을 볼 수 있게 해주는 프로그램이에요.',ng:'아쉬워요. 웹브라우저는 인터넷을 볼 수 있게 해주는 프로그램이에요.'},
+  q2:{ok:'🎉 정답! 아이폰에는 사파리(🧭)가 기본으로 설치되어 있어요.',ng:'아쉬워요. 아이폰에는 사파리(🧭)가 기본 브라우저예요.'},
+  q3:{ok:'🎉 정답! 🔒 자물쇠는 개인 정보가 보호되는 안전한 사이트 표시예요.',ng:'아쉬워요. 🔒 자물쇠는 보안이 적용된 안전한 사이트라는 표시예요.'},
+  q4:{ok:'🎉 정답! 즐겨찾기에 저장하면 다음에 주소 입력 없이 바로 이동해요.',ng:'아쉬워요. 자주 가는 사이트를 저장하는 기능은 즐겨찾기(북마크)예요.'},
+  q5:{ok:'🎉 정답! 이런 팝업은 100% 가짜 사기예요! ✕로 닫고 절대 전화하지 마세요.',ng:'아쉬워요. 이런 팝업은 100% 가짜 사기예요! ✕로 닫으세요.'}
+};
+let answered = {}, score = 0;
+
+function ans(btn, qid, correct) {
+  if (answered[qid]) return;
+  answered[qid] = true;
+  const opts = btn.closest('.qcard').querySelectorAll('.qo');
+  opts.forEach(o => { o.disabled = true; });
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) {
+    opts.forEach(o => {
+      if (o.getAttribute('onclick') && o.getAttribute('onclick').includes('true')) o.classList.add('correct');
+    });
+  }
+  const fb = document.getElementById(qid + '-fb');
+  fb.textContent = correct ? EXP[qid].ok : EXP[qid].ng;
+  fb.className = 'qfb show ' + (correct ? 'ok' : 'ng');
+  if (correct) score++;
+  if (Object.keys(answered).length === 5) showScore();
+}
+
+function showScore() {
+  const msgs = ['다시 한 번 복습해요! 💪','조금 더 연습해요 😊','잘 하셨어요! 👍','아주 잘 하셨어요! 👏','완벽해요! 훌륭하세요! 🎉🎉'];
+  document.getElementById('scNum').textContent = score + ' / 5';
+  document.getElementById('scMsg').textContent = msgs[score];
+  document.getElementById('scoreWrap').classList.add('show');
+}
+
+function resetQ() {
+  answered = {}; score = 0;
+  ['q1','q2','q3','q4','q5'].forEach(qid => {
+    document.getElementById(qid).querySelectorAll('.qo').forEach(o => { o.disabled = false; o.classList.remove('correct','wrong'); });
+    const fb = document.getElementById(qid+'-fb');
+    fb.className = 'qfb'; fb.textContent = '';
+  });
+  document.getElementById('scoreWrap').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

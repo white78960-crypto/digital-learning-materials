@@ -1,0 +1,1571 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>네이버 지도 사용법</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg: #F5F7F4;
+    --surface: #FFFFFF;
+    --fg: #161B14;
+    --fg-sub: #3A4236;
+    --fg-muted: #727E6C;
+    --accent: #03C75A;
+    --accent-fg: #FFFFFF;
+    --accent-light: #E6FAF0;
+    --accent-mid: #02B350;
+    --accent-deep: #029A45;
+    --green-dark: #0A3D1E;
+    --green-light: #E6FAF0;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --warn: #C4291C;
+    --warn-light: #FEF0EE;
+    --orange: #E07A1C;
+    --orange-light: #FFF5E6;
+    --border: #D6DDD2;
+    --shadow: 0 2px 14px rgba(10,30,10,0.07);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E110D;
+      --surface: #181C17;
+      --fg: #DAE0D6;
+      --fg-sub: #A6B09E;
+      --fg-muted: #5E6A58;
+      --accent: #2EE675;
+      --accent-fg: #001A08;
+      --accent-light: #0A2214;
+      --accent-mid: #38F080;
+      --accent-deep: #2EE675;
+      --green-dark: #9EDBB8;
+      --green-light: #0A2214;
+      --blue: #5B9BFF;
+      --blue-light: #0A1428;
+      --warn: #F56B5E;
+      --warn-light: #200800;
+      --orange: #FFB05C;
+      --orange-light: #1C1004;
+      --border: #2A302A;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0E110D;
+    --surface: #181C17;
+    --fg: #DAE0D6;
+    --fg-sub: #A6B09E;
+    --fg-muted: #5E6A58;
+    --accent: #2EE675;
+    --accent-fg: #001A08;
+    --accent-light: #0A2214;
+    --accent-mid: #38F080;
+    --accent-deep: #2EE675;
+    --green-dark: #9EDBB8;
+    --green-light: #0A2214;
+    --blue: #5B9BFF;
+    --blue-light: #0A1428;
+    --warn: #F56B5E;
+    --warn-light: #200800;
+    --orange: #FFB05C;
+    --orange-light: #1C1004;
+    --border: #2A302A;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, #0A3D1E 0%, #0C5028 40%, #0E6432 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(3,199,90,0.12);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(3,199,90,0.08);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    font-size: 90px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(3,199,90,0.2);
+    border: 1px solid rgba(46,230,117,0.35);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--green-dark);
+    color: var(--accent);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sh-icon {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .sh-icon {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--green-dark);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mh-num {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .mh-num {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-body { min-width: 0; }
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--green-light); color: var(--accent); }
+  .a-warn { background: var(--warn-light);  color: var(--warn); }
+  .a-blue { background: var(--blue-light);  color: var(--blue); }
+  .a-org  { background: var(--orange-light); color: var(--orange); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+  thead { background: var(--green-dark); color: var(--accent); }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) thead { background: var(--accent); color: var(--accent-fg); }
+  }
+  :root[data-theme="dark"] thead { background: var(--accent); color: var(--accent-fg); }
+
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--green-light); color: var(--accent); }
+  .co { background: var(--orange-light); color: var(--orange); }
+  .cw { background: var(--warn-light);  color: var(--warn); }
+  .cb { background: var(--blue-light);  color: var(--blue); }
+
+  .prep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .prep-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+
+  .prep-emoji { font-size: 22px; flex-shrink: 0; }
+  .prep-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .prep-item p  { font-size: 13px; color: var(--fg-sub); line-height: 1.6; }
+
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .safety-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .safety-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .safety-card p { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-deco" aria-hidden="true">📍</div>
+
+  <div class="hero-top">
+    <div class="app-icon">🗺</div>
+    <div>
+      <div class="hero-label">지도 &middot; 내비게이션</div>
+      <div class="hero-appname">네이버 지도 (NAVER Map)</div>
+    </div>
+  </div>
+  <h1>스마트폰으로 길 찾고,<br>주변 정보 한눈에 보기</h1>
+  <p>장소 검색부터 길찾기, 대중교통 안내, 주변 맛집 찾기까지 — 외출할 때 꼭 필요한 네이버 지도 사용법을 안내합니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">🔍 장소 검색</span>
+    <span class="hero-tag">🚗 길찾기</span>
+    <span class="hero-tag">🚌 대중교통</span>
+    <span class="hero-tag">👀 거리뷰</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">소개</button>
+    <button class="nav-tab" role="tab" data-sec="start">시작하기</button>
+    <button class="nav-tab" role="tab" data-sec="search">장소 검색</button>
+    <button class="nav-tab" role="tab" data-sec="route">길찾기</button>
+    <button class="nav-tab" role="tab" data-sec="transit">대중교통</button>
+    <button class="nav-tab" role="tab" data-sec="features">편리한 기능</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- ① 소개 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">🗺 네이버 지도란?</div>
+      <div class="sb-row"><span class="sb-label">서비스 이름</span><span class="sb-val">네이버 지도 (NAVER Map) — 대한민국 대표 지도·내비게이션 앱</span></div>
+      <div class="sb-row"><span class="sb-label">주요 기능</span><span class="sb-val">장소 검색 · 길찾기 · 대중교통 안내 · 내비게이션 · 거리뷰</span></div>
+      <div class="sb-row"><span class="sb-label">이용 비용</span><span class="sb-val">완전 무료 (앱 설치, 길찾기, 내비게이션 모두 무료)</span></div>
+      <div class="sb-row"><span class="sb-label">설치 방법</span><span class="sb-val">플레이스토어 또는 앱스토어에서 「네이버 지도」 검색</span></div>
+      <div class="sb-row"><span class="sb-label">로그인</span><span class="sb-val">네이버 계정 로그인 (로그인 없이도 기본 기능 이용 가능)</span></div>
+      <div class="sb-row"><span class="sb-label">데이터 사용</span><span class="sb-val">인터넷 연결 필요 (Wi-Fi 또는 모바일 데이터)</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">★</div><h2>네이버 지도의 주요 특징</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">🔍</span>
+        <h3>장소 검색</h3>
+        <p>음식점, 병원, 약국, 은행 등 원하는 장소를 검색하고 위치, 영업시간, 전화번호를 확인할 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🚗</span>
+        <h3>자동차 내비게이션</h3>
+        <p>실시간 교통 정보를 반영한 최적 경로를 안내합니다. 음성으로 방향을 알려줍니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🚌</span>
+        <h3>대중교통 안내</h3>
+        <p>버스, 지하철의 실시간 도착 정보와 환승 방법을 상세하게 안내합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🚶</span>
+        <h3>도보 길찾기</h3>
+        <p>걸어서 가는 길을 안내합니다. 지하도, 횡단보도 등 보행자 전용 경로를 알려줍니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">👀</span>
+        <h3>거리뷰</h3>
+        <p>실제 거리 사진으로 주변 모습을 미리 확인할 수 있어 처음 가는 곳도 안심됩니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">⭐</span>
+        <h3>리뷰·별점</h3>
+        <p>음식점, 카페 등의 방문자 리뷰와 별점을 확인하고 좋은 곳을 선택할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">💡</span>
+      <div><strong>네이버 지도는 완전 무료입니다.</strong> 장소 검색, 길찾기, 내비게이션 등 모든 기능을 무료로 사용할 수 있습니다. 별도의 가입비나 이용료가 없습니다.</div>
+    </div>
+  </section>
+
+  <!-- ② 시작하기 -->
+  <section id="start" hidden>
+    <div class="sh"><div class="sh-icon">📋</div><h2>네이버 지도 시작하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>앱 설치하기</h3>
+          <p>스마트폰에 네이버 지도 앱을 설치합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱스토어 열기</h4>
+            <p>안드로이드는 <strong>플레이스토어</strong>, 아이폰은 <strong>앱스토어</strong>를 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「네이버 지도」 검색</h4>
+            <p>검색창에 <strong>네이버 지도</strong>라고 입력합니다. 초록색 지도 모양 아이콘의 앱이 나타납니다.</p>
+            <div class="ms-tip">💡 「네이버 맵」이라고 검색해도 같은 앱이 나옵니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>설치 버튼 누르기</h4>
+            <p><strong>설치</strong>(안드로이드) 또는 <strong>받기</strong>(아이폰) 버튼을 눌러 설치합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>앱 처음 실행하기</h3>
+          <p>설치 후 처음 실행할 때 필요한 설정입니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱 열기</h4>
+            <p>설치된 <strong>네이버 지도</strong> 앱을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>위치 권한 허용</h4>
+            <p>「위치 정보를 허용하시겠습니까?」라는 팝업이 나오면 <strong>「앱 사용 중에만 허용」</strong>을 선택합니다.</p>
+            <div class="ms-tip">💡 위치 권한을 허용해야 내 위치가 지도에 표시되고, 길찾기가 정확해집니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>알림 허용 (선택)</h4>
+            <p>알림을 허용하면 길안내 중 방향 알림, 교통 정보 등을 받을 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>네이버 로그인 (선택)</h4>
+            <p>네이버 계정으로 로그인하면 <strong>즐겨찾기</strong>를 저장하고 다른 기기에서도 사용할 수 있습니다. 로그인 없이도 기본 기능은 모두 사용 가능합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>지도 화면 이해하기</h3>
+          <p>기본 화면의 각 부분이 무엇인지 알아봅니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>검색창</h4>
+            <p>화면 상단에 있습니다. 여기에 장소 이름, 주소, 전화번호 등을 입력하여 검색합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>지도 화면</h4>
+            <p>가운데 넓은 부분입니다. 손가락으로 <strong>드래그</strong>하면 지도가 이동하고, <strong>두 손가락을 벌리면</strong> 확대, <strong>오므리면</strong> 축소됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>내 위치 버튼</h4>
+            <p>화면 오른쪽의 <strong>나침반(◎) 모양 버튼</strong>을 누르면 현재 내 위치로 지도가 이동합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>하단 메뉴</h4>
+            <p>화면 아래에 <strong>「홈」 「길찾기」 「버스」 「지하철」 「MY」</strong> 메뉴가 있습니다.</p>
+            <div class="ms-tip">💡 「MY」 메뉴에서 즐겨찾기, 최근 검색 등을 확인할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>GPS 설정 팁:</strong> 지도가 정확하게 작동하려면 스마트폰의 <strong>위치 서비스(GPS)</strong>가 켜져 있어야 합니다. 설정 → 위치에서 확인하세요.</div>
+    </div>
+  </section>
+
+  <!-- ③ 장소 검색 -->
+  <section id="search" hidden>
+    <div class="sh"><div class="sh-icon">🔍</div><h2>장소 검색하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>이름으로 검색하기</h3>
+          <p>찾고 싶은 장소의 이름을 직접 검색합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>검색창 누르기</h4>
+            <p>앱 상단의 <strong>검색창</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>장소 이름 입력</h4>
+            <p>찾고 싶은 장소를 입력합니다. 예: <strong>「서울역」</strong>, <strong>「○○병원」</strong>, <strong>「이마트 ○○점」</strong></p>
+            <div class="ms-tip">💡 정확한 이름을 모르면 종류만 입력해도 됩니다. 예: 「내 근처 약국」, 「강남역 맛집」</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>검색 결과 확인</h4>
+            <p>검색 결과가 목록으로 나타납니다. 원하는 장소를 누르면 <strong>상세 정보</strong>를 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>상세 정보 확인</h4>
+            <p>장소의 <strong>주소, 전화번호, 영업시간, 사진, 리뷰</strong>를 확인할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>주소로 검색하기</h3>
+          <p>정확한 주소를 알 때 사용합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>주소 입력</h4>
+            <p>검색창에 주소를 입력합니다. 예: <strong>「서울시 종로구 세종대로 175」</strong></p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>지도에서 위치 확인</h4>
+            <p>입력한 주소의 위치가 지도에 <strong>빨간 핀</strong>으로 표시됩니다.</p>
+            <div class="ms-tip">💡 도로명 주소와 지번 주소 모두 검색 가능합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>주변 장소 찾기</h3>
+          <p>내 주변의 편의시설을 빠르게 찾습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>카테고리 버튼 사용</h4>
+            <p>검색창 아래에 <strong>「음식점」 「카페」 「편의점」 「약국」 「주유소」</strong> 등 카테고리 버튼이 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>카테고리 선택</h4>
+            <p>원하는 카테고리를 누르면 현재 위치 주변의 해당 장소가 지도에 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>목록 보기</h4>
+            <p>지도 아래의 목록을 위로 올리면 주변 장소가 <strong>거리순</strong>으로 정렬되어 나타납니다.</p>
+            <div class="ms-tip">💡 「내 근처 약국」처럼 검색하면 현재 위치에서 가까운 약국을 바로 찾을 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📌</div><h2>장소 상세 정보에서 할 수 있는 것</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📞</span>
+          <h3>전화 걸기</h3>
+        </div>
+        <p>전화번호를 누르면 바로 전화를 걸 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🗺</span>
+          <h3>길찾기</h3>
+        </div>
+        <p>「길찾기」 버튼을 누르면 그 장소까지 가는 방법을 안내받습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">⭐</span>
+          <h3>즐겨찾기</h3>
+        </div>
+        <p>별 모양을 눌러 저장하면 나중에 쉽게 다시 찾을 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📤</span>
+          <h3>공유하기</h3>
+        </div>
+        <p>장소 정보를 카카오톡 등으로 가족이나 친구에게 보낼 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">💡</span>
+      <div><strong>음성 검색:</strong> 검색창 오른쪽의 <strong>마이크(🎤) 버튼</strong>을 누르고 말하면 글자를 입력하지 않아도 장소를 검색할 수 있습니다. 예: 「가까운 병원 찾아줘」</div>
+    </div>
+  </section>
+
+  <!-- ④ 길찾기 -->
+  <section id="route" hidden>
+    <div class="sh"><div class="sh-icon">🧭</div><h2>길찾기 사용법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>길찾기 시작하기</h3>
+          <p>출발지와 도착지를 설정합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「길찾기」 메뉴 누르기</h4>
+            <p>하단 메뉴에서 <strong>「길찾기」</strong>를 누릅니다. 또는 장소 상세 화면에서 <strong>「길찾기」</strong> 버튼을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>출발지 설정</h4>
+            <p><strong>출발</strong> 칸을 누릅니다. <strong>「내 위치」</strong>를 선택하면 현재 위치가 출발지가 됩니다. 다른 장소를 출발지로 하려면 직접 입력합니다.</p>
+            <div class="ms-tip">💡 대부분의 경우 출발지는 「내 위치」로 자동 설정됩니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>도착지 설정</h4>
+            <p><strong>도착</strong> 칸을 누르고 가고 싶은 장소를 입력합니다. 예: <strong>「서울역」</strong>, <strong>「○○병원」</strong></p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>이동 수단 선택</h4>
+            <p>상단에서 이동 수단을 선택합니다: <strong>🚗 자동차</strong>, <strong>🚌 대중교통</strong>, <strong>🚶 도보</strong>, <strong>🚲 자전거</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>자동차 내비게이션 사용하기</h3>
+          <p>운전할 때 음성으로 길을 안내받습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>자동차 경로 확인</h4>
+            <p>🚗 자동차를 선택하면 여러 경로가 나타납니다. <strong>예상 시간</strong>과 <strong>거리</strong>, <strong>통행료</strong>가 함께 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>경로 선택</h4>
+            <p>원하는 경로를 선택합니다. <span class="chip cg">최적</span> <span class="chip cb">최단거리</span> <span class="chip co">무료도로</span> 등을 비교할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>「안내 시작」 누르기</h4>
+            <p><strong>「안내 시작」</strong> 버튼을 누르면 <strong>음성 내비게이션</strong>이 시작됩니다. 화면에 경로가 표시되고 음성으로 방향을 안내합니다.</p>
+            <div class="ms-tip">💡 스마트폰을 차량 거치대에 고정하고 사용하세요. 운전 중 스마트폰 조작은 위험합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>도보 길찾기 사용하기</h3>
+          <p>걸어서 가는 길을 안내받습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>도보 선택</h4>
+            <p>이동 수단에서 <strong>🚶 도보</strong>를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>경로 확인</h4>
+            <p>걸어서 가는 경로가 지도에 표시됩니다. <strong>예상 소요 시간</strong>과 <strong>거리</strong>를 확인할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>「안내 시작」 누르기</h4>
+            <p>안내를 시작하면 화면에 걸어갈 방향이 <strong>파란 화살표</strong>로 표시됩니다. 횡단보도, 교차로에서 방향을 안내합니다.</p>
+            <div class="ms-tip">💡 보행 중에도 주변을 살피며 안전하게 이동하세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🚗</div><h2>이동 수단별 비교</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>이동 수단</th>
+            <th>안내 내용</th>
+            <th>특징</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🚗 자동차</strong></td>
+            <td>실시간 교통 반영 경로, 예상 시간, 통행료</td>
+            <td><span class="chip cg">음성 내비</span></td>
+          </tr>
+          <tr>
+            <td><strong>🚌 대중교통</strong></td>
+            <td>버스·지하철 노선, 환승, 실시간 도착 정보</td>
+            <td><span class="chip cg">실시간 정보</span></td>
+          </tr>
+          <tr>
+            <td><strong>🚶 도보</strong></td>
+            <td>보행자 전용 경로, 횡단보도, 지하도</td>
+            <td><span class="chip cb">안전 경로</span></td>
+          </tr>
+          <tr>
+            <td><strong>🚲 자전거</strong></td>
+            <td>자전거 도로 중심 경로, 경사도 정보</td>
+            <td><span class="chip co">자전거 도로</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-org">
+      <span class="a-icon">⚠️</span>
+      <div><strong>내비게이션 사용 시 주의:</strong> 운전 중에는 반드시 차량 거치대에 고정하고, 음성 안내를 활용하세요. 화면을 보며 운전하면 사고 위험이 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑤ 대중교통 -->
+  <section id="transit" hidden>
+    <div class="sh"><div class="sh-icon">🚌</div><h2>대중교통 이용하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>대중교통 길찾기</h3>
+          <p>버스와 지하철을 이용한 경로를 안내받습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>출발지·도착지 입력</h4>
+            <p>길찾기 화면에서 출발지와 도착지를 입력하고 <strong>🚌 대중교통</strong>을 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>경로 목록 확인</h4>
+            <p>여러 경로가 나타납니다. 각 경로에 <strong>소요 시간, 환승 횟수, 요금</strong>이 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>경로 상세 보기</h4>
+            <p>원하는 경로를 누르면 <strong>어디서 타고, 어디서 내리고, 어디서 환승</strong>하는지 상세하게 안내합니다.</p>
+            <div class="ms-tip">💡 경로를 선택할 때 「최소 환승」을 누르면 갈아타는 횟수가 적은 경로를 볼 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>실시간 도착 정보 확인</h4>
+            <p>버스가 <strong>몇 분 후에 도착</strong>하는지 실시간으로 확인할 수 있습니다. 지하철도 <strong>다음 열차 시간</strong>이 표시됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>버스 정보 확인하기</h3>
+          <p>실시간 버스 도착 정보를 확인합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「버스」 메뉴 누르기</h4>
+            <p>하단 메뉴에서 <strong>「버스」</strong>를 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>버스 번호 검색</h4>
+            <p>타고 싶은 버스 번호를 입력합니다. 예: <strong>「370번」</strong>, <strong>「간선 402」</strong></p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>노선도 확인</h4>
+            <p>해당 버스의 전체 노선(정류장 목록)이 표시됩니다. <strong>내 위치 근처 정류장</strong>을 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>도착 시간 확인</h4>
+            <p>선택한 정류장에 버스가 <strong>몇 분 후 도착</strong>하는지 실시간으로 볼 수 있습니다.</p>
+            <div class="ms-tip">💡 자주 타는 버스는 ⭐ 즐겨찾기에 추가하면 바로 확인할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>지하철 정보 확인하기</h3>
+          <p>지하철 노선도와 시간표를 확인합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「지하철」 메뉴 누르기</h4>
+            <p>하단 메뉴에서 <strong>「지하철」</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>노선도 보기</h4>
+            <p>전체 지하철 노선도가 표시됩니다. 손가락으로 확대/축소하여 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>역 정보 확인</h4>
+            <p>역 이름을 누르면 <strong>시간표, 출구 정보, 주변 시설</strong>을 볼 수 있습니다.</p>
+            <div class="ms-tip">💡 환승역에서는 몇 호선으로 갈아타는지, 환승 통로 위치도 안내합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📌</div><h2>대중교통 길찾기에서 확인할 수 있는 정보</h2></div>
+
+    <div class="prep-list">
+      <div class="prep-item">
+        <span class="prep-emoji">⏱</span>
+        <div>
+          <h3>총 소요 시간</h3>
+          <p>출발지에서 도착지까지 걸리는 전체 시간 (도보 이동 시간 포함)</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🔄</span>
+        <div>
+          <h3>환승 정보</h3>
+          <p>몇 번 갈아타는지, 어느 역/정류장에서 갈아타는지 상세 안내</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">💰</span>
+        <div>
+          <h3>예상 요금</h3>
+          <p>교통카드 기준 예상 교통비 (일반/청소년/어린이 구분)</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🚶</span>
+        <div>
+          <h3>도보 이동 거리</h3>
+          <p>정류장/역까지 걸어가야 하는 거리와 시간</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>출발 시간 설정:</strong> 길찾기 화면에서 <strong>「지금 출발」</strong> 대신 <strong>「출발 시간 설정」</strong>을 누르면 특정 시간에 출발하거나 도착해야 하는 경로를 검색할 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑥ 편리한 기능 -->
+  <section id="features" hidden>
+    <div class="sh"><div class="sh-icon">⚡</div><h2>알아두면 편리한 기능</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">👀</span>
+          <h3>거리뷰</h3>
+        </div>
+        <p>실제 거리 사진으로 주변 모습을 미리 확인합니다. 처음 가는 곳의 건물 외관을 미리 볼 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">⭐</span>
+          <h3>즐겨찾기</h3>
+        </div>
+        <p>자주 가는 장소를 저장합니다. 집, 회사, 병원 등을 저장하면 길찾기가 빨라집니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📥</span>
+          <h3>오프라인 지도</h3>
+        </div>
+        <p>미리 지도를 다운로드하면 인터넷이 안 되는 곳에서도 지도를 볼 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📤</span>
+          <h3>장소 공유</h3>
+        </div>
+        <p>장소 정보를 카카오톡으로 보낼 수 있습니다. 약속 장소를 공유할 때 편리합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🅿️</span>
+          <h3>주차장 정보</h3>
+        </div>
+        <p>목적지 주변 주차장 위치와 요금 정보를 확인할 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🔔</span>
+          <h3>하차 알림</h3>
+        </div>
+        <p>버스/지하철 이용 시 내릴 역에 가까워지면 알림을 받을 수 있습니다.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">👀</div><h2>거리뷰 사용법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">📸</div>
+        <div class="mh-info">
+          <h3>실제 거리 모습 미리 보기</h3>
+          <p>처음 가는 곳의 모습을 미리 확인합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>장소 검색 후 거리뷰 선택</h4>
+            <p>장소를 검색한 후 상세 화면에서 <strong>「거리뷰」</strong> 버튼을 누릅니다. 또는 지도에서 원하는 위치를 길게 누르면 거리뷰를 선택할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>360도 둘러보기</h4>
+            <p>화면을 <strong>손가락으로 드래그</strong>하면 상하좌우로 주변을 둘러볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>이동하기</h4>
+            <p>바닥에 표시된 <strong>화살표 방향</strong>을 누르면 그 방향으로 이동할 수 있습니다.</p>
+            <div class="ms-tip">💡 병원, 관공서 등 처음 방문하는 장소의 건물 외관을 미리 확인하면 찾기 쉽습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">⭐</div><h2>즐겨찾기 등록 방법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">🏠</div>
+        <div class="mh-info">
+          <h3>자주 가는 장소 저장하기</h3>
+          <p>집, 직장 등을 등록하면 길찾기가 편해집니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>장소 검색</h4>
+            <p>저장하고 싶은 장소를 검색합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>별표(⭐) 누르기</h4>
+            <p>장소 상세 화면에서 <strong>⭐ 별표</strong> 버튼을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>그룹 선택</h4>
+            <p><strong>「집」 「직장」</strong> 또는 새로운 그룹에 저장합니다. 집과 직장을 등록하면 길찾기에서 바로 선택할 수 있습니다.</p>
+            <div class="ms-tip">💡 하단의 「MY」 메뉴에서 저장한 즐겨찾기 목록을 확인할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📤</div><h2>장소 공유 방법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">💬</div>
+        <div class="mh-info">
+          <h3>카카오톡으로 장소 보내기</h3>
+          <p>약속 장소를 가족이나 친구에게 보냅니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>장소 검색</h4>
+            <p>공유할 장소를 검색하여 상세 화면을 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「공유」 버튼 누르기</h4>
+            <p>상세 화면에서 <strong>「공유」(📤)</strong> 버튼을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>카카오톡 선택</h4>
+            <p>공유 방법 중 <strong>「카카오톡」</strong>을 선택하고, 보낼 사람을 선택한 후 <strong>「보내기」</strong>를 누릅니다.</p>
+            <div class="ms-tip">💡 받는 사람이 링크를 누르면 네이버 지도에서 해당 장소를 바로 볼 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>실시간 교통 정보:</strong> 네이버 지도는 도로 혼잡도를 <strong style="color: var(--accent);">초록(원활)</strong>, <strong style="color: var(--orange);">주황(서행)</strong>, <strong style="color: var(--warn);">빨강(정체)</strong>으로 표시합니다. 출발 전에 도로 상태를 확인하세요.</div>
+    </div>
+  </section>
+
+  <!-- ⑦ FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">❓</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>네이버 지도는 무료인가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네, 네이버 지도의 모든 기능은 <strong>완전 무료</strong>입니다. 장소 검색, 길찾기, 내비게이션, 거리뷰 등 모든 기능을 돈을 내지 않고 사용할 수 있습니다. 다만, 인터넷(Wi-Fi 또는 모바일 데이터)이 필요합니다.</div>
+      </details>
+
+      <details>
+        <summary>내 위치가 정확하지 않아요. 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">먼저 스마트폰의 <strong>위치 서비스(GPS)</strong>가 켜져 있는지 확인하세요. 설정 → 위치에서 확인할 수 있습니다. 건물 안이나 지하에서는 GPS 신호가 약해서 위치가 부정확할 수 있습니다. 밖으로 나가면 위치가 정확해집니다. 그래도 안 되면 앱을 껐다 다시 켜보세요.</div>
+      </details>
+
+      <details>
+        <summary>인터넷이 안 되는 곳에서도 쓸 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네이버 지도의 <strong>오프라인 지도</strong> 기능을 사용하면 됩니다. 미리 지도를 다운로드해두면 인터넷 없이도 지도를 볼 수 있습니다. 다만, 실시간 길찾기나 교통 정보, 장소 검색 등은 인터넷이 필요합니다. 여행 전에 해당 지역의 지도를 미리 다운로드해두세요.</div>
+      </details>
+
+      <details>
+        <summary>네이버 지도와 카카오맵 중 어떤 걸 쓰는 게 좋나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">두 앱 모두 훌륭합니다. <strong>네이버 지도</strong>는 장소 리뷰, 블로그 연동 정보가 풍부하고, 거리뷰가 편리합니다. <strong>카카오맵</strong>은 카카오톡과 연동이 편리합니다. 취향에 따라 선택하시면 됩니다. 두 앱을 함께 설치하고 상황에 따라 사용하는 것도 좋은 방법입니다.</div>
+      </details>
+
+      <details>
+        <summary>내비게이션을 사용하면 데이터가 많이 드나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">내비게이션 사용 시 1시간에 약 <strong>5~15MB</strong> 정도의 데이터가 소모됩니다. 일반적인 데이터 요금제로 충분히 사용할 수 있는 양입니다. 장거리 운전 시에도 크게 걱정하지 않아도 됩니다. 데이터가 걱정되면 출발 전 Wi-Fi에서 경로를 검색해두세요.</div>
+      </details>
+
+      <details>
+        <summary>지도에서 약국이나 병원을 빨리 찾는 방법이 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">검색창에 <strong>「내 근처 약국」</strong> 또는 <strong>「주변 병원」</strong>이라고 입력하면 현재 위치 가까운 곳부터 목록이 나옵니다. 또는 검색창 아래의 <strong>카테고리 버튼</strong>에서 「약국」「병원」을 바로 선택할 수도 있습니다. 영업 중인 곳만 볼 수 있어 급할 때 유용합니다.</div>
+      </details>
+
+      <details>
+        <summary>버스가 언제 오는지 어떻게 알 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">하단 메뉴의 <strong>「버스」</strong>를 누르고 버스 번호를 검색하면 각 정류장에 버스가 <strong>몇 분 후 도착</strong>하는지 실시간으로 볼 수 있습니다. 또는 검색창에 <strong>정류장 이름</strong>을 검색하면 해당 정류장에 오는 모든 버스의 도착 시간을 한 번에 볼 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>즐겨찾기에 집 주소를 등록하면 다른 사람이 볼 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">아닙니다. 즐겨찾기는 <strong>본인의 네이버 계정에만 저장</strong>되며, 다른 사람에게 공개되지 않습니다. 안심하고 집, 직장 등 자주 가는 장소를 등록하세요. 다만, 다른 사람에게 스마트폰을 빌려줄 때는 주의하세요.</div>
+      </details>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🛡</div><h2>안전하게 사용하기</h2></div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <h3>🚗 운전 중 주의</h3>
+        <p>내비게이션 사용 시 반드시 차량 거치대에 고정하세요. 운전 중 스마트폰 조작은 법규 위반이며 사고 위험이 있습니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🚶 보행 중 주의</h3>
+        <p>도보 안내를 받을 때도 화면만 보지 말고 주변을 살피세요. 횡단보도에서는 반드시 신호를 확인하세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🔋 배터리 관리</h3>
+        <p>내비게이션은 배터리를 많이 사용합니다. 장거리 이동 시 보조배터리나 차량 충전기를 준비하세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>📍 위치 정보 보호</h3>
+        <p>집 주소 등 위치 정보는 개인정보입니다. 모르는 사람에게 위치를 공유하지 마세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>📡 실시간 정보 확인</h3>
+        <p>공사, 사고 등으로 길이 막힐 수 있습니다. 출발 전 교통 정보를 확인하세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🗺 경로 미리 확인</h3>
+        <p>중요한 약속이 있으면 전날 미리 경로를 검색해두세요. 당일 여유 있게 출발할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-blue" style="margin-top: 20px;">
+      <span class="a-icon">📞</span>
+      <div><strong>도움이 필요하면:</strong> 네이버 지도 앱 내 「설정 → 고객센터」에서 문의 가능 · 네이버 고객센터 ☎ 1588-3820</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>

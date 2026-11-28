@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>건강보험25시 앱 가이드</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* Layout: hero + sticky nav + tabbed sections, teal-green accent for health brand */
+  :root {
+    --bg: #F4F7F5;
+    --surface: #FFFFFF;
+    --fg: #182820;
+    --fg-sub: #3D5248;
+    --fg-muted: #7A9188;
+    --accent: #0B7A5A;
+    --accent-2: #0E9870;
+    --accent-light: #E0F3EC;
+    --accent-mid: #2DAB84;
+    --warn: #B45309;
+    --warn-light: #FEF3E2;
+    --info: #1D6FA4;
+    --info-light: #E0F0FB;
+    --border: #D8E8E0;
+    --shadow-sm: 0 1px 4px rgba(0,40,20,0.07);
+    --shadow: 0 2px 14px rgba(0,40,20,0.09);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0C1812;
+      --surface: #142210;
+      --fg: #DFF0E8;
+      --fg-sub: #8BBBA0;
+      --fg-muted: #4A6E5A;
+      --accent: #2DBF8C;
+      --accent-2: #3DD49E;
+      --accent-light: #052818;
+      --accent-mid: #25A87A;
+      --warn: #F59E0B;
+      --warn-light: #1E1200;
+      --info: #60B8F0;
+      --info-light: #071825;
+      --border: #1E3828;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.25);
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0C1812;
+    --surface: #142210;
+    --fg: #DFF0E8;
+    --fg-sub: #8BBBA0;
+    --fg-muted: #4A6E5A;
+    --accent: #2DBF8C;
+    --accent-2: #3DD49E;
+    --accent-light: #052818;
+    --accent-mid: #25A87A;
+    --warn: #F59E0B;
+    --warn-light: #1E1200;
+    --info: #60B8F0;
+    --info-light: #071825;
+    --border: #1E3828;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.25);
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(145deg, #064A36 0%, #0B7A5A 50%, #0EA873 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 50%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-icon {
+    width: 60px; height: 60px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.7;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    opacity: 0.95;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.82;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ── Nav ── */
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── Content ── */
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  /* ── Section header ── */
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sh h2 {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  /* ── Overview summary ── */
+  .overview-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .overview-box .ob-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ob-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 7px;
+    align-items: start;
+  }
+
+  .ob-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 1px;
+  }
+
+  .ob-val { color: var(--fg-sub); }
+
+  /* ── Feature grid ── */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+  }
+
+  .feat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .feat-emoji {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .feat-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--fg);
+  }
+
+  .feat-card p {
+    font-size: 12.5px;
+    color: var(--fg-sub);
+    line-height: 1.6;
+  }
+
+  /* ── Steps ── */
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-n {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--fg);
+  }
+
+  .step p {
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.6;
+  }
+
+  .step-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  /* ── Alerts ── */
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+  .alert-ok  { background: var(--accent-light); color: var(--accent); }
+  .alert-warn { background: var(--warn-light);  color: var(--warn); }
+  .alert-info { background: var(--info-light);  color: var(--info); }
+  .alert-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Menu path ── */
+  .menu-path {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 100px;
+    padding: 3px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .menu-path span { opacity: 0.6; }
+
+  /* ── Feature detail cards ── */
+  .detail-cards { display: flex; flex-direction: column; gap: 14px; }
+
+  .dc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dc-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .dc-emoji {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .dc h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  .dc-sub {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .dc-body {
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.7;
+  }
+
+  .dc-list {
+    list-style: none;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .dc-list li {
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--fg-sub);
+  }
+
+  .dc-list li::before {
+    content: '·';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── Table ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 340px;
+  }
+
+  thead { background: var(--accent); color: #fff; }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  /* ── FAQ ── */
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-icon { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-icon { transform: rotate(180deg); }
+
+  .faq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Chips ── */
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .chip-g { background: var(--accent-light); color: var(--accent); }
+  .chip-o { background: var(--warn-light); color: var(--warn); }
+  .chip-b { background: var(--info-light); color: var(--info); }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .ob-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="app-icon">🏥</div>
+    <div>
+      <div class="hero-label">국민건강보험공단 공식 앱</div>
+      <div class="hero-appname">건강보험25시</div>
+    </div>
+  </div>
+  <h1>24시간, 언제 어디서나<br>건강보험 서비스 한 번에</h1>
+  <p>보험료 납부부터 건강검진 결과 조회, 모바일 건강보험증 발급, 환급금 신청까지— 창구 방문 없이 스마트폰으로 모두 처리합니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📱 iOS · Android</span>
+    <span class="hero-tag">🆓 무료</span>
+    <span class="hero-tag">🔐 공동·간편 인증</span>
+    <span class="hero-tag">🏢 국민건강보험공단</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">앱 소개</button>
+    <button class="nav-tab" role="tab" data-sec="install">설치·로그인</button>
+    <button class="nav-tab" role="tab" data-sec="features">주요 기능</button>
+    <button class="nav-tab" role="tab" data-sec="howto">사용법</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- ① 앱 소개 -->
+  <section id="intro">
+    <div class="overview-box">
+      <div class="ob-title">🏥 앱 기본 정보</div>
+      <div class="ob-row"><span class="ob-label">앱 이름</span><span class="ob-val">건강보험25시</span></div>
+      <div class="ob-row"><span class="ob-label">개발사</span><span class="ob-val">국민건강보험공단 (공식)</span></div>
+      <div class="ob-row"><span class="ob-label">지원 OS</span><span class="ob-val">iOS 13 이상 · Android 8 이상</span></div>
+      <div class="ob-row"><span class="ob-label">이용 요금</span><span class="ob-val">무료 (데이터 요금 별도)</span></div>
+      <div class="ob-row"><span class="ob-label">로그인 방법</span><span class="ob-val">공동인증서 · 카카오 · PASS · 삼성패스 · 아이디/비밀번호</span></div>
+      <div class="ob-row"><span class="ob-label">고객센터</span><span class="ob-val">☎ 1577-1000 (24시간 자동응답 / 평일 상담 가능)</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">★</div><h2>앱의 핵심 가치</h2></div>
+
+    <div class="feat-grid">
+      <div class="feat-card">
+        <span class="feat-emoji">🕐</span>
+        <h3>24시간 365일</h3>
+        <p>공휴일·심야에도 보험료 납부·증명서 발급 등 대부분의 서비스를 이용할 수 있습니다.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-emoji">🏢</span>
+        <h3>창구 방문 불필요</h3>
+        <p>공단 지사 방문 없이 민원 신청·보험료 모의계산·각종 조회를 앱에서 처리합니다.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-emoji">🤖</span>
+        <h3>AI 건강 관리</h3>
+        <p>건강검진 결과를 AI가 분석하고, 맞춤형 건강 정보와 서비스를 추천합니다.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-emoji">👨‍👩‍👧</span>
+        <h3>가족 건강 통합</h3>
+        <p>자녀·부모의 건강정보를 공유 등록해 한 앱에서 가족 건강을 함께 관리합니다.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-emoji">📄</span>
+        <h3>즉시 증명서 발급</h3>
+        <p>건강보험료 납부확인서, 자격확인서 등을 즉시 발급해 PDF로 저장·공유할 수 있습니다.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-emoji">🔍</span>
+        <h3>주변 기관 검색</h3>
+        <p>위치 기반으로 가까운 병원·약국·장기요양시설·돌봄센터를 지도에서 찾습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 설치·로그인 -->
+  <section id="install" hidden>
+    <div class="sh"><div class="sh-icon">↓</div><h2>설치 방법</h2></div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h3>앱 스토어에서 검색</h3>
+          <p><strong>App Store(iOS)</strong> 또는 <strong>Google Play(Android)</strong>에서 <strong>「건강보험25시」</strong>를 검색합니다. 개발자가 <strong>국민건강보험공단</strong>인지 반드시 확인하세요.</p>
+          <p class="step-tip">⚠ 유사 앱 주의 — 개발자명이 다른 앱은 공식 앱이 아닙니다.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h3>설치 및 실행</h3>
+          <p>설치 후 앱을 실행합니다. 앱이 카메라(수어·AI OCR), 마이크(음성 검색), 위치(주변 기관 검색), 저장공간(인증서 보관) 권한을 요청합니다. 필요한 기능에 맞게 허용합니다.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h3>로그인 방법 선택</h3>
+          <p>아래 중 하나로 로그인합니다.</p>
+          <p style="margin-top: 8px; font-size: 13.5px; color: var(--fg-sub);">
+            &nbsp;· <strong>공동인증서</strong> (구 공인인증서)<br>
+            &nbsp;· <strong>간편 인증</strong> — 카카오, PASS, 삼성패스, 네이버, 토스 등<br>
+            &nbsp;· <strong>아이디 · 비밀번호</strong> (공단 홈페이지 가입 계정)
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">4</div>
+        <div>
+          <h3>간편 비밀번호(PIN) 설정</h3>
+          <p>최초 로그인 후 6자리 PIN 또는 생체 인증(지문·Face ID)을 설정하면, 이후 빠르게 접속할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">5</div>
+        <div>
+          <h3>가족 건강정보 공유 연동 (선택)</h3>
+          <p>설정 → 가족건강 공유에서 자녀·부모를 등록하면 가족의 건강검진 결과·진료 내역을 한 앱에서 확인할 수 있습니다. <strong>상대방의 동의</strong>가 필요합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-ok" style="margin-top: 16px;">
+      <span class="alert-icon">✅</span>
+      <div>국민건강보험 가입자라면 별도 신청 없이 로그인 즉시 본인의 건강보험 정보를 조회할 수 있습니다.</div>
+    </div>
+    <div class="alert alert-info">
+      <span class="alert-icon">ℹ️</span>
+      <div>직장가입자·지역가입자·피부양자 모두 동일하게 사용할 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ③ 주요 기능 -->
+  <section id="features" hidden>
+    <div class="sh"><div class="sh-icon">≡</div><h2>주요 기능 한눈에</h2></div>
+
+    <div class="table-wrap" style="margin-bottom: 28px;">
+      <table>
+        <thead>
+          <tr>
+            <th>카테고리</th>
+            <th>기능</th>
+            <th>로그인 필요</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>건강보험증</strong></td><td>모바일 건강보험증 발급 · QR 제시</td><td><span class="chip chip-g">필요</span></td></tr>
+          <tr><td><strong>보험료</strong></td><td>납부 조회 · 납부 · 모의 계산 · 환급금 신청</td><td><span class="chip chip-g">필요</span></td></tr>
+          <tr><td><strong>건강검진</strong></td><td>결과 조회 · AI 분석 · 대상 여부 확인</td><td><span class="chip chip-g">필요</span></td></tr>
+          <tr><td><strong>진료 내역</strong></td><td>진료받은 병원 · 약국 · 처방 내역 조회</td><td><span class="chip chip-g">필요</span></td></tr>
+          <tr><td><strong>증명서</strong></td><td>납부확인서 · 자격확인서 즉시 발급</td><td><span class="chip chip-g">필요</span></td></tr>
+          <tr><td><strong>민원 신청</strong></td><td>각종 급여 신청 · 이의 신청 · 출산비 등</td><td><span class="chip chip-g">필요</span></td></tr>
+          <tr><td><strong>건강생활지원금</strong></td><td>지원금 적립 · 신청 (건강생활 실천 시)</td><td><span class="chip chip-g">필요</span></td></tr>
+          <tr><td><strong>기관 찾기</strong></td><td>주변 병원 · 약국 · 장기요양시설 검색</td><td><span class="chip chip-o">불필요</span></td></tr>
+          <tr><td><strong>상담</strong></td><td>채팅 상담 · 수어 화상 상담 · 고객센터 연결</td><td><span class="chip chip-o">불필요</span></td></tr>
+          <tr><td><strong>가족 건강</strong></td><td>자녀 · 부모 건강정보 공유 열람</td><td><span class="chip chip-g">필요</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sh"><div class="sh-icon">🔍</div><h2>핵심 기능 상세</h2></div>
+
+    <div class="detail-cards">
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-emoji">🪪</div>
+          <div>
+            <h3>모바일 건강보험증</h3>
+            <div class="dc-sub">병원·약국 창구에서 실물 카드 대체</div>
+          </div>
+        </div>
+        <div class="dc-body">
+          앱 로그인 후 자동 발급되는 디지털 보험증입니다. QR코드 방식으로 의료기관 창구에서 스캔하면 본인 확인이 완료됩니다. 보안을 위해 QR코드는 주기적으로 자동 갱신되며, 화면 캡처는 차단됩니다.
+          <ul class="dc-list">
+            <li>실물 건강보험증과 동일한 법적 효력</li>
+            <li>피부양자(가족) 보험증 조회 가능</li>
+            <li>인터넷 미연결 상태에서도 한시적 사용 가능</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-emoji">💰</div>
+          <div>
+            <h3>보험료 조회 · 납부 · 환급금</h3>
+            <div class="dc-sub">고지서 없이 스마트폰으로 바로 처리</div>
+          </div>
+        </div>
+        <div class="dc-body">
+          월별 보험료 고지 내역을 조회하고 카드·계좌이체로 즉시 납부할 수 있습니다. 미납 보험료와 환급금 발생 여부도 확인 가능합니다.
+          <ul class="dc-list">
+            <li>보험료 납부 — 신용카드, 계좌이체 지원</li>
+            <li>환급금 신청 — 과오납 환급금 계좌로 직접 청구</li>
+            <li>보험료 모의 계산 — 직장·지역 가입 유형별 예상 보험료 산출</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-emoji">🩺</div>
+          <div>
+            <h3>건강검진 결과 조회 및 AI 분석</h3>
+            <div class="dc-sub">검진 결과를 쉬운 말로 해설</div>
+          </div>
+        </div>
+        <div class="dc-body">
+          국가건강검진 결과를 조회하고, AI가 수치를 분석해 이해하기 쉬운 언어로 설명해 줍니다. 최근 수년치 결과를 비교해 추이를 확인할 수 있습니다.
+          <ul class="dc-list">
+            <li>일반건강검진·암검진 결과 열람</li>
+            <li>올해 검진 대상 여부 및 가능 기관 안내</li>
+            <li>가족 건강검진 결과 공유 열람 (동의 시)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-emoji">📋</div>
+          <div>
+            <h3>진료 내역 조회</h3>
+            <div class="dc-sub">언제 어느 병원에서 무슨 약을 받았는지 확인</div>
+          </div>
+        </div>
+        <div class="dc-body">
+          건강보험이 적용된 진료 내역과 처방받은 약품 목록을 최근 수년치까지 조회할 수 있습니다. 보험 미적용 비급여 항목은 표시되지 않습니다.
+        </div>
+      </div>
+
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-emoji">🌿</div>
+          <div>
+            <h3>건강생활실천지원금</h3>
+            <div class="dc-sub">건강한 생활 습관으로 포인트 적립</div>
+          </div>
+        </div>
+        <div class="dc-body">
+          금연·절주·체중 관리·신체 활동 등 건강생활을 실천하면 지원금이 적립됩니다. 적립된 지원금은 건강 관련 용품 구매 등에 사용할 수 있습니다. 대상자 여부는 앱에서 확인합니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 사용법 -->
+  <section id="howto" hidden>
+    <div class="sh"><div class="sh-icon">▶</div><h2>자주 쓰는 기능 사용법</h2></div>
+
+    <!-- 모바일 보험증 -->
+    <div style="margin-bottom: 28px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom: 14px;">
+        <span style="font-size:18px;">🪪</span>
+        <strong style="font-size: 15px;">병원에서 모바일 건강보험증 사용하기</strong>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div><h3>앱 실행 및 로그인</h3><p>병원 도착 전 앱을 열고 PIN 또는 생체인증으로 로그인합니다.</p></div></div>
+        <div class="step"><div class="step-n">2</div><div><h3>건강보험증 메뉴 이동</h3><p>홈 화면의 <span class="menu-path">건강보험증</span> 카드를 탭하거나, 하단 탭 메뉴에서 접근합니다.</p></div></div>
+        <div class="step"><div class="step-n">3</div><div><h3>QR코드 화면 제시</h3><p><strong>「QR코드 보기」</strong>를 탭해 QR코드를 화면에 표시한 뒤, 접수 창구 직원에게 제시합니다. 직원이 스캐너로 읽으면 본인 확인 완료입니다.</p><p class="step-tip">QR 스캐너가 없는 소규모 의원은 카드 화면(이름·가입자 번호)을 직접 보여 줍니다.</p></div></div>
+      </div>
+    </div>
+
+    <!-- 보험료 납부 -->
+    <div style="margin-bottom: 28px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom: 14px;">
+        <span style="font-size:18px;">💳</span>
+        <strong style="font-size: 15px;">보험료 조회 및 납부</strong>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div><h3>보험료 메뉴 진입</h3><p>홈 → <span class="menu-path">보험료</span> 또는 검색창에 「보험료 납부」를 입력합니다.</p></div></div>
+        <div class="step"><div class="step-n">2</div><div><h3>고지 내역 확인</h3><p>당월 보험료 금액과 납부 기한을 확인합니다. 미납 내역이 있으면 별도 표시됩니다.</p></div></div>
+        <div class="step"><div class="step-n">3</div><div><h3>납부 수단 선택 후 결제</h3><p>신용카드·체크카드 또는 계좌이체를 선택해 결제합니다. 납부 완료 즉시 영수증을 확인할 수 있습니다.</p></div></div>
+      </div>
+    </div>
+
+    <!-- 증명서 발급 -->
+    <div style="margin-bottom: 28px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom: 14px;">
+        <span style="font-size:18px;">📄</span>
+        <strong style="font-size: 15px;">건강보험료 납부확인서 발급</strong>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div><h3>증명서 발급 메뉴</h3><p>홈 → <span class="menu-path">증명서 발급</span> → <strong>「건강·장기요양보험료 납부확인서」</strong>를 선택합니다.</p></div></div>
+        <div class="step"><div class="step-n">2</div><div><h3>기간 및 용도 선택</h3><p>조회 기간과 제출 기관(은행·공공기관 등)을 선택합니다.</p></div></div>
+        <div class="step"><div class="step-n">3</div><div><h3>PDF 저장 또는 공유</h3><p>발급된 확인서를 PDF로 저장하거나 이메일·메신저로 바로 전송합니다.</p></div></div>
+      </div>
+    </div>
+
+    <!-- 환급금 -->
+    <div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom: 14px;">
+        <span style="font-size:18px;">💰</span>
+        <strong style="font-size: 15px;">환급금(과오납) 조회 및 신청</strong>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div><h3>환급금 메뉴 접근</h3><p>홈 검색창에 「환급금」을 검색하거나, <span class="menu-path">보험료 <span>›</span> 환급금 조회</span> 경로로 진입합니다.</p></div></div>
+        <div class="step"><div class="step-n">2</div><div><h3>환급금 발생 여부 확인</h3><p>과오납 환급금 금액이 표시됩니다. 없을 경우 「환급금 없음」으로 표시됩니다.</p></div></div>
+        <div class="step"><div class="step-n">3</div><div><h3>계좌 입력 후 신청</h3><p>환급받을 본인 계좌를 입력하고 신청합니다. 처리는 통상 1~5 영업일 소요됩니다.</p></div></div>
+      </div>
+    </div>
+
+    <div class="alert alert-warn" style="margin-top: 20px;">
+      <span class="alert-icon">⚠️</span>
+      <div><strong>스크린샷 주의:</strong> 보험증·진료 내역 등 개인정보 화면은 화면 캡처가 차단되거나 공식 저장 경로 외에 저장이 제한됩니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑤ FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">?</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>「건강보험25시」와 「The 건강보험」은 다른 앱인가요? <span class="s-icon">▼</span></summary>
+        <div class="faq-ans">두 앱은 국민건강보험공단이 운영하는 공식 앱이며, 현재는 <strong>「건강보험25시」로 통합·브랜드 개편</strong>이 이루어지고 있습니다. 앱스토어 등록명에 따라 기기별로 명칭이 다르게 보일 수 있으나, 개발자가 국민건강보험공단인지 확인하면 됩니다. 주요 기능은 동일합니다.</div>
+      </details>
+
+      <details>
+        <summary>로그인 없이 사용할 수 있는 기능이 있나요? <span class="s-icon">▼</span></summary>
+        <div class="faq-ans">주변 병원·약국·장기요양시설 검색, 고객센터 채팅 상담, 건강 뉴스 등은 로그인 없이 이용할 수 있습니다. 개인 건강 정보(보험증, 진료 내역, 보험료 등)는 반드시 로그인이 필요합니다.</div>
+      </details>
+
+      <details>
+        <summary>건강검진 결과가 앱에 표시되지 않아요. <span class="s-icon">▼</span></summary>
+        <div class="faq-ans">건강검진 결과는 검진 기관에서 공단으로 데이터를 전송한 뒤 앱에 반영됩니다. 검진 직후에는 보통 <strong>1~4주</strong> 소요됩니다. 오래됐는데도 나타나지 않으면 고객센터(1577-1000)에 문의하거나 앱 → 건강검진 → 조회 기간을 넓혀 확인해 보세요.</div>
+      </details>
+
+      <details>
+        <summary>가족(미성년 자녀)의 건강정보도 볼 수 있나요? <span class="s-icon">▼</span></summary>
+        <div class="faq-ans">미성년 자녀는 법정 대리인(부모) 등록을 통해 건강 정보를 대신 조회할 수 있습니다. 성인 가족(부모·배우자)은 상대방의 <strong>직접 동의</strong>를 받아 가족 건강 공유 기능을 활성화해야 합니다.</div>
+      </details>
+
+      <details>
+        <summary>보험료 납부 후 영수증은 어디서 확인하나요? <span class="s-icon">▼</span></summary>
+        <div class="faq-ans">납부 직후 앱 화면에서 영수증을 확인할 수 있으며, <span class="menu-path">보험료 <span>›</span> 납부 내역</span> 메뉴에서 과거 납부 이력과 영수증을 재조회할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>스마트폰을 바꾸면 앱을 다시 설정해야 하나요? <span class="s-icon">▼</span></summary>
+        <div class="faq-ans">새 기기에서 앱을 설치하고 동일한 계정으로 로그인하면 모든 정보가 복원됩니다. 간편 비밀번호(PIN)와 생체인증은 기기별로 재설정이 필요합니다. 공동인증서는 기기 이전 절차가 별도로 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>앱에서 발급한 증명서의 위·변조 방지는 어떻게 되나요? <span class="s-icon">▼</span></summary>
+        <div class="faq-ans">앱에서 발급되는 증명서에는 공공기관 전자서명과 진위확인 QR코드가 포함됩니다. 수취 기관은 QR코드를 스캔해 국민건강보험공단 서버에서 위·변조 여부를 직접 확인합니다.</div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>

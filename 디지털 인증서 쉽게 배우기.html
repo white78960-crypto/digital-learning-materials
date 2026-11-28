@@ -1,0 +1,1102 @@
+<title>디지털 인증서 쉽게 배우기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+
+<style>
+  /* ── layout: tab-based single-page lecture ── */
+  :root {
+    --bg:        #EEF3F8;
+    --surface:   #FFFFFF;
+    --surface2:  #F5F8FC;
+    --primary:   #1B5E8C;
+    --primary2:  #2980B9;
+    --accent:    #0E7C5F;
+    --accent2:   #12A37A;
+    --success:   #1A7A47;
+    --warn:      #A04000;
+    --danger:    #C0392B;
+    --fg:        #1A202C;
+    --fg2:       #4A5568;
+    --fg3:       #718096;
+    --border:    #CBD5E0;
+    --shadow:    0 4px 16px rgba(27,94,140,0.10);
+    --radius:    16px;
+    --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:      #0F1A24;
+      --surface: #1C2D3D;
+      --surface2:#162436;
+      --primary: #4A9ECC;
+      --primary2:#63B3ED;
+      --accent:  #2ED8A3;
+      --accent2: #38E8B0;
+      --success: #48BB78;
+      --warn:    #FBD38D;
+      --danger:  #FC8181;
+      --fg:      #E2E8F0;
+      --fg2:     #A0AEC0;
+      --fg3:     #718096;
+      --border:  #2D3748;
+      --shadow:  0 4px 16px rgba(0,0,0,0.4);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:      #0F1A24;
+    --surface: #1C2D3D;
+    --surface2:#162436;
+    --primary: #4A9ECC;
+    --primary2:#63B3ED;
+    --accent:  #2ED8A3;
+    --accent2: #38E8B0;
+    --success: #48BB78;
+    --warn:    #FBD38D;
+    --danger:  #FC8181;
+    --fg:      #E2E8F0;
+    --fg2:     #A0AEC0;
+    --fg3:     #718096;
+    --border:  #2D3748;
+    --shadow:  0 4px 16px rgba(0,0,0,0.4);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 32px;
+  }
+
+  /* ── 헤더 ── */
+  .site-header {
+    background: linear-gradient(135deg, #1B5E8C 0%, #0E7C5F 100%);
+    color: #fff;
+    padding-block: 24px 20px;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    margin-left: max(-16px, calc(-1 * env(safe-area-inset-left, 0px)));
+    margin-right: max(-16px, calc(-1 * env(safe-area-inset-right, 0px)));
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .site-header .eyebrow {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    opacity: 0.8;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .site-header h1 {
+    font-size: clamp(28px, 6vw, 46px);
+    font-weight: 900;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .site-header .subtitle {
+    margin-top: 8px;
+    font-size: 18px;
+    opacity: 0.85;
+  }
+
+  /* ── 탭 네비게이션 ── */
+  .tab-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .tab-btn {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 40px;
+    color: var(--fg2);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 700;
+    padding: 12px 22px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--primary2); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── 카드 ── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .ico {
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    color: #fff;
+  }
+
+  /* ── 비유 설명 블록 ── */
+  .analogy {
+    background: var(--surface2);
+    border-left: 5px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    margin: 16px 0;
+    font-size: 19px;
+  }
+  .analogy .label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* ── 큰 번호 단계 ── */
+  .steps { display: flex; flex-direction: column; gap: 16px; }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body { min-width: 0; }
+  .step-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .step-desc { font-size: 18px; color: var(--fg2); }
+  .step-tip {
+    margin-top: 8px;
+    background: #FFF8F0;
+    border: 1px solid #F5CBA7;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 17px;
+    color: var(--warn);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .step-tip { background: #2D1E0F; border-color: #7D4E20; }
+  }
+  :root[data-theme="dark"] .step-tip { background: #2D1E0F; border-color: #7D4E20; }
+
+  /* ── 사례 그리드 ── */
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .example-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .example-card:hover { border-color: var(--primary2); box-shadow: var(--shadow); }
+  .example-icon { font-size: 44px; margin-bottom: 10px; line-height: 1; }
+  .example-name { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+  .example-desc { font-size: 15px; color: var(--fg2); line-height: 1.5; }
+
+  /* ── 비교 테이블 ── */
+  .compare-table { width: 100%; border-collapse: collapse; }
+  .compare-table th, .compare-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 18px;
+  }
+  .compare-table th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: var(--surface2); }
+  .tbl-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+
+  /* ── 주의사항 ── */
+  .warn-list { display: flex; flex-direction: column; gap: 14px; }
+  .warn-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .warn-icon { font-size: 30px; flex-shrink: 0; line-height: 1; }
+  .warn-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+  .warn-desc { font-size: 17px; color: var(--fg2); }
+  .safe { border-left: 4px solid var(--success); }
+  .danger { border-left: 4px solid var(--danger); }
+
+  /* ── 퀴즈 ── */
+  .quiz-q {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--primary);
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: var(--font-body);
+    color: var(--fg);
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--primary2); }
+  .quiz-opt.correct { background: #F0FFF4; border-color: var(--success); color: var(--success); font-weight: 700; }
+  .quiz-opt.wrong   { background: #FFF5F5; border-color: #E53E3E; color: #C53030; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .quiz-opt.correct { background: #0D2918; }
+    :root:not([data-theme="light"]) .quiz-opt.wrong   { background: #2D0A0A; }
+  }
+  :root[data-theme="dark"] .quiz-opt.correct { background: #0D2918; }
+  :root[data-theme="dark"] .quiz-opt.wrong   { background: #2D0A0A; }
+  .quiz-result {
+    margin-top: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    display: none;
+  }
+  .quiz-result.show { display: block; }
+  .quiz-result.ok { background: #F0FFF4; color: var(--success); border: 1px solid var(--success); }
+  .quiz-result.no { background: #FFF5F5; color: #C53030; border: 1px solid #E53E3E; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .quiz-result.ok { background: #0D2918; }
+    :root:not([data-theme="light"]) .quiz-result.no { background: #2D0A0A; }
+  }
+  :root[data-theme="dark"] .quiz-result.ok { background: #0D2918; }
+  :root[data-theme="dark"] .quiz-result.no { background: #2D0A0A; }
+  .quiz-block { margin-bottom: 28px; }
+  .quiz-num {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── 큰 하이라이트 박스 ── */
+  .highlight-box {
+    background: var(--primary);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .highlight-box .big { font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+  .highlight-box .small { font-size: 17px; opacity: 0.85; }
+
+  /* ── 인증서 아이콘 비주얼 ── */
+  .cert-visual-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  @media (min-width: 600px) {
+    .cert-visual-wrap { flex-direction: row; align-items: flex-start; }
+  }
+
+  /* ── 인증서 종류 카드 ── */
+  .cert-type-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 700px) {
+    .cert-type-cards { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .cert-type-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 18px;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .cert-type-card:hover { border-color: var(--primary2); box-shadow: var(--shadow); }
+  .cert-type-card .ct-icon { font-size: 48px; margin-bottom: 12px; line-height: 1; }
+  .cert-type-card .ct-name {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .cert-type-card .ct-desc { font-size: 16px; color: var(--fg2); line-height: 1.5; }
+  .cert-type-card .ct-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-top: 10px;
+  }
+
+  /* ── 반응형 보조 ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 640px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+
+  h2 { font-size: 24px; font-weight: 900; margin-bottom: 16px; color: var(--primary); text-wrap: balance; }
+  p  { margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--primary); }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-right: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-note {
+    text-align: center;
+    color: var(--fg3);
+    font-size: 15px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── 플로우차트 ── */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .flow-box {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--primary);
+    min-width: 120px;
+  }
+  .flow-arrow {
+    font-size: 24px;
+    color: var(--accent);
+    font-weight: 900;
+  }
+</style>
+
+<!-- 헤더 -->
+<header class="site-header">
+  <p class="eyebrow">시니어 디지털 교실</p>
+  <h1>디지털 인증서 쉽게 배우기</h1>
+  <p class="subtitle">인터넷에서 나를 증명하는 방법 &mdash; 함께 알아봅시다</p>
+</header>
+
+<!-- 탭 네비게이션 -->
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="showTab('intro')" role="tab" aria-selected="true">1. 인증서란?</button>
+  <button class="tab-btn" onclick="showTab('types')" role="tab">2. 인증서 종류</button>
+  <button class="tab-btn" onclick="showTab('how')" role="tab">3. 발급·사용법</button>
+  <button class="tab-btn" onclick="showTab('safety')" role="tab">4. 주의사항</button>
+  <button class="tab-btn" onclick="showTab('quiz')" role="tab">5. 연습문제</button>
+</nav>
+
+<!-- ══════════ 탭 1: 인증서란? ══════════ -->
+<div id="tab-intro" class="tab-panel active">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="3" y="2" width="14" height="16" rx="2" fill="white"/>
+          <circle cx="10" cy="9" r="3" fill="#1B5E8C"/>
+          <rect x="6" y="13" width="8" height="2" rx="1" fill="#0E7C5F"/>
+          <path d="M10 2L12 4H8L10 2Z" fill="#1B5E8C"/>
+        </svg>
+      </div>
+      디지털 인증서가 무엇인가요?
+    </div>
+
+    <div class="cert-visual-wrap">
+      <!-- 인증서 SVG 비주얼 -->
+      <div style="flex-shrink:0">
+        <svg width="160" height="180" viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="디지털 인증서 그림">
+          <!-- 문서 배경 -->
+          <rect x="20" y="10" width="120" height="150" rx="10" fill="#E8F4FD" stroke="#1B5E8C" stroke-width="2"/>
+          <!-- 상단 리본 -->
+          <rect x="40" y="20" width="80" height="22" rx="4" fill="#1B5E8C"/>
+          <text x="80" y="35" text-anchor="middle" fill="white" font-size="11" font-weight="bold" font-family="sans-serif">인 증 서</text>
+          <!-- 사람 아이콘 -->
+          <circle cx="80" cy="68" r="14" fill="#0E7C5F"/>
+          <circle cx="80" cy="63" r="6" fill="white"/>
+          <ellipse cx="80" cy="76" rx="9" ry="5" fill="white"/>
+          <!-- 정보 라인 -->
+          <rect x="45" y="92" width="70" height="6" rx="3" fill="#CBD5E0"/>
+          <rect x="55" y="104" width="50" height="6" rx="3" fill="#CBD5E0"/>
+          <!-- 도장/인감 -->
+          <circle cx="110" cy="134" r="16" fill="none" stroke="#C0392B" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="110" y="138" text-anchor="middle" fill="#C0392B" font-size="10" font-weight="bold" font-family="sans-serif">확인</text>
+          <!-- 자물쇠 아이콘 -->
+          <rect x="28" y="128" width="24" height="18" rx="4" fill="#1B5E8C"/>
+          <path d="M34 128V122C34 118.69 36.69 116 40 116C43.31 116 46 118.69 46 122V128" stroke="#1B5E8C" stroke-width="3" fill="none"/>
+          <circle cx="40" cy="138" r="3" fill="white"/>
+        </svg>
+      </div>
+
+      <div>
+        <p>디지털 인증서는 <strong>인터넷에서 "내가 나"임을 증명하는 전자 도장</strong>입니다.</p>
+        <p>은행에서 돈을 보내거나, 관공서 서류를 떼거나, 세금 신고를 할 때 본인 확인을 위해 사용합니다.</p>
+        <p>종이 서류에 도장을 찍는 것처럼, <strong>인터넷에서는 디지털 인증서로 도장을 찍는다</strong>고 생각하시면 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="analogy">
+      <p class="label">쉬운 비유</p>
+      <p><strong>"인터넷 세상의 주민등록증 + 도장"</strong>이라고 생각하시면 됩니다.<br>
+      동사무소에서 서류를 뗄 때 신분증을 보여주고 도장을 찍듯이,<br>
+      인터넷에서는 디지털 인증서로 본인임을 확인합니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--accent)">❓</div>
+      왜 디지털 인증서가 필요한가요?
+    </div>
+    <div class="tbl-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>오프라인(직접 방문)</th>
+            <th>온라인(디지털 인증서)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>은행 방문하여 창구에서 송금</td>
+            <td>집에서 스마트폰으로 송금 ✅</td>
+          </tr>
+          <tr>
+            <td>주민센터 방문하여 서류 발급</td>
+            <td>정부24에서 바로 발급 ✅</td>
+          </tr>
+          <tr>
+            <td>세무서 방문하여 세금 신고</td>
+            <td>홈택스에서 직접 신고 ✅</td>
+          </tr>
+          <tr>
+            <td>보험사 방문하여 보험금 청구</td>
+            <td>앱에서 간편하게 청구 ✅</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px">디지털 인증서가 있으면 <strong>집에서 편하게</strong> 여러 가지 일을 처리할 수 있습니다!</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--success)">💡</div>
+      인증서의 역사: 이름이 왜 바뀌었나요?
+    </div>
+    <div class="highlight-box">
+      <p class="big">공인인증서 → 공동인증서</p>
+      <p class="small">2020년 12월, 법이 바뀌어 이름이 변경되었습니다<br>"공인"이라는 특별한 지위가 없어지고, 여러 인증 방법이 평등해졌어요</p>
+    </div>
+    <p>예전에는 <strong>공인인증서</strong>만 사용할 수 있었지만, 지금은 <strong>금융인증서</strong>나 <strong>간편인증</strong>(카카오, PASS, 네이버 등)도 똑같이 사용할 수 있게 되었습니다.</p>
+    <p>더 이상 복잡한 프로그램을 깔지 않아도 되는 경우가 많아졌습니다.</p>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 2: 인증서 종류 ══════════ -->
+<div id="tab-types" class="tab-panel">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico">📋</div>
+      어떤 인증서들이 있나요?
+    </div>
+    <p>현재 가장 많이 사용하는 디지털 인증서 3가지를 알아봅시다. 각각의 특징이 다르니 잘 비교해 보세요.</p>
+  </div>
+
+  <div class="cert-type-cards">
+    <div class="cert-type-card">
+      <div class="ct-icon">📜</div>
+      <div class="ct-name">공동인증서</div>
+      <div class="ct-desc">옛날 공인인증서의 새 이름입니다. 은행, 증권사에서 발급받으며, USB나 스마트폰에 저장합니다.</div>
+      <span class="ct-tag">가장 오래된 방식</span>
+    </div>
+    <div class="cert-type-card">
+      <div class="ct-icon">☁️</div>
+      <div class="ct-name">금융인증서</div>
+      <div class="ct-desc">금융결제원의 클라우드(인터넷 저장소)에 보관됩니다. 어떤 기기에서든 꺼내 쓸 수 있어요.</div>
+      <span class="ct-tag">클라우드 보관</span>
+    </div>
+    <div class="cert-type-card">
+      <div class="ct-icon">📱</div>
+      <div class="ct-name">간편인증</div>
+      <div class="ct-desc">카카오, PASS, 네이버, 토스 등 앱에서 지문이나 비밀번호로 간단히 본인 확인합니다.</div>
+      <span class="ct-tag">가장 쉬운 방식</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">
+      <div class="ico" style="background:var(--accent)">📊</div>
+      3가지 인증서 비교
+    </div>
+    <div class="tbl-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>공동인증서</th>
+            <th>금융인증서</th>
+            <th>간편인증</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>저장 위치</strong></td>
+            <td>내 컴퓨터 / USB / 스마트폰</td>
+            <td>클라우드(인터넷)</td>
+            <td>앱 안에 자동 저장</td>
+          </tr>
+          <tr>
+            <td><strong>비밀번호</strong></td>
+            <td>영문+숫자+특수문자 (10자 이상)</td>
+            <td>숫자 6자리</td>
+            <td>지문 / 얼굴 / PIN번호</td>
+          </tr>
+          <tr>
+            <td><strong>유효기간</strong></td>
+            <td>1년 (매년 갱신)</td>
+            <td>3년</td>
+            <td>별도 갱신 없음</td>
+          </tr>
+          <tr>
+            <td><strong>발급 장소</strong></td>
+            <td>은행 방문 또는 인터넷뱅킹</td>
+            <td>은행 앱 / 인터넷뱅킹</td>
+            <td>각 앱에서 직접</td>
+          </tr>
+          <tr>
+            <td><strong>다른 기기 사용</strong></td>
+            <td>복사해야 함 (복잡)</td>
+            <td>바로 사용 가능</td>
+            <td>앱 설치하면 사용 가능</td>
+          </tr>
+          <tr>
+            <td><strong>난이도</strong></td>
+            <td>어려움 ⭐⭐⭐</td>
+            <td>보통 ⭐⭐</td>
+            <td>쉬움 ⭐</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--success)">👍</div>
+      어떤 인증서를 사용하면 좋을까요?
+    </div>
+    <div class="analogy">
+      <p class="label">추천</p>
+      <p>처음 시작하시는 분은 <strong>간편인증(카카오 또는 PASS)</strong>이 가장 쉽습니다.<br>
+      은행 업무를 많이 보시는 분은 <strong>금융인증서</strong>가 편리합니다.<br>
+      이미 공동인증서를 쓰고 계시다면 그대로 사용해도 괜찮습니다.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 3: 발급·사용법 ══════════ -->
+<div id="tab-how" class="tab-panel">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico">📱</div>
+      인증서 발급받는 방법
+    </div>
+    <p>가장 많이 사용하는 3가지 인증서의 발급 방법을 알아봅시다. 하나씩 천천히 따라해 보세요.</p>
+  </div>
+
+  <!-- 간편인증 -->
+  <div class="card">
+    <h2>1. 카카오 간편인증 (가장 쉬운 방법)</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <p class="step-title">카카오톡 열기</p>
+          <p class="step-desc">녹색 말풍선 아이콘의 카카오톡을 실행합니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <p class="step-title">오른쪽 아래 '더보기(···)' 누르기</p>
+          <p class="step-desc">화면 맨 아래 오른쪽에 있는 점 세 개(···) 버튼을 누릅니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <p class="step-title">인증서 메뉴 찾기</p>
+          <p class="step-desc">화면을 아래로 쓸어내리면 <strong>'인증'</strong> 또는 <strong>'지갑'</strong> 아이콘이 보입니다. 누르세요</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <p class="step-title">본인 인증하기</p>
+          <p class="step-desc">이름, 생년월일, 휴대폰 번호를 입력하고 문자로 온 번호를 입력합니다</p>
+          <p class="step-tip">💡 카카오톡에 이미 가입되어 있으면 대부분 자동으로 정보가 채워집니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <p class="step-title">완료!</p>
+          <p class="step-desc">이제 카카오 인증서가 만들어졌습니다. 앞으로 인증이 필요할 때 카카오톡 알림이 옵니다</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 금융인증서 -->
+  <div class="card">
+    <h2>2. 금융인증서 (은행 앱에서 발급)</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <p class="step-title">사용하시는 은행 앱 열기</p>
+          <p class="step-desc">국민은행, 신한은행, 농협 등 본인 거래 은행의 앱을 실행합니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <p class="step-title">'인증센터' 또는 '인증서' 메뉴 찾기</p>
+          <p class="step-desc">앱 화면에서 '인증센터', '인증/보안', '금융인증서' 중 하나를 찾아 누릅니다</p>
+          <p class="step-tip">💡 은행마다 메뉴 이름이 조금씩 다를 수 있습니다. 못 찾겠으면 검색창에 "인증서"를 입력해 보세요.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <p class="step-title">'금융인증서 발급' 선택</p>
+          <p class="step-desc">"공동인증서"가 아니라 <strong>"금융인증서"</strong>를 선택하세요</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <p class="step-title">본인 확인 및 비밀번호 설정</p>
+          <p class="step-desc">본인 확인 후 <strong>숫자 6자리 비밀번호</strong>를 설정합니다. 기억하기 쉬운 번호로 정하세요</p>
+          <p class="step-tip">⚠️ 생년월일이나 전화번호는 비밀번호로 사용하지 마세요! 다른 사람이 추측할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <p class="step-title">완료!</p>
+          <p class="step-desc">금융인증서가 클라우드에 저장됩니다. 다른 기기에서도 같은 번호로 사용할 수 있습니다</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASS 인증 -->
+  <div class="card">
+    <h2>3. PASS 인증 (통신사 앱)</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <p class="step-title">PASS 앱 설치 및 열기</p>
+          <p class="step-desc">앱스토어나 플레이스토어에서 <strong>"PASS"</strong>를 검색하여 설치합니다. SKT, KT, LG U+ 모두 같은 앱입니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <p class="step-title">회원가입 및 본인 인증</p>
+          <p class="step-desc">휴대폰 번호와 이름을 입력하고, 문자로 온 인증번호를 입력합니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <p class="step-title">인증 수단 등록</p>
+          <p class="step-desc">지문, 얼굴 인식, 또는 비밀번호 중 편한 방법을 선택합니다</p>
+          <p class="step-tip">💡 지문 인식이 가장 편리합니다. 스마트폰에 지문이 등록되어 있어야 합니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <p class="step-title">완료!</p>
+          <p class="step-desc">이제 본인 인증이 필요할 때 PASS 앱 알림이 옵니다. 지문만 대면 인증 완료!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사용 흐름 -->
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--accent)">🔄</div>
+      인증서는 이렇게 사용됩니다
+    </div>
+    <p style="margin-bottom:8px">예를 들어, 정부24에서 주민등록등본을 떼는 경우:</p>
+    <div class="flow-row">
+      <div class="flow-box">정부24<br>접속</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">서류 발급<br>신청</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">본인 인증<br>방법 선택</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">인증서로<br>확인</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">발급<br>완료!</div>
+    </div>
+    <div class="analogy">
+      <p class="label">핵심 포인트</p>
+      <p>인증이 필요한 순간에 <strong>"본인 인증 방법"을 선택하는 화면</strong>이 나옵니다.<br>
+      거기서 카카오, PASS, 금융인증서 등 본인이 가지고 있는 인증서를 고르면 됩니다.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 4: 주의사항 ══════════ -->
+<div id="tab-safety" class="tab-panel">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--danger)">⚠️</div>
+      디지털 인증서, 이것만은 조심하세요!
+    </div>
+    <p>인증서는 나의 도장과 같습니다. 나쁜 사람에게 넘어가면 큰 피해를 입을 수 있으니 꼭 기억하세요.</p>
+  </div>
+
+  <div class="warn-list">
+    <div class="warn-item danger">
+      <div class="warn-icon">🚫</div>
+      <div>
+        <p class="warn-title">인증서 비밀번호를 절대 알려주지 마세요</p>
+        <p class="warn-desc">은행, 경찰, 검찰 어디에서도 인증서 비밀번호를 물어보지 않습니다. 전화로 비밀번호를 요구하면 100% 사기입니다.</p>
+      </div>
+    </div>
+    <div class="warn-item danger">
+      <div class="warn-icon">📵</div>
+      <div>
+        <p class="warn-title">모르는 앱을 설치하라는 요구에 응하지 마세요</p>
+        <p class="warn-desc">전화나 문자로 "원격 제어 앱", "보안 프로그램"을 설치하라고 하면 무조건 거절하세요. 이것으로 인증서를 훔쳐갑니다.</p>
+      </div>
+    </div>
+    <div class="warn-item danger">
+      <div class="warn-icon">💻</div>
+      <div>
+        <p class="warn-title">공용 컴퓨터에서 인증서를 사용하지 마세요</p>
+        <p class="warn-desc">도서관, PC방 등 여러 사람이 쓰는 컴퓨터에서는 인증서를 사용하지 마세요. 사용했다면 반드시 삭제하세요.</p>
+      </div>
+    </div>
+    <div class="warn-item danger">
+      <div class="warn-icon">📧</div>
+      <div>
+        <p class="warn-title">이메일·문자 링크로 인증서 갱신하지 마세요</p>
+        <p class="warn-desc">"인증서가 만료됩니다" 같은 문자의 링크를 누르지 마세요. 인증서 갱신은 반드시 은행 앱이나 직접 방문으로 하세요.</p>
+      </div>
+    </div>
+    <div class="warn-item safe">
+      <div class="warn-icon">✅</div>
+      <div>
+        <p class="warn-title">비밀번호는 주기적으로 바꿔주세요</p>
+        <p class="warn-desc">3~6개월에 한 번씩 인증서 비밀번호를 변경하면 더 안전합니다. 은행 앱의 인증서 관리 메뉴에서 바꿀 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="warn-item safe">
+      <div class="warn-icon">🔒</div>
+      <div>
+        <p class="warn-title">스마트폰 잠금을 꼭 설정하세요</p>
+        <p class="warn-desc">지문, 얼굴 인식, 또는 최소한 비밀번호 잠금을 설정해 두세요. 스마트폰을 잃어버려도 인증서를 보호할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="warn-item safe">
+      <div class="warn-icon">👨‍👩‍👧</div>
+      <div>
+        <p class="warn-title">모를 때는 은행에 직접 방문하세요</p>
+        <p class="warn-desc">인증서와 관련하여 어려운 상황이 생기면 거래하시는 은행에 직접 가서 도움을 요청하는 것이 가장 안전합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="highlight-box">
+      <p class="big">🛡️ 황금 원칙</p>
+      <p class="small">"인증서 비밀번호는 나만 알고 있기"<br>"전화로 뭘 설치하라고 하면 무조건 끊기"<br>"이상하면 은행에 직접 가기"</p>
+    </div>
+  </div>
+
+  <!-- 사기 사례 -->
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--danger)">🎭</div>
+      이런 전화가 오면 사기입니다!
+    </div>
+    <div class="example-grid">
+      <div class="example-card" style="border-color:var(--danger)">
+        <div class="example-icon">📞</div>
+        <div class="example-name" style="color:var(--danger)">"검찰인데요"</div>
+        <div class="example-desc">"당신 명의로 범죄가 발생했습니다. 인증서로 본인 확인이 필요합니다"</div>
+      </div>
+      <div class="example-card" style="border-color:var(--danger)">
+        <div class="example-icon">🏦</div>
+        <div class="example-name" style="color:var(--danger)">"은행인데요"</div>
+        <div class="example-desc">"인증서가 해킹되었습니다. 지금 바로 이 앱을 설치하세요"</div>
+      </div>
+      <div class="example-card" style="border-color:var(--danger)">
+        <div class="example-icon">💸</div>
+        <div class="example-name" style="color:var(--danger)">"정부 지원금"</div>
+        <div class="example-desc">"지원금을 받으려면 인증서 비밀번호를 입력하세요"</div>
+      </div>
+    </div>
+    <div class="analogy" style="margin-top:16px;border-left-color:var(--danger)">
+      <p class="label" style="color:var(--danger)">대처 방법</p>
+      <p>바로 전화를 끊고, <strong>경찰(112)</strong> 또는 <strong>금융감독원(1332)</strong>에 신고하세요.<br>
+      가족에게도 바로 알려주세요!</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 5: 연습문제 ══════════ -->
+<div id="tab-quiz" class="tab-panel">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ico" style="background:var(--accent)">📝</div>
+      배운 내용을 확인해 봐요
+    </div>
+    <p>아래 문제를 풀어보세요. 답을 고르면 정답 여부를 알 수 있습니다.</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 1</span>
+    <p class="quiz-q">디지털 인증서는 무엇에 비유할 수 있나요?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q1')">① 인터넷 쇼핑 쿠폰</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q1')">② 인터넷 세상의 주민등록증 + 도장</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q1')">③ 스마트폰 배터리</button>
+    </div>
+    <div id="result-q1" class="quiz-result"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 2</span>
+    <p class="quiz-q">"공인인증서"가 지금은 어떤 이름으로 바뀌었나요?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q2')">① 개인인증서</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q2')">② 공동인증서</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q2')">③ 국민인증서</button>
+    </div>
+    <div id="result-q2" class="quiz-result"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 3</span>
+    <p class="quiz-q">다음 중 금융인증서의 특징으로 맞는 것은?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q3')">① USB에만 저장할 수 있다</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q3')">② 비밀번호가 영문+숫자+특수문자이다</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q3')">③ 클라우드에 저장되어 어떤 기기에서든 사용할 수 있다</button>
+    </div>
+    <div id="result-q3" class="quiz-result"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 4</span>
+    <p class="quiz-q">다음 중 절대 해서는 안 되는 행동은?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q4')">① 은행 앱에서 금융인증서 발급받기</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q4')">② 전화로 모르는 사람에게 인증서 비밀번호 알려주기</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q4')">③ 스마트폰에 잠금 설정하기</button>
+    </div>
+    <div id="result-q4" class="quiz-result"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 5</span>
+    <p class="quiz-q">처음 디지털 인증서를 사용하시는 분에게 가장 추천하는 인증 방법은?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q5')">① 공동인증서 (옛날 공인인증서)</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q5')">② 금융인증서</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q5')">③ 간편인증 (카카오, PASS 등)</button>
+    </div>
+    <div id="result-q5" class="quiz-result"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="card quiz-block">
+    <span class="quiz-num">문제 6</span>
+    <p class="quiz-q">"인증서가 해킹되었으니 이 앱을 설치하세요"라는 전화가 왔습니다. 어떻게 해야 하나요?</p>
+    <div class="quiz-options" role="group">
+      <button class="quiz-opt" onclick="answer(this, false, 'q6')">① 급하니까 시키는 대로 앱을 설치한다</button>
+      <button class="quiz-opt" onclick="answer(this, false, 'q6')">② 인증서 비밀번호를 먼저 알려준다</button>
+      <button class="quiz-opt" onclick="answer(this, true,  'q6')">③ 바로 전화를 끊고, 가족이나 경찰(112)에 알린다</button>
+    </div>
+    <div id="result-q6" class="quiz-result"></div>
+  </div>
+
+  <div id="quiz-final" class="card" style="display:none;text-align:center;">
+    <div class="highlight-box" style="background:var(--success)">
+      <p class="big">수고하셨습니다!</p>
+      <p class="small" id="quiz-score-msg"></p>
+    </div>
+    <p style="margin-top:16px">오늘 배운 내용을 잘 기억해 두세요.<br>모르는 것이 있으면 주변 가족이나 은행에 꼭 물어보세요!</p>
+  </div>
+
+</div>
+
+<p class="footer-note">시니어 디지털 교실 · 디지털 인증서 쉽게 배우기 강의 자료</p>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(function(el) { el.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
+    document.getElementById('tab-' + id).classList.add('active');
+    var labels = { intro:'1. 인증서란?', types:'2. 인증서 종류', how:'3. 발급·사용법', safety:'4. 주의사항', quiz:'5. 연습문제' };
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      if (b.textContent.trim() === labels[id]) b.classList.add('active');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  var quizAnswered = {};
+  var correctCount = 0;
+  var totalQ = 6;
+
+  function answer(btn, isCorrect, qid) {
+    if (quizAnswered[qid]) return;
+    quizAnswered[qid] = true;
+
+    var opts = btn.closest('.quiz-options').querySelectorAll('.quiz-opt');
+    opts.forEach(function(o) { o.disabled = true; o.style.cursor = 'default'; });
+
+    var result = document.getElementById('result-' + qid);
+    if (isCorrect) {
+      btn.classList.add('correct');
+      result.textContent = '✅ 정답입니다! 잘 하셨어요!';
+      result.className = 'quiz-result show ok';
+      correctCount++;
+    } else {
+      btn.classList.add('wrong');
+      opts.forEach(function(o) {
+        if (o.getAttribute('onclick') && o.getAttribute('onclick').indexOf('true') !== -1) {
+          o.classList.add('correct');
+        }
+      });
+      result.textContent = '❌ 아쉽습니다. 위의 초록색 답이 정답이에요.';
+      result.className = 'quiz-result show no';
+    }
+
+    if (Object.keys(quizAnswered).length === totalQ) {
+      setTimeout(function() {
+        var fin = document.getElementById('quiz-final');
+        fin.style.display = 'block';
+        var msg = totalQ + '문제 중 ' + correctCount + '문제 맞추셨습니다! ';
+        if (correctCount === totalQ) msg += '완벽합니다! 👏';
+        else if (correctCount >= 4) msg += '훌륭합니다! 👍';
+        else msg += '다시 한 번 복습해 보세요.';
+        document.getElementById('quiz-score-msg').textContent = msg;
+        fin.scrollIntoView({ behavior: 'smooth' });
+      }, 600);
+    }
+  }
+</script>

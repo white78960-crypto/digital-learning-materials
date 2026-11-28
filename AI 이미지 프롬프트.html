@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 이미지 생성 실습 프롬프트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --fg: #111827;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --card: #FFFFFF;
+  --purple: #7C3AED;
+  --purple-bg: #F5F3FF;
+  --pink:   #DB2777;
+  --pink-bg: #FDF2F8;
+  --indigo: #4F46E5;
+  --indigo-bg: #EEF2FF;
+  --teal:   #0D9488;
+  --teal-bg: #F0FDFA;
+  --orange: #EA580C;
+  --orange-bg: #FFF7ED;
+  --green:  #16A34A;
+  --green-bg: #F0FDF4;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--fg);font-size:16px;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:52px 24px 80px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#2D1B69 0%,#5B21B6 50%,#7C3AED 100%);color:#fff;border-radius:20px;padding:48px 44px;margin-bottom:40px;position:relative;overflow:hidden}
+.hero-label{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C4B5FD;margin-bottom:14px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;line-height:1.25;margin-bottom:14px}
+.hero p{font-size:16px;color:#DDD6FE;max-width:580px;line-height:1.75}
+.hero-deco{position:absolute;right:-30px;top:-30px;width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#EC4899,#8B5CF6);opacity:.2}
+.hero-deco2{position:absolute;right:80px;bottom:-50px;width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#06B6D4,#3B82F6);opacity:.18}
+
+/* tools bar */
+.tools-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+.tool-chip{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tool-chip .name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px}
+.tool-chip .desc{font-size:13px;color:var(--muted)}
+.tool-chip .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:100px;margin-top:6px}
+.tc-green .name{color:var(--green)} .tc-green .badge{background:var(--green-bg);color:var(--green)}
+.tc-blue  .name{color:#1D4ED8}      .tc-blue .badge{background:#EFF6FF;color:#1D4ED8}
+.tc-purple .name{color:var(--purple)} .tc-purple .badge{background:var(--purple-bg);color:var(--purple)}
+
+/* formula box */
+.formula{background:linear-gradient(135deg,#1E1B4B,#2D1B69);border-radius:16px;padding:28px 32px;margin-bottom:40px;color:#fff}
+.formula h2{font-family:'Space Grotesk',sans-serif;font-size:18px;color:#C4B5FD;margin-bottom:16px}
+.formula-parts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.fp{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 16px;font-size:15px;font-weight:500}
+.fp-plus{color:#A5B4FC;font-size:18px;font-weight:700}
+.formula-ex{background:rgba(255,255,255,.08);border-radius:10px;padding:14px 18px;font-size:14px;color:#E0E7FF;line-height:1.75}
+.formula-ex strong{color:#C4B5FD}
+
+/* section */
+.sec{margin-bottom:44px}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+
+/* compare card (before/after) */
+.compare{background:var(--card);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.compare-head{background:#F8FAFC;padding:14px 20px;font-size:13px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border);letter-spacing:.05em;text-transform:uppercase}
+.compare-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cb-before,.cb-after{padding:18px 20px}
+.cb-before{border-right:1px solid var(--border)}
+.cb-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.cb-before .cb-label{color:#9CA3AF}
+.cb-after  .cb-label{color:var(--purple)}
+.cb-text{font-size:15px;line-height:1.65;background:#F8FAFC;border-radius:8px;padding:12px 14px;border-left:3px solid #E5E7EB}
+.cb-after .cb-text{background:var(--purple-bg);border-left-color:var(--purple);color:#1E1B4B}
+.cb-hint{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* prompt grid */
+.prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pg-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.pg-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pg-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.pg-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700}
+.pg-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px}
+.prompt-box{font-size:14px;line-height:1.65;background:#F8FAFC;border-radius:8px;padding:12px 14px;border-left:3px solid var(--border);color:#1A1A1A;white-space:pre-wrap}
+.pg-hint{font-size:13px;color:var(--muted);margin-top:8px}
+.pg-hint::before{content:"💡 "}
+
+/* style pills */
+.style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px}
+.style-pill{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:16px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.sp-em{font-size:24px;margin-bottom:6px}
+.sp-name{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px}
+.sp-kw{font-size:12px;color:var(--muted)}
+
+/* color variants for pg-card */
+.v-purple .pg-icon{background:var(--purple-bg)} .v-purple .pg-title{color:var(--purple)} .v-purple .pg-badge{background:var(--purple-bg);color:var(--purple)} .v-purple .prompt-box{border-left-color:var(--purple)}
+.v-pink   .pg-icon{background:var(--pink-bg)}   .v-pink   .pg-title{color:var(--pink)}   .v-pink   .pg-badge{background:var(--pink-bg);color:var(--pink)}     .v-pink   .prompt-box{border-left-color:var(--pink)}
+.v-teal   .pg-icon{background:var(--teal-bg)}   .v-teal   .pg-title{color:var(--teal)}   .v-teal   .pg-badge{background:var(--teal-bg);color:var(--teal)}     .v-teal   .prompt-box{border-left-color:var(--teal)}
+.v-orange .pg-icon{background:var(--orange-bg)} .v-orange .pg-title{color:var(--orange)} .v-orange .pg-badge{background:var(--orange-bg);color:var(--orange)} .v-orange .prompt-box{border-left-color:var(--orange)}
+.v-indigo .pg-icon{background:var(--indigo-bg)} .v-indigo .pg-title{color:var(--indigo)} .v-indigo .pg-badge{background:var(--indigo-bg);color:var(--indigo)} .v-indigo .prompt-box{border-left-color:var(--indigo)}
+.v-green  .pg-icon{background:var(--green-bg)}  .v-green  .pg-title{color:var(--green)}  .v-green  .pg-badge{background:var(--green-bg);color:var(--green)}   .v-green  .prompt-box{border-left-color:var(--green)}
+
+/* tip box */
+.tip-box{background:#FFFBEB;border:1.5px solid #FCD34D;border-radius:12px;padding:20px 24px;margin-bottom:40px;font-size:15px}
+.tip-box strong{color:#92400E}
+.tip-box ul{padding-left:1.3em;margin-top:8px}
+.tip-box li{margin-bottom:6px}
+
+/* keyword bank */
+.kw-section{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:28px 28px;margin-bottom:40px}
+.kw-section h2{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:18px}
+.kw-group{margin-bottom:18px}
+.kw-group-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.kw-pills{display:flex;flex-wrap:wrap;gap:8px}
+.kw{display:inline-block;font-size:14px;padding:5px 13px;border-radius:100px;background:#F1F5F9;color:#334155;cursor:default}
+.kw-purple{background:var(--purple-bg);color:var(--purple)}
+.kw-teal  {background:var(--teal-bg);color:var(--teal)}
+.kw-orange{background:var(--orange-bg);color:var(--orange)}
+.kw-pink  {background:var(--pink-bg);color:var(--pink)}
+
+/* golden */
+.golden{background:linear-gradient(135deg,#2D1B69,#1E1B4B);color:#fff;border-radius:16px;padding:32px 36px}
+.golden h2{font-family:'Space Grotesk',sans-serif;font-size:18px;color:#C4B5FD;margin-bottom:16px}
+.golden ol{padding-left:1.4em}
+.golden li{margin-bottom:10px;font-size:15px;color:#E0E7FF;line-height:1.75}
+.golden li strong{color:#fff}
+
+@media(max-width:620px){
+  .tools-bar{grid-template-columns:1fr}
+  .prompt-grid{grid-template-columns:1fr}
+  .style-grid{grid-template-columns:repeat(2,1fr)}
+  .compare-body{grid-template-columns:1fr}
+  .cb-before{border-right:none;border-bottom:1px solid var(--border)}
+  .hero{padding:32px 20px}
+  .hero h1{font-size:24px}
+}
+@media print{
+  body{font-size:13px;background:#fff}
+  .wrap{padding:16px;max-width:100%}
+  .pg-card,.compare{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">AI 이미지 생성 실습</div>
+    <h1>말로 그림 그리기<br>이미지 생성 프롬프트 연습</h1>
+    <p>원하는 그림을 글로 설명하면 AI가 이미지를 만들어줍니다. 아래 프롬프트를 그대로 입력해보세요. 조금씩 바꿔보는 것이 실력 향상의 핵심입니다.</p>
+    <div class="hero-deco"></div>
+    <div class="hero-deco2"></div>
+  </div>
+
+  <!-- 사용 도구 -->
+  <div class="tools-bar">
+    <div class="tool-chip tc-green">
+      <div class="name">ChatGPT</div>
+      <div class="desc">DALL·E 3 연동<br>Plus 플랜 이상</div>
+      <div class="badge">추천 ★</div>
+    </div>
+    <div class="tool-chip tc-blue">
+      <div class="name">Gemini</div>
+      <div class="desc">Imagen 3 연동<br>Advanced 플랜</div>
+      <div class="badge">실시간 검색 연동</div>
+    </div>
+    <div class="tool-chip tc-purple">
+      <div class="name">Canva AI / 미리캔버스</div>
+      <div class="desc">무료로 사용 가능<br>한국어 지원 우수</div>
+      <div class="badge">무료 가능</div>
+    </div>
+  </div>
+
+  <!-- 프롬프트 공식 -->
+  <div class="formula">
+    <h2>🎨 이미지 프롬프트 황금 공식</h2>
+    <div class="formula-parts">
+      <div class="fp">무엇을</div>
+      <div class="fp-plus">+</div>
+      <div class="fp">어떤 모습으로</div>
+      <div class="fp-plus">+</div>
+      <div class="fp">어떤 분위기</div>
+      <div class="fp-plus">+</div>
+      <div class="fp">어떤 스타일</div>
+    </div>
+    <div class="formula-ex">
+      <strong>예시:</strong> 붉게 물든 가을 단풍 숲 속 오솔길 / 황금빛 햇살이 나뭇잎 사이로 쏟아지는 / 따뜻하고 평화로운 분위기 / 수채화 스타일
+    </div>
+  </div>
+
+  <!-- BEFORE / AFTER -->
+  <div class="sec">
+    <div class="sec-title">01 · 이렇게 바꾸면 훨씬 좋아져요 — 비포/애프터 비교</div>
+
+    <div class="compare">
+      <div class="compare-head">예시 ① 꽃밭 그림</div>
+      <div class="compare-body">
+        <div class="cb-before">
+          <div class="cb-label">😐 짧은 프롬프트</div>
+          <div class="cb-text">꽃밭 그림</div>
+          <p class="cb-hint">너무 단순해서 AI가 아무렇게나 만들어요.</p>
+        </div>
+        <div class="cb-after">
+          <div class="cb-label">😍 구체적인 프롬프트</div>
+          <div class="cb-text">봄날 시골 들판 가득 핀 노란 유채꽃밭, 파란 하늘과 흰 구름, 멀리 작은 초가집, 따뜻하고 평화로운 분위기, 수채화 스타일</div>
+          <p class="cb-hint">색상·계절·분위기·스타일을 추가하면 훨씬 예쁜 결과가 나와요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="compare-head">예시 ② 고양이 그림</div>
+      <div class="compare-body">
+        <div class="cb-before">
+          <div class="cb-label">😐 짧은 프롬프트</div>
+          <div class="cb-text">귀여운 고양이</div>
+        </div>
+        <div class="cb-after">
+          <div class="cb-label">😍 구체적인 프롬프트</div>
+          <div class="cb-text">주황색 줄무늬 고양이가 창가 햇볕 아래 낮잠을 자는 모습, 옆에 화분이 있고, 따스한 오후 햇살, 일러스트 스타일, 아기자기하고 귀엽게</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="compare-head">예시 ③ 음식 그림</div>
+      <div class="compare-body">
+        <div class="cb-before">
+          <div class="cb-label">😐 짧은 프롬프트</div>
+          <div class="cb-text">맛있는 음식 사진</div>
+        </div>
+        <div class="cb-after">
+          <div class="cb-label">😍 구체적인 프롬프트</div>
+          <div class="cb-text">하얀 도자기 그릇에 담긴 뜨거운 갈비탕, 위에 파 고명, 나무 테이블 위, 김이 모락모락 피어오르는 모습, 따뜻한 분위기, 음식 광고 사진 스타일</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- 실습 프롬프트 카드들 -->
+  <div class="sec">
+    <div class="sec-title">02 · 자연 &amp; 풍경</div>
+    <div class="prompt-grid">
+
+      <div class="pg-card v-teal">
+        <div class="pg-top">
+          <div class="pg-icon">🌸</div>
+          <div>
+            <div class="pg-badge">봄 풍경</div>
+            <div class="pg-title">벚꽃 거리</div>
+          </div>
+        </div>
+        <div class="prompt-box">분홍 벚꽃이 가득 핀 한국 고궁 돌담길, 떨어지는 꽃잎, 따뜻한 봄날 오후, 부드러운 햇살, 수채화 스타일</div>
+        <p class="pg-hint">계절을 바꿔보세요: 봄 → 가을 단풍, 겨울 눈길</p>
+      </div>
+
+      <div class="pg-card v-indigo">
+        <div class="pg-top">
+          <div class="pg-icon">🌊</div>
+          <div>
+            <div class="pg-badge">바다 풍경</div>
+            <div class="pg-title">제주 에메랄드 바다</div>
+          </div>
+        </div>
+        <div class="prompt-box">제주도 에메랄드빛 바다와 현무암 해안가, 멀리 한라산, 맑고 투명한 물, 한낮의 밝고 청명한 분위기, 사진 같은 사실적인 스타일</div>
+        <p class="pg-hint">장소를 바꿔보세요: 경주, 강원도 설악산, 남해 등</p>
+      </div>
+
+      <div class="pg-card v-orange">
+        <div class="pg-top">
+          <div class="pg-icon">🍂</div>
+          <div>
+            <div class="pg-badge">가을 풍경</div>
+            <div class="pg-title">단풍 산책로</div>
+          </div>
+        </div>
+        <div class="prompt-box">붉고 노란 가을 단풍이 물든 산사 돌계단, 떨어지는 낙엽, 고즈넉하고 선선한 가을 오후, 한국 수묵화 느낌</div>
+        <p class="pg-hint">"한국 수묵화", "유화", "디지털 아트"로 스타일을 바꿔보세요.</p>
+      </div>
+
+      <div class="pg-card v-purple">
+        <div class="pg-top">
+          <div class="pg-icon">⭐</div>
+          <div>
+            <div class="pg-badge">밤 하늘</div>
+            <div class="pg-title">별빛 쏟아지는 밤</div>
+          </div>
+        </div>
+        <div class="prompt-box">시골 논밭 위로 쏟아지는 은하수와 별, 작은 초가집에 불빛, 반딧불이, 조용하고 신비로운 여름 밤, 판타지 일러스트 스타일</div>
+        <p class="pg-hint">"판타지"를 "사실적인"으로 바꾸면 느낌이 완전히 달라져요!</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="sec">
+    <div class="sec-title">03 · 사람 &amp; 일상</div>
+    <div class="prompt-grid">
+
+      <div class="pg-card v-pink">
+        <div class="pg-top">
+          <div class="pg-icon">👴</div>
+          <div>
+            <div class="pg-badge">인물</div>
+            <div class="pg-title">할아버지와 손녀</div>
+          </div>
+        </div>
+        <div class="prompt-box">흰머리 할아버지와 어린 손녀가 공원 벤치에 나란히 앉아 아이스크림을 먹는 모습, 환하게 웃는 표정, 따뜻하고 행복한 여름날, 일러스트 스타일</div>
+        <p class="pg-hint">가족 구성원을 바꿔보세요: 할머니, 엄마와 아이 등</p>
+      </div>
+
+      <div class="pg-card v-green">
+        <div class="pg-top">
+          <div class="pg-icon">🍵</div>
+          <div>
+            <div class="pg-badge">일상</div>
+            <div class="pg-title">아늑한 오후 차 한잔</div>
+          </div>
+        </div>
+        <div class="prompt-box">창가에 놓인 도자기 찻잔, 따뜻한 녹차에서 올라오는 김, 창밖엔 빗소리, 책 한 권, 나무 테이블, 아늑하고 조용한 분위기, 감성 사진 스타일</div>
+        <p class="pg-hint">음료를 바꿔보세요: 커피, 유자차, 대추차 등</p>
+      </div>
+
+      <div class="pg-card v-orange">
+        <div class="pg-top">
+          <div class="pg-icon">🌿</div>
+          <div>
+            <div class="pg-badge">취미</div>
+            <div class="pg-title">텃밭 가꾸기</div>
+          </div>
+        </div>
+        <div class="prompt-box">햇살 좋은 날 베란다 텃밭에서 토마토를 가꾸는 할머니, 밀짚모자, 흙 묻은 장갑, 싱그러운 녹색 식물들, 따뜻하고 생동감 있는 분위기, 수채화</div>
+        <p class="pg-hint">취미를 바꿔보세요: 뜨개질, 꽃꽂이, 붓글씨 등</p>
+      </div>
+
+      <div class="pg-card v-indigo">
+        <div class="pg-top">
+          <div class="pg-icon">🚶</div>
+          <div>
+            <div class="pg-badge">여행</div>
+            <div class="pg-title">시장 나들이</div>
+          </div>
+        </div>
+        <div class="prompt-box">활기찬 한국 전통 재래시장, 색색깔의 과일과 채소, 웃음 짓는 상인들, 걷는 사람들, 오후 햇살, 따뜻하고 정겨운 분위기, 사실적인 사진 스타일</div>
+        <p class="pg-hint">장소를 바꿔보세요: 북촌 한옥마을, 경복궁, 남대문 등</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="sec">
+    <div class="sec-title">04 · 음식 &amp; 계절 행사</div>
+    <div class="prompt-grid">
+
+      <div class="pg-card v-orange">
+        <div class="pg-top">
+          <div class="pg-icon">🍜</div>
+          <div>
+            <div class="pg-badge">한식</div>
+            <div class="pg-title">설날 차례 음식</div>
+          </div>
+        </div>
+        <div class="prompt-box">한국 설날 차례 상 위에 가득 담긴 전, 과일, 나물, 떡국, 전통 도자기 그릇, 한옥 대청마루, 따뜻하고 넉넉한 분위기, 음식 광고 스타일</div>
+        <p class="pg-hint">명절을 바꿔보세요: 추석 송편, 동지 팥죽 등</p>
+      </div>
+
+      <div class="pg-card v-pink">
+        <div class="pg-top">
+          <div class="pg-icon">🌺</div>
+          <div>
+            <div class="pg-badge">계절 행사</div>
+            <div class="pg-title">화전 만들기</div>
+          </div>
+        </div>
+        <div class="prompt-box">봄날 진달래꽃으로 화전을 만드는 할머니와 손녀, 한복, 돌솥, 프라이팬 위의 분홍 화전, 꽃잎, 정겹고 따스한 봄날, 수채화 일러스트</div>
+        <p class="pg-hint">계절 음식 만들기: 여름 오미자화채, 가을 단감 말리기 등</p>
+      </div>
+
+      <div class="pg-card v-green">
+        <div class="pg-top">
+          <div class="pg-icon">🎑</div>
+          <div>
+            <div class="pg-badge">추석</div>
+            <div class="pg-title">보름달 아래 송편</div>
+          </div>
+        </div>
+        <div class="prompt-box">추석 보름달 아래 마당에서 가족이 함께 송편을 빚는 모습, 소쿠리 가득한 흰 송편, 아이들도 함께, 달빛이 환한 밤, 그리운 옛날 느낌, 수채화</div>
+        <p class="pg-hint">"옛날 느낌"을 "현대적인"으로 바꾸면 분위기가 달라져요.</p>
+      </div>
+
+      <div class="pg-card v-purple">
+        <div class="pg-top">
+          <div class="pg-icon">❄️</div>
+          <div>
+            <div class="pg-badge">겨울</div>
+            <div class="pg-title">눈 오는 날 붕어빵</div>
+          </div>
+        </div>
+        <div class="prompt-box">눈 내리는 겨울 골목, 빨간 천막 붕어빵 포장마차, 김이 오르는 붕어빵, 따뜻한 노란 가로등 불빛, 겨울 코트를 입은 사람들, 감성 사진 스타일</div>
+        <p class="pg-hint">포장마차 종류를 바꿔보세요: 호떡, 오뎅, 군고구마 등</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="sec">
+    <div class="sec-title">05 · 창의적 &amp; 판타지 (도전 과제)</div>
+    <div class="prompt-grid">
+
+      <div class="pg-card v-purple">
+        <div class="pg-top">
+          <div class="pg-icon">🏯</div>
+          <div>
+            <div class="pg-badge">판타지</div>
+            <div class="pg-title">하늘을 나는 한옥</div>
+          </div>
+        </div>
+        <div class="prompt-box">구름 위에 떠 있는 아름다운 한국 전통 한옥, 주변에 반짝이는 별들과 오색 빛 구름, 신비롭고 환상적인 분위기, 지브리 스튜디오 애니메이션 스타일</div>
+        <p class="pg-hint">"지브리 스타일"은 아름다운 애니메이션 그림체로 표현돼요!</p>
+      </div>
+
+      <div class="pg-card v-teal">
+        <div class="pg-top">
+          <div class="pg-icon">🐉</div>
+          <div>
+            <div class="pg-badge">전통 설화</div>
+            <div class="pg-title">청룡과 용궁</div>
+          </div>
+        </div>
+        <div class="prompt-box">깊은 바닷속 화려한 용궁, 비늘이 빛나는 청룡, 형형색색의 물고기들, 산호와 해초, 신비로운 파란 빛, 한국 전통 민화 스타일</div>
+        <p class="pg-hint">한국 전래동화 소재: 선녀와 나무꾼, 혹부리 영감 등도 가능해요!</p>
+      </div>
+
+      <div class="pg-card v-pink">
+        <div class="pg-top">
+          <div class="pg-icon">🌙</div>
+          <div>
+            <div class="pg-badge">동화</div>
+            <div class="pg-title">달나라 토끼</div>
+          </div>
+        </div>
+        <div class="prompt-box">보름달 위에서 방아를 찧는 하얀 토끼, 달빛 가득한 하늘, 별들이 반짝이는 밤, 아이들을 위한 동화책 삽화 스타일, 따뜻한 색감</div>
+        <p class="pg-hint">어린 손자녀에게 보낼 동화 그림도 만들어보세요!</p>
+      </div>
+
+      <div class="pg-card v-orange">
+        <div class="pg-top">
+          <div class="pg-icon">🖼️</div>
+          <div>
+            <div class="pg-badge">나만의 그림</div>
+            <div class="pg-title">내 고향을 그려줘</div>
+          </div>
+        </div>
+        <div class="prompt-box">1960~70년대 한국 시골 마을, 초가집과 돌담, 우물, 논밭, 뛰어노는 아이들, 어머니가 빨래를 너는 모습, 따뜻하고 그리운 분위기, 수채화 스타일</div>
+        <p class="pg-hint">고향 지명, 기억 속 장소를 직접 넣어 나만의 그림을 만들어보세요.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- 스타일 키워드 -->
+  <div class="sec">
+    <div class="sec-title">06 · 스타일 키워드 사전 — 프롬프트 끝에 붙여보세요</div>
+    <div class="style-grid">
+      <div class="style-pill">
+        <div class="sp-em">🎨</div>
+        <div class="sp-name">수채화 스타일</div>
+        <div class="sp-kw">부드럽고 따뜻한 느낌</div>
+      </div>
+      <div class="style-pill">
+        <div class="sp-em">🖼️</div>
+        <div class="sp-name">유화 스타일</div>
+        <div class="sp-kw">고급스럽고 고전적인</div>
+      </div>
+      <div class="style-pill">
+        <div class="sp-em">📸</div>
+        <div class="sp-name">사진 같은 / 사실적인</div>
+        <div class="sp-kw">실제처럼 생생하게</div>
+      </div>
+      <div class="style-pill">
+        <div class="sp-em">✏️</div>
+        <div class="sp-name">연필 스케치</div>
+        <div class="sp-kw">간결하고 소박한 느낌</div>
+      </div>
+      <div class="style-pill">
+        <div class="sp-em">🗾</div>
+        <div class="sp-name">지브리 스타일</div>
+        <div class="sp-kw">일본 애니 감성</div>
+      </div>
+      <div class="style-pill">
+        <div class="sp-em">🏮</div>
+        <div class="sp-name">한국 민화 스타일</div>
+        <div class="sp-kw">전통적이고 단아하게</div>
+      </div>
+      <div class="style-pill">
+        <div class="sp-em">📖</div>
+        <div class="sp-name">동화책 삽화</div>
+        <div class="sp-kw">아기자기하고 귀엽게</div>
+      </div>
+      <div class="style-pill">
+        <div class="sp-em">💎</div>
+        <div class="sp-name">디지털 아트</div>
+        <div class="sp-kw">선명하고 화려하게</div>
+      </div>
+      <div class="style-pill">
+        <div class="sp-em">🌈</div>
+        <div class="sp-name">팝 아트 스타일</div>
+        <div class="sp-kw">강렬하고 개성 있게</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 분위기 키워드 뱅크 -->
+  <div class="kw-section">
+    <h2>🗝️ 프롬프트를 풍성하게 만드는 키워드 모음</h2>
+
+    <div class="kw-group">
+      <div class="kw-group-label">색감 · 조명</div>
+      <div class="kw-pills">
+        <span class="kw kw-orange">황금빛 햇살</span>
+        <span class="kw kw-orange">노을빛</span>
+        <span class="kw kw-orange">부드러운 아침 햇살</span>
+        <span class="kw kw-purple">달빛</span>
+        <span class="kw kw-purple">신비로운 보라빛</span>
+        <span class="kw kw-teal">에메랄드빛</span>
+        <span class="kw kw-teal">맑고 투명한</span>
+        <span class="kw">파스텔 색감</span>
+        <span class="kw">흑백</span>
+        <span class="kw">빈티지 색감</span>
+      </div>
+    </div>
+
+    <div class="kw-group">
+      <div class="kw-group-label">분위기 · 감성</div>
+      <div class="kw-pills">
+        <span class="kw kw-orange">따뜻하고 포근한</span>
+        <span class="kw kw-orange">아늑한</span>
+        <span class="kw kw-orange">정겨운</span>
+        <span class="kw kw-teal">평화롭고 고요한</span>
+        <span class="kw kw-teal">시원하고 청량한</span>
+        <span class="kw kw-purple">신비롭고 몽환적인</span>
+        <span class="kw">그리운</span>
+        <span class="kw">활기차고 생동감 있는</span>
+        <span class="kw">차분하고 고요한</span>
+      </div>
+    </div>
+
+    <div class="kw-group">
+      <div class="kw-group-label">구도 · 시점</div>
+      <div class="kw-pills">
+        <span class="kw kw-pink">하늘에서 내려다본 모습</span>
+        <span class="kw kw-pink">눈높이 시점</span>
+        <span class="kw kw-pink">멀리서 바라본</span>
+        <span class="kw">가까이에서 클로즈업</span>
+        <span class="kw">파노라마</span>
+        <span class="kw">역광</span>
+      </div>
+    </div>
+
+    <div class="kw-group">
+      <div class="kw-group-label">계절 · 날씨</div>
+      <div class="kw-pills">
+        <span class="kw kw-teal">봄날 오후</span>
+        <span class="kw kw-orange">한여름 뙤약볕</span>
+        <span class="kw kw-orange">가을 단풍</span>
+        <span class="kw kw-purple">첫눈 오는 날</span>
+        <span class="kw">장맛비</span>
+        <span class="kw">안개 낀 아침</span>
+        <span class="kw">무지개 뜬 날</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- TIP -->
+  <div class="tip-box">
+    <strong>📌 이미지 프롬프트 꿀팁</strong>
+    <ul>
+      <li>결과가 마음에 안 들면 <strong>"다시 만들어줘"</strong> 또는 <strong>"더 밝게"</strong>, <strong>"더 한국적인 느낌으로"</strong> 라고 추가 요청하면 됩니다.</li>
+      <li>사람 얼굴을 정확히 넣고 싶다면 — AI 이미지는 특정인의 얼굴 재현이 어려워요. <strong>인물 특징을 글로 묘사</strong>하세요 (예: "흰머리, 미소 짓는 70대 할머니").</li>
+      <li>한국어로 입력해도 되지만, ChatGPT는 영어 프롬프트에서 더 세밀하게 표현하는 경우도 있습니다. <strong>"아래 한국어 설명을 영어로 번역해서 이미지를 만들어줘"</strong>라고 요청해보세요.</li>
+      <li>이미지를 저장하려면 그림을 오른쪽 클릭 → <strong>"이미지를 다른 이름으로 저장"</strong> 선택하면 됩니다.</li>
+    </ul>
+  </div>
+
+  <!-- 황금 규칙 -->
+  <div class="golden">
+    <h2>✨ 이미지 생성 실습 순서 (수업 활용)</h2>
+    <ol>
+      <li><strong>따라하기</strong> — 위 프롬프트 중 하나를 그대로 복사해서 ChatGPT에 입력해본다.</li>
+      <li><strong>색깔 바꾸기</strong> — "노란 꽃"을 "빨간 꽃"으로 바꾸고 어떻게 달라지는지 비교한다.</li>
+      <li><strong>스타일 바꾸기</strong> — 같은 프롬프트에 "수채화"와 "사진 같은"을 각각 붙여서 차이를 본다.</li>
+      <li><strong>나만의 프롬프트</strong> — 내 고향, 내가 좋아하는 음식, 추억 속 장면을 직접 묘사해서 만들어본다.</li>
+      <li><strong>공유하기</strong> — 가장 마음에 드는 이미지를 저장해서 가족에게 보내본다.</li>
+    </ol>
+  </div>
+
+</div>
+</body>
+</html>

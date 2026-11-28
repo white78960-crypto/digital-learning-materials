@@ -1,0 +1,1127 @@
+<!-- Wi-Fi 연결 가이드 -->
+<title>Wi-Fi 연결 가이드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+
+<style>
+  :root {
+    --bg:       #EBF4EF;
+    --surface:  #FFFFFF;
+    --surface2: #F2F9F5;
+    --pri:      #0C6349;
+    --pri2:     #1A8A63;
+    --acc:      #B5451B;
+    --acc2:     #E05A25;
+    --info:     #1A5276;
+    --warn-bg:  #FEF9E7;
+    --warn-bd:  #F9CA24;
+    --danger-bg:#FDF0EE;
+    --danger-bd:#C0392B;
+    --ok-bg:    #EAFAF1;
+    --ok-bd:    #27AE60;
+    --ok-fg:    #1A7A47;
+    --fg:       #1A202C;
+    --fg2:      #4A5568;
+    --fg3:      #718096;
+    --border:   #BDC3C7;
+    --shadow:   0 4px 18px rgba(12,99,73,0.11);
+    --r:        16px;
+    --font:     'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:       #0A1810;
+      --surface:  #132619;
+      --surface2: #0F2015;
+      --pri:      #3CB87A;
+      --pri2:     #52D494;
+      --acc:      #F07848;
+      --acc2:     #F4A07A;
+      --info:     #63B3ED;
+      --warn-bg:  #2A2200;
+      --warn-bd:  #B8960F;
+      --danger-bg:#2A0A06;
+      --danger-bd:#C0392B;
+      --ok-bg:    #0A2015;
+      --ok-bd:    #27AE60;
+      --ok-fg:    #48BB78;
+      --fg:       #E8F5EE;
+      --fg2:      #A0B8AA;
+      --fg3:      #718096;
+      --border:   #2D4A38;
+      --shadow:   0 4px 18px rgba(0,0,0,0.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:       #0A1810;
+    --surface:  #132619;
+    --surface2: #0F2015;
+    --pri:      #3CB87A;
+    --pri2:     #52D494;
+    --acc:      #F07848;
+    --acc2:     #F4A07A;
+    --info:     #63B3ED;
+    --warn-bg:  #2A2200;
+    --warn-bd:  #B8960F;
+    --danger-bg:#2A0A06;
+    --danger-bd:#C0392B;
+    --ok-bg:    #0A2015;
+    --ok-bd:    #27AE60;
+    --ok-fg:    #48BB78;
+    --fg:       #E8F5EE;
+    --fg2:      #A0B8AA;
+    --fg3:      #718096;
+    --border:   #2D4A38;
+    --shadow:   0 4px 18px rgba(0,0,0,0.5);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 20px;
+    line-height: 1.75;
+    padding-left: max(16px, env(safe-area-inset-left,0px));
+    padding-right: max(16px, env(safe-area-inset-right,0px));
+    padding-block: 0 40px;
+  }
+
+  /* ── 헤더 ── */
+  .hdr {
+    background: linear-gradient(135deg, #0C6349 0%, #1A8A63 100%);
+    color: #fff;
+    padding-block: 28px 24px;
+    padding-left: max(24px, env(safe-area-inset-left,0px));
+    padding-right: max(24px, env(safe-area-inset-right,0px));
+    margin-left: max(-16px, calc(-1 * env(safe-area-inset-left,0px)));
+    margin-right: max(-16px, calc(-1 * env(safe-area-inset-right,0px)));
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .hdr-eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; margin-bottom: 8px; }
+  .hdr h1 { font-size: clamp(28px, 6vw, 46px); font-weight: 900; line-height: 1.2; text-wrap: balance; }
+  .hdr .sub { margin-top: 10px; font-size: 18px; opacity: 0.88; }
+  .wifi-icon-hdr { margin-bottom: 10px; }
+
+  /* ── 탭 ── */
+  .tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    justify-content: center; margin-bottom: 28px;
+  }
+  .tb {
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: 40px; color: var(--fg2); cursor: pointer;
+    font-family: var(--font); font-size: 16px; font-weight: 700;
+    padding: 11px 20px; transition: all 0.18s; white-space: nowrap;
+  }
+  .tb:hover { border-color: var(--pri2); color: var(--pri); }
+  .tb.on { background: var(--pri); border-color: var(--pri); color: #fff; }
+  .pnl { display: none; }
+  .pnl.on { display: block; }
+
+  /* ── 카드 ── */
+  .card {
+    background: var(--surface); border-radius: var(--r);
+    box-shadow: var(--shadow); padding: 26px 22px; margin-bottom: 20px;
+  }
+  .ctitle {
+    font-size: 21px; font-weight: 900; color: var(--pri);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .ico {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: grid; place-items: center; flex-shrink: 0; font-size: 18px;
+  }
+
+  /* ── 단계 ── */
+  .steps { display: flex; flex-direction: column; gap: 18px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; }
+  .snum {
+    width: 46px; height: 46px; background: var(--pri); color: #fff;
+    border-radius: 50%; display: grid; place-items: center;
+    font-size: 20px; font-weight: 900; flex-shrink: 0; margin-top: 2px;
+  }
+  .sbody { min-width: 0; }
+  .stitle { font-size: 20px; font-weight: 700; color: var(--pri); margin-bottom: 4px; }
+  .sdesc { font-size: 18px; color: var(--fg2); }
+
+  /* ── 알림 박스들 ── */
+  .tip, .warn, .danger, .ok-box {
+    border-radius: 10px; padding: 14px 18px; margin: 10px 0; font-size: 17px;
+  }
+  .tip    { background: var(--warn-bg);   border-left: 5px solid var(--warn-bd); color: var(--fg); }
+  .warn   { background: var(--warn-bg);   border-left: 5px solid var(--acc);     color: var(--fg); }
+  .danger { background: var(--danger-bg); border-left: 5px solid var(--danger-bd); color: var(--fg); }
+  .ok-box { background: var(--ok-bg);     border-left: 5px solid var(--ok-bd);   color: var(--ok-fg); font-weight: 700; }
+  .tip .lbl, .warn .lbl, .danger .lbl, .ok-box .lbl {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 5px; opacity: 0.75;
+  }
+
+  /* ── 비유 블록 ── */
+  .analogy {
+    background: var(--surface2); border-left: 5px solid var(--pri);
+    border-radius: 0 12px 12px 0; padding: 18px 20px; margin: 14px 0;
+  }
+  .analogy .lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--pri); text-transform: uppercase; margin-bottom: 6px; }
+
+  /* ── 상황 카드 아코디언 ── */
+  .sit-card {
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: 14px; margin-bottom: 14px; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .sit-card.open { border-color: var(--pri); }
+  .sit-hdr {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 20px; cursor: pointer; user-select: none;
+  }
+  .sit-hdr:hover { background: var(--surface2); }
+  .sit-emoji { font-size: 32px; flex-shrink: 0; }
+  .sit-info { flex: 1; min-width: 0; }
+  .sit-name { font-size: 19px; font-weight: 700; color: var(--pri); }
+  .sit-desc { font-size: 15px; color: var(--fg3); }
+  .sit-arrow {
+    font-size: 20px; color: var(--fg3);
+    transition: transform 0.2s; flex-shrink: 0;
+  }
+  .sit-card.open .sit-arrow { transform: rotate(90deg); }
+  .sit-body { display: none; padding: 0 20px 20px; }
+  .sit-card.open .sit-body { display: block; }
+
+  /* ── 비교 테이블 ── */
+  .tbl-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 17px; }
+  th { background: var(--pri); color: #fff; font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--surface2); }
+
+  /* ── 큰 하이라이트 ── */
+  .hl {
+    background: var(--pri); color: #fff; border-radius: var(--r);
+    padding: 24px 22px; margin: 18px 0; text-align: center;
+  }
+  .hl .big { font-size: 25px; font-weight: 900; margin-bottom: 8px; }
+  .hl .sm  { font-size: 17px; opacity: 0.88; line-height: 1.6; }
+
+  /* ── 그리드 ── */
+  .g2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 640px) { .g2 { grid-template-columns: 1fr 1fr; } }
+
+  /* ── 번호 배지 ── */
+  .badge { display: inline-block; background: var(--acc); color: #fff; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 10px; letter-spacing: 0.04em; }
+
+  /* ── Wi-Fi 신호 SVG 애니메이션 ── */
+  .wifi-anim { text-align: center; margin: 10px 0; }
+  .wifi-anim svg .w1 { opacity: 0; animation: wfade 2s 0s infinite; }
+  .wifi-anim svg .w2 { opacity: 0; animation: wfade 2s 0.4s infinite; }
+  .wifi-anim svg .w3 { opacity: 0; animation: wfade 2s 0.8s infinite; }
+  .wifi-anim svg .w4 { opacity: 0; animation: wfade 2s 1.2s infinite; }
+  @keyframes wfade { 0%,100%{opacity:0.2} 50%{opacity:1} }
+  @media (prefers-reduced-motion: reduce) {
+    .wifi-anim svg .w1, .wifi-anim svg .w2,
+    .wifi-anim svg .w3, .wifi-anim svg .w4 { animation: none; opacity: 1; }
+  }
+
+  /* ── 체크리스트 ── */
+  .checklist { display: flex; flex-direction: column; gap: 12px; }
+  .chk-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--surface2); border-radius: 10px; padding: 14px 16px;
+  }
+  .chk-ico { font-size: 24px; flex-shrink: 0; line-height: 1; margin-top: 1px; }
+  .chk-title { font-size: 18px; font-weight: 700; margin-bottom: 3px; }
+  .chk-desc { font-size: 16px; color: var(--fg2); }
+
+  /* ── 퀴즈 ── */
+  .qblock { margin-bottom: 26px; }
+  .qq { font-size: 20px; font-weight: 700; margin-bottom: 14px; color: var(--pri); }
+  .qopts { display: flex; flex-direction: column; gap: 10px; }
+  .qopt {
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: 12px; padding: 13px 18px; cursor: pointer;
+    font-size: 18px; font-family: var(--font); color: var(--fg);
+    text-align: left; transition: all 0.15s;
+  }
+  .qopt:hover { border-color: var(--pri2); }
+  .qopt.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-fg); font-weight: 700; }
+  .qopt.no { background: var(--danger-bg); border-color: var(--danger-bd); color: #C0392B; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .qopt.no { color: #F07070; }
+  }
+  :root[data-theme="dark"] .qopt.no { color: #F07070; }
+  .qres { margin-top: 12px; padding: 13px 18px; border-radius: 12px; font-size: 18px; font-weight: 700; display: none; }
+  .qres.show { display: block; }
+  .qres.ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-bd); }
+  .qres.no { background: var(--danger-bg); color: #C0392B; border: 1px solid var(--danger-bd); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qres.no { color: #F07070; } }
+  :root[data-theme="dark"] .qres.no { color: #F07070; }
+
+  h2 { font-size: 22px; font-weight: 900; margin-bottom: 14px; color: var(--pri); text-wrap: balance; }
+  p  { margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--pri); }
+  .footer { text-align: center; color: var(--fg3); font-size: 15px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+  /* 스크린 프레임 */
+  .phone { width: 170px; background: #222; border-radius: 28px; padding: 10px; margin: 0 auto; }
+  .pscreen { background: #fff; border-radius: 20px; overflow: hidden; padding: 14px 10px; }
+  .wifi-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px; border-bottom: 1px solid #E5E5E5; font-size: 13px; color: #333; }
+  .wifi-row .wname { font-weight: 600; }
+  .wifi-row .wico { font-size: 16px; }
+  .wifi-row.connected { background: #EAF7EE; color: #1A7A47; font-weight: 700; }
+  .pscreen-title { font-size: 12px; font-weight: 700; color: #555; text-align: center; padding: 6px 0 10px; }
+</style>
+
+<!-- 헤더 -->
+<header class="hdr">
+  <div class="wifi-icon-hdr">
+    <svg width="56" height="42" viewBox="0 0 56 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 34a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+      <path d="M18 26c2.7-2.7 6.4-4.3 10-4.3s7.3 1.6 10 4.3" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+      <path d="M10 18C14.5 13.5 21 10.7 28 10.7s13.5 2.8 18 7.3" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <path d="M2 10C8.3 3.7 17.7 0 28 0s19.7 3.7 26 10" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="hdr-eyebrow">시니어 디지털 교실</div>
+  <h1>Wi-Fi 연결 방법</h1>
+  <p class="sub">어떤 상황에서도 인터넷 연결! 함께 배워봅시다</p>
+</header>
+
+<!-- 탭 -->
+<nav class="tabs" role="tablist">
+  <button class="tb on"  onclick="show('basic')"   role="tab">1. Wi-Fi란?</button>
+  <button class="tb"     onclick="show('iphone')"  role="tab">2. 아이폰</button>
+  <button class="tb"     onclick="show('galaxy')"  role="tab">3. 갤럭시</button>
+  <button class="tb"     onclick="show('cases')"   role="tab">4. 상황별 해결</button>
+  <button class="tb"     onclick="show('safety')"  role="tab">5. 주의사항</button>
+  <button class="tb"     onclick="show('quiz')"    role="tab">6. 연습문제</button>
+</nav>
+
+<!-- ══════════ 탭 1: Wi-Fi란? ══════════ -->
+<div id="pnl-basic" class="pnl on">
+
+  <div class="card">
+    <div class="ctitle">
+      <div class="ico" style="background:var(--pri)">
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none">
+          <path d="M11 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" fill="white"/>
+          <path d="M6 9.5C7.5 8 9.1 7.2 11 7.2s3.5.8 5 2.3" stroke="white" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path d="M2 5.5C4.3 3.2 7.5 1.8 11 1.8s6.7 1.4 9 3.7" stroke="white" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7"/>
+        </svg>
+      </div>
+      Wi-Fi가 무엇인가요?
+    </div>
+
+    <div class="wifi-anim" aria-label="Wi-Fi 신호 애니메이션">
+      <svg width="100" height="80" viewBox="0 0 100 80" fill="none">
+        <circle cx="50" cy="68" r="6" fill="var(--pri)" class="w1"/>
+        <path d="M34 54c4.3-4.3 10-6.8 16-6.8s11.7 2.5 16 6.8" stroke="var(--pri)" stroke-width="4" stroke-linecap="round" fill="none" class="w2"/>
+        <path d="M22 42c7.3-7.3 17-11.5 28-11.5s20.7 4.2 28 11.5" stroke="var(--pri)" stroke-width="4" stroke-linecap="round" fill="none" class="w3"/>
+        <path d="M10 30C19.5 20.5 34 15 50 15s30.5 5.5 40 15" stroke="var(--pri)" stroke-width="4" stroke-linecap="round" fill="none" class="w4"/>
+      </svg>
+    </div>
+
+    <p>Wi-Fi(와이파이)는 <strong>선 없이 인터넷을 쓸 수 있게 해주는 기술</strong>입니다.</p>
+    <p>집, 카페, 병원 등 Wi-Fi 장치(공유기)가 있는 곳이면 어디서든 스마트폰으로 인터넷을 쓸 수 있습니다.</p>
+
+    <div class="analogy">
+      <p class="lbl">📡 쉬운 비유</p>
+      <p>Wi-Fi는 <strong>보이지 않는 전파 신호</strong>입니다.<br>
+      라디오 방송국이 전파를 보내면 라디오가 받듯이,<br>
+      공유기가 전파를 보내면 스마트폰이 받아 인터넷을 씁니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">
+      <div class="ico" style="background:var(--acc)">💡</div>
+      Wi-Fi vs 데이터, 무엇이 다른가요?
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>Wi-Fi (와이파이)</th><th>데이터 (LTE/5G)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>연결 방법</strong></td><td>공유기에 연결</td><td>통신사 기지국 이용</td></tr>
+          <tr><td><strong>요금</strong></td><td>무료 (장소 요금 별도)</td><td>요금제 데이터 소모</td></tr>
+          <tr><td><strong>속도</strong></td><td>보통 더 빠름 ✅</td><td>장소에 따라 다름</td></tr>
+          <tr><td><strong>사용 가능 장소</strong></td><td>공유기 근처만</td><td>통신 가능한 어디서든</td></tr>
+          <tr><td><strong>권장 상황</strong></td><td>동영상, 큰 파일</td><td>외출 중, 급할 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip" style="margin-top:14px">
+      <p class="lbl">💡 꿀팁</p>
+      <p>집에서는 <strong>반드시 Wi-Fi에 연결</strong>하세요! 데이터 요금이 절약됩니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">
+      <div class="ico" style="background:var(--pri)">🏠</div>
+      Wi-Fi를 쓰려면 무엇이 필요한가요?
+    </div>
+    <div class="checklist">
+      <div class="chk-item">
+        <div class="chk-ico">📡</div>
+        <div>
+          <p class="chk-title">공유기 (인터넷 장치)</p>
+          <p class="chk-desc">집에 있는 네모난 작은 장치입니다. 보통 KT·SK·LG에서 설치해 줍니다. 초록/파란 불이 깜빡이면 정상 작동 중입니다.</p>
+        </div>
+      </div>
+      <div class="chk-item">
+        <div class="chk-ico">🔑</div>
+        <div>
+          <p class="chk-title">Wi-Fi 이름(SSID)과 비밀번호</p>
+          <p class="chk-desc">공유기에 붙어 있는 스티커에 적혀 있습니다. 또는 인터넷 설치 때 받은 종이에 적혀 있습니다.</p>
+        </div>
+      </div>
+      <div class="chk-item">
+        <div class="chk-ico">📱</div>
+        <div>
+          <p class="chk-title">스마트폰</p>
+          <p class="chk-desc">Wi-Fi 기능이 켜져 있어야 합니다. 꺼져 있으면 목록에 아무것도 안 뜹니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 2: 아이폰 ══════════ -->
+<div id="pnl-iphone" class="pnl">
+
+  <div class="card">
+    <div class="ctitle">
+      <div class="ico" style="background:#555">🍎</div>
+      아이폰(iPhone) Wi-Fi 연결하기
+    </div>
+    <p>아이폰에서 Wi-Fi를 연결하는 기본 방법입니다. 차근차근 따라해 보세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>기본 연결 방법</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="snum">1</div>
+        <div class="sbody">
+          <p class="stitle">설정 앱 열기</p>
+          <p class="sdesc">회색 톱니바퀴 모양의 <strong>설정</strong> 앱을 누릅니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">2</div>
+        <div class="sbody">
+          <p class="stitle">Wi-Fi 선택</p>
+          <p class="sdesc">설정 화면 위쪽의 <strong>"Wi-Fi"</strong>를 누릅니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">3</div>
+        <div class="sbody">
+          <p class="stitle">Wi-Fi 켜기</p>
+          <p class="sdesc">오른쪽 위 스위치가 초록색인지 확인하세요. 회색이면 한 번 눌러서 켜주세요</p>
+          <div class="tip"><p class="lbl">💡 확인</p><p>초록색 = 켜짐 ✅ &nbsp; 회색 = 꺼짐 ❌</p></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">4</div>
+        <div class="sbody">
+          <p class="stitle">내 Wi-Fi 이름 찾기</p>
+          <p class="sdesc">잠시 기다리면 주변 Wi-Fi 목록이 나타납니다. 연결할 Wi-Fi 이름을 누르세요</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">5</div>
+        <div class="sbody">
+          <p class="stitle">비밀번호 입력</p>
+          <p class="sdesc">비밀번호를 입력하고 <strong>"연결"</strong>을 누릅니다</p>
+          <div class="tip"><p class="lbl">💡 꿀팁</p><p>비밀번호 입력 화면 오른쪽의 <strong>눈 모양(👁️)</b>을 누르면 입력 내용을 볼 수 있어요</p></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">6</div>
+        <div class="sbody">
+          <p class="stitle">연결 완료 확인</p>
+          <p class="sdesc">Wi-Fi 이름 옆에 <strong>파란 체크(✓)</strong>가 생기면 성공입니다!</p>
+          <div class="ok-box">✅ 화면 오른쪽 위에 Wi-Fi 신호 아이콘(📶)이 뜨면 연결된 것입니다!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>제어 센터에서 빠르게 Wi-Fi 켜고 끄기</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="snum">1</div>
+        <div class="sbody">
+          <p class="stitle">화면 오른쪽 위에서 아래로 쓸기</p>
+          <p class="sdesc">손가락으로 화면 <strong>오른쪽 위 모서리</strong>에서 아래로 천천히 내립니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">2</div>
+        <div class="sbody">
+          <p class="stitle">Wi-Fi 버튼 누르기</p>
+          <p class="sdesc">부채꼴 모양의 Wi-Fi 아이콘을 누릅니다. 파란색이면 켜진 것, 흰색이면 꺼진 것입니다</p>
+        </div>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:14px">
+      <p class="lbl">⚠️ 주의</p>
+      <p>제어 센터에서 Wi-Fi를 끄면 <strong>완전히 꺼지는 게 아닙니다.</strong> 설정 앱에서 끄는 것이 완전히 끄는 방법입니다.</p>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <h2>이미 연결된 Wi-Fi 확인</h2>
+      <div class="phone">
+        <div class="pscreen">
+          <p class="pscreen-title">Wi-Fi 목록</p>
+          <div class="wifi-row connected">
+            <span class="wname">✓ 우리집_5G</span>
+            <span class="wico">📶</span>
+          </div>
+          <div class="wifi-row">
+            <span class="wname">KT_GiGA_1234</span>
+            <span class="wico">🔒</span>
+          </div>
+          <div class="wifi-row">
+            <span class="wname">iptime_AB</span>
+            <span class="wico">🔒</span>
+          </div>
+          <div class="wifi-row">
+            <span class="wname">SK_WiFi_5678</span>
+            <span class="wico">📶</span>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:16px;color:var(--fg2);margin-top:12px;text-align:center">파란 체크 ✓ 가 연결된 Wi-Fi입니다</p>
+    </div>
+    <div class="card">
+      <h2>연결 끊기 방법</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="snum" style="font-size:16px;width:38px;height:38px">1</div>
+          <div class="sbody"><p class="sdesc">설정 → Wi-Fi</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="font-size:16px;width:38px;height:38px">2</div>
+          <div class="sbody"><p class="sdesc">연결된 Wi-Fi 이름 오른쪽 ⓘ(동그라미 i) 누르기</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="font-size:16px;width:38px;height:38px">3</div>
+          <div class="sbody"><p class="sdesc">"이 네트워크 지우기" 선택</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 3: 갤럭시 ══════════ -->
+<div id="pnl-galaxy" class="pnl">
+
+  <div class="card">
+    <div class="ctitle">
+      <div class="ico" style="background:#1428A0">🤖</div>
+      갤럭시(안드로이드) Wi-Fi 연결하기
+    </div>
+    <p>삼성 갤럭시 스마트폰에서 Wi-Fi를 연결하는 방법입니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>기본 연결 방법</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="snum">1</div>
+        <div class="sbody">
+          <p class="stitle">설정 앱 열기</p>
+          <p class="sdesc">톱니바퀴 모양의 <strong>설정</strong> 앱을 누릅니다</p>
+          <div class="tip"><p class="lbl">💡 빠른 방법</p><p>화면 위에서 아래로 두 번 내리면 빠른 설정 화면이 나옵니다</p></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">2</div>
+        <div class="sbody">
+          <p class="stitle">연결 → Wi-Fi 선택</p>
+          <p class="sdesc">설정 화면에서 <strong>"연결"</strong>을 누른 뒤 <strong>"Wi-Fi"</strong>를 선택합니다</p>
+          <div class="tip"><p class="lbl">💡 단축</p><p>일부 갤럭시는 설정 화면 첫 번째에 바로 "Wi-Fi"가 보이기도 합니다</p></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">3</div>
+        <div class="sbody">
+          <p class="stitle">Wi-Fi 켜기</p>
+          <p class="sdesc">화면 위쪽 스위치를 오른쪽으로 밀어 <strong>파란색/초록색</strong>으로 만듭니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">4</div>
+        <div class="sbody">
+          <p class="stitle">Wi-Fi 이름 선택</p>
+          <p class="sdesc">목록에서 연결할 Wi-Fi 이름을 누릅니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">5</div>
+        <div class="sbody">
+          <p class="stitle">비밀번호 입력 후 연결</p>
+          <p class="sdesc">비밀번호를 입력하고 <strong>"연결"</strong>을 누릅니다</p>
+          <div class="tip"><p class="lbl">💡 꿀팁</p><p>"비밀번호 표시" 체크박스를 누르면 입력 내용을 볼 수 있어요</p></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">6</div>
+        <div class="sbody">
+          <p class="stitle">연결 완료!</p>
+          <p class="sdesc">Wi-Fi 이름 아래 <strong>"연결됨"</strong>이라고 뜨면 성공입니다</p>
+          <div class="ok-box">✅ 화면 위쪽 상태 표시줄에 Wi-Fi 아이콘이 나타납니다!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>빠른 설정에서 Wi-Fi 켜고 끄기</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="snum">1</div>
+        <div class="sbody">
+          <p class="stitle">화면 위에서 아래로 두 번 내리기</p>
+          <p class="sdesc">손가락으로 화면 <strong>맨 위</strong>에서 아래로 두 번 쓸어내립니다</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="snum">2</div>
+        <div class="sbody">
+          <p class="stitle">Wi-Fi 버튼 누르기</p>
+          <p class="sdesc">빠른 설정 패널에서 Wi-Fi 아이콘을 눌러 켜거나 끕니다</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>저장된 Wi-Fi에 다시 연결하기</h2>
+    <p>한 번 연결했던 Wi-Fi는 범위 안에 들어오면 <strong>자동으로 연결</strong>됩니다. 비밀번호를 다시 입력하지 않아도 됩니다.</p>
+    <div class="ok-box">✅ 집에 돌아오면 자동으로 집 Wi-Fi에 연결됩니다!</div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 4: 상황별 해결 ══════════ -->
+<div id="pnl-cases" class="pnl">
+
+  <div class="card">
+    <div class="ctitle">
+      <div class="ico" style="background:var(--acc)">🛠️</div>
+      상황별 Wi-Fi 연결 방법
+    </div>
+    <p>아래 상황을 눌러서 해당하는 방법을 확인하세요.</p>
+  </div>
+
+  <!-- 상황 1 -->
+  <div class="sit-card" id="s1">
+    <div class="sit-hdr" onclick="toggle('s1')">
+      <div class="sit-emoji">🏠</div>
+      <div class="sit-info">
+        <p class="sit-name">집 Wi-Fi에 처음 연결할 때</p>
+        <p class="sit-desc">새 스마트폰을 샀거나, 집 Wi-Fi에 처음 연결하는 경우</p>
+      </div>
+      <span class="sit-arrow">▶</span>
+    </div>
+    <div class="sit-body">
+      <div class="tip" style="margin-bottom:14px">
+        <p class="lbl">📋 준비물</p>
+        <p>공유기에 붙어있는 스티커 또는 인터넷 설치 시 받은 안내문<br>
+        → <strong>Wi-Fi 이름(SSID)</strong>과 <strong>비밀번호(KEY/PW)</strong>가 적혀 있습니다</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">1</div>
+          <div class="sbody"><p class="sdesc">공유기 뒷면 또는 아랫면 스티커에서 <strong>Wi-Fi 이름</strong>과 <strong>비밀번호</strong>를 찾습니다</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">2</div>
+          <div class="sbody"><p class="sdesc">설정 → Wi-Fi → 목록에서 그 이름을 찾아 누릅니다</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">3</div>
+          <div class="sbody"><p class="sdesc">스티커에 적힌 비밀번호를 <strong>정확히</strong> 입력합니다 (대소문자 구분!)</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">4</div>
+          <div class="sbody"><p class="sdesc">"연결"을 누르고 잠시 기다립니다</p></div>
+        </div>
+      </div>
+      <div class="tip" style="margin-top:14px">
+        <p class="lbl">💡 비밀번호 위치</p>
+        <p>공유기 스티커에서 <strong>KEY / PW / Password / 비밀번호</strong>라고 적힌 옆의 숫자+문자 조합이 비밀번호입니다</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상황 2 -->
+  <div class="sit-card" id="s2">
+    <div class="sit-hdr" onclick="toggle('s2')">
+      <div class="sit-emoji">🔑</div>
+      <div class="sit-info">
+        <p class="sit-name">비밀번호를 잊어버렸을 때</p>
+        <p class="sit-desc">집 Wi-Fi 비밀번호가 기억나지 않는 경우</p>
+      </div>
+      <span class="sit-arrow">▶</span>
+    </div>
+    <div class="sit-body">
+      <div class="checklist">
+        <div class="chk-item">
+          <div class="chk-ico">🔍</div>
+          <div>
+            <p class="chk-title">방법 1: 공유기 스티커 확인</p>
+            <p class="chk-desc">집 공유기 뒷면이나 아랫면을 보면 Wi-Fi 이름과 비밀번호가 적혀 있습니다. 가장 쉬운 방법입니다!</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">📱</div>
+          <div>
+            <p class="chk-title">방법 2: 이미 연결된 기기에서 확인 (갤럭시)</p>
+            <p class="chk-desc">설정 → 연결 → Wi-Fi → 연결된 Wi-Fi 이름 길게 누르기 → "네트워크 공유" → QR 코드로 다른 기기에 공유 가능</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">📞</div>
+          <div>
+            <p class="chk-title">방법 3: 통신사 고객센터 문의</p>
+            <p class="chk-desc">KT 100, SK브로드밴드 106, LG유플러스 101에 전화하면 비밀번호를 재설정해 드립니다</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">🔄</div>
+          <div>
+            <p class="chk-title">방법 4: 공유기 초기화 (최후 수단)</p>
+            <p class="chk-desc">공유기 뒤쪽의 작은 리셋(RESET) 버튼을 볼펜 끝으로 10초간 누르면 초기화됩니다. 이후 스티커에 적힌 초기 비밀번호로 연결하면 됩니다</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상황 3 -->
+  <div class="sit-card" id="s3">
+    <div class="sit-hdr" onclick="toggle('s3')">
+      <div class="sit-emoji">☕</div>
+      <div class="sit-info">
+        <p class="sit-name">카페·식당 무료 Wi-Fi 연결</p>
+        <p class="sit-desc">외출 중 공공장소의 무료 Wi-Fi를 쓰는 경우</p>
+      </div>
+      <span class="sit-arrow">▶</span>
+    </div>
+    <div class="sit-body">
+      <div class="steps">
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">1</div>
+          <div class="sbody"><p class="sdesc">직원에게 "Wi-Fi 비밀번호가 뭐예요?"라고 물어보거나, 테이블·영수증·메뉴판에 적혀 있는지 확인합니다</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">2</div>
+          <div class="sbody"><p class="sdesc">설정 → Wi-Fi에서 가게 이름이 들어간 Wi-Fi를 찾아 누릅니다</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">3</div>
+          <div class="sbody"><p class="sdesc">비밀번호를 입력하고 연결합니다</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">4</div>
+          <div class="sbody"><p class="sdesc">가끔 연결 후 화면에 약관 동의 창이 뜨기도 합니다. <strong>"동의" 또는 "확인"</strong>을 누르면 됩니다</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상황 4 -->
+  <div class="sit-card" id="s4">
+    <div class="sit-hdr" onclick="toggle('s4')">
+      <div class="sit-emoji">👨‍👩‍👧</div>
+      <div class="sit-info">
+        <p class="sit-name">가족 스마트폰 핫스팟에 연결</p>
+        <p class="sit-desc">자녀·손자의 스마트폰을 공유기처럼 쓰는 경우</p>
+      </div>
+      <span class="sit-arrow">▶</span>
+    </div>
+    <div class="sit-body">
+      <div class="analogy" style="margin-bottom:14px">
+        <p class="lbl">📡 핫스팟이란?</p>
+        <p>다른 사람의 스마트폰을 임시 공유기처럼 쓰는 것입니다. 가족의 데이터를 나눠 쓰는 방식이라 <strong>상대방 데이터가 소모</strong>됩니다.</p>
+      </div>
+      <p style="font-weight:700;margin-bottom:10px">📲 핫스팟 켜는 방법 (갤럭시)</p>
+      <div class="steps">
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">1</div>
+          <div class="sbody"><p class="sdesc">핫스팟을 제공할 스마트폰: 설정 → 연결 → 모바일 핫스팟 및 테더링 → 모바일 핫스팟 켜기</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">2</div>
+          <div class="sbody"><p class="sdesc">내 스마트폰: 설정 → Wi-Fi에서 가족 폰 이름(예: "○○○의 iPhone")을 찾아 연결</p></div>
+        </div>
+        <div class="step">
+          <div class="snum" style="width:38px;height:38px;font-size:16px">3</div>
+          <div class="sbody"><p class="sdesc">핫스팟 비밀번호는 핫스팟 설정 화면에 표시됩니다</p></div>
+        </div>
+      </div>
+      <div class="warn" style="margin-top:14px">
+        <p class="lbl">⚠️ 주의</p>
+        <p>핫스팟은 가족의 <strong>데이터 요금을 소모</strong>합니다. 오래 사용하거나 동영상을 보면 요금이 많이 나올 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상황 5 -->
+  <div class="sit-card" id="s5">
+    <div class="sit-hdr" onclick="toggle('s5')">
+      <div class="sit-emoji">❌</div>
+      <div class="sit-info">
+        <p class="sit-name">연결이 안 될 때 해결 방법</p>
+        <p class="sit-desc">비밀번호가 맞는데도 연결이 안 되거나, 목록에 안 보일 때</p>
+      </div>
+      <span class="sit-arrow">▶</span>
+    </div>
+    <div class="sit-body">
+      <div class="checklist">
+        <div class="chk-item">
+          <div class="chk-ico">🔄</div>
+          <div>
+            <p class="chk-title">해결책 1: 스마트폰 Wi-Fi 껐다 켜기</p>
+            <p class="chk-desc">설정 → Wi-Fi → 스위치를 끄고 5초 후 다시 켜보세요. 대부분 이것만으로 해결됩니다!</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">📡</div>
+          <div>
+            <p class="chk-title">해결책 2: 공유기 가까이 이동</p>
+            <p class="chk-desc">Wi-Fi 신호는 벽, 거리에 약해집니다. 공유기에서 너무 멀면 연결이 안 될 수 있어요. 공유기 근처로 이동해 보세요.</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">🔁</div>
+          <div>
+            <p class="chk-title">해결책 3: 공유기 재시작</p>
+            <p class="chk-desc">공유기 전원 코드를 뽑았다가 30초 후 다시 꽂아주세요. 공유기가 재시작되면서 연결이 되는 경우가 많습니다.</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">📱</div>
+          <div>
+            <p class="chk-title">해결책 4: 스마트폰 재시작</p>
+            <p class="chk-desc">스마트폰을 껐다가 켜보세요. 간단하지만 많은 문제가 해결됩니다.</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">🗑️</div>
+          <div>
+            <p class="chk-title">해결책 5: 저장된 네트워크 삭제 후 재연결</p>
+            <p class="chk-desc">Wi-Fi 이름을 길게 누른 뒤 "네트워크 삭제" 또는 "이 네트워크 지우기"를 선택하고 처음부터 다시 연결해 보세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상황 6 -->
+  <div class="sit-card" id="s6">
+    <div class="sit-hdr" onclick="toggle('s6')">
+      <div class="sit-emoji">📶</div>
+      <div class="sit-info">
+        <p class="sit-name">연결은 됐는데 인터넷이 안 될 때</p>
+        <p class="sit-desc">Wi-Fi 아이콘은 뜨는데 인터넷이 작동하지 않는 경우</p>
+      </div>
+      <span class="sit-arrow">▶</span>
+    </div>
+    <div class="sit-body">
+      <div class="checklist">
+        <div class="chk-item">
+          <div class="chk-ico">🌐</div>
+          <div>
+            <p class="chk-title">확인 1: 공유기 불빛 확인</p>
+            <p class="chk-desc">공유기에 초록/파란 불이 모두 켜져 있는지 확인하세요. 빨간 불이나 꺼진 불이 있으면 인터넷 회선 문제입니다.</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">🔁</div>
+          <div>
+            <p class="chk-title">확인 2: 공유기 재시작</p>
+            <p class="chk-desc">전원 코드를 30초간 뽑았다가 다시 꽂으세요. 공유기가 완전히 켜지려면 1~2분 걸립니다.</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">📞</div>
+          <div>
+            <p class="chk-title">확인 3: 통신사 고객센터 문의</p>
+            <p class="chk-desc">위 방법으로 안 되면 인터넷 회선 문제일 수 있습니다. KT 100, SK 106, LG유플러스 101로 전화하세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상황 7 -->
+  <div class="sit-card" id="s7">
+    <div class="sit-hdr" onclick="toggle('s7')">
+      <div class="sit-emoji">🔍</div>
+      <div class="sit-info">
+        <p class="sit-name">목록에 우리 집 Wi-Fi가 안 보일 때</p>
+        <p class="sit-desc">Wi-Fi 목록을 열었는데 우리 집 이름이 없는 경우</p>
+      </div>
+      <span class="sit-arrow">▶</span>
+    </div>
+    <div class="sit-body">
+      <div class="checklist">
+        <div class="chk-item">
+          <div class="chk-ico">📡</div>
+          <div>
+            <p class="chk-title">확인 1: 공유기 가까이 이동</p>
+            <p class="chk-desc">Wi-Fi 신호가 약하면 목록에 안 뜰 수 있습니다. 공유기가 있는 방으로 이동해서 다시 확인해 보세요.</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">🔌</div>
+          <div>
+            <p class="chk-title">확인 2: 공유기 전원 확인</p>
+            <p class="chk-desc">공유기 전원이 켜져 있는지 확인하세요. 불이 꺼져 있으면 전원을 꽂아주세요.</p>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-ico">🔄</div>
+          <div>
+            <p class="chk-title">확인 3: 화면 새로 고침</p>
+            <p class="chk-desc">Wi-Fi 화면을 아래로 당겨 새로 고침 하거나, Wi-Fi를 껐다 켜서 다시 검색해 보세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 5: 주의사항 ══════════ -->
+<div id="pnl-safety" class="pnl">
+
+  <div class="card">
+    <div class="ctitle">
+      <div class="ico" style="background:#C0392B">⚠️</div>
+      Wi-Fi 사용 시 꼭 알아두세요
+    </div>
+  </div>
+
+  <div class="checklist">
+    <div class="chk-item" style="border-left:4px solid #C0392B;border-radius:4px 10px 10px 4px">
+      <div class="chk-ico">🔓</div>
+      <div>
+        <p class="chk-title" style="color:#C0392B">공공 Wi-Fi에서 개인정보 입력 주의</p>
+        <p class="chk-desc">카페, 식당, 지하철의 무료 Wi-Fi에서는 인터넷 뱅킹, 비밀번호 변경 등 중요한 작업을 하지 마세요. 나쁜 사람이 정보를 훔쳐볼 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="chk-item" style="border-left:4px solid #C0392B;border-radius:4px 10px 10px 4px">
+      <div class="chk-ico">❓</div>
+      <div>
+        <p class="chk-title" style="color:#C0392B">이름 모르는 Wi-Fi에 연결하지 마세요</p>
+        <p class="chk-desc">목록에 "FREE WiFi", "무료인터넷" 같이 모르는 Wi-Fi가 있어도 연결하지 마세요. 개인정보를 빼가는 가짜 Wi-Fi일 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="chk-item" style="border-left:4px solid var(--ok-bd);border-radius:4px 10px 10px 4px">
+      <div class="chk-ico">🏠</div>
+      <div>
+        <p class="chk-title" style="color:var(--ok-fg)">집에서는 반드시 Wi-Fi 사용</p>
+        <p class="chk-desc">집에 Wi-Fi가 있는데 데이터를 쓰면 요금이 더 나옵니다. 집에 오면 Wi-Fi가 연결됐는지 확인하는 습관을 들이세요.</p>
+      </div>
+    </div>
+    <div class="chk-item" style="border-left:4px solid var(--ok-bd);border-radius:4px 10px 10px 4px">
+      <div class="chk-ico">🔐</div>
+      <div>
+        <p class="chk-title" style="color:var(--ok-fg)">집 Wi-Fi 비밀번호 잘 보관하기</p>
+        <p class="chk-desc">Wi-Fi 비밀번호는 메모해서 잘 보관하세요. 공유기 스티커 사진을 찍어두는 것도 좋은 방법입니다.</p>
+      </div>
+    </div>
+    <div class="chk-item" style="border-left:4px solid var(--ok-bd);border-radius:4px 10px 10px 4px">
+      <div class="chk-ico">📲</div>
+      <div>
+        <p class="chk-title" style="color:var(--ok-fg)">Wi-Fi 연결 상태 확인하는 방법</p>
+        <p class="chk-desc">화면 맨 위(상태 표시줄)에 Wi-Fi 신호 아이콘(📶)이 있으면 연결된 것입니다. 없으면 데이터를 쓰고 있는 것입니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="hl">
+      <p class="big">🏠 집 Wi-Fi = 안전 &nbsp; &nbsp; 🌐 모르는 Wi-Fi = 주의</p>
+      <p class="sm">직접 비밀번호를 아는 Wi-Fi는 안심하고 쓰세요<br>출처를 모르는 Wi-Fi는 뱅킹·비밀번호 변경 금지</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">
+      <div class="ico" style="background:var(--pri)">📞</div>
+      도움이 필요할 때 전화하세요
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>통신사</th><th>고객센터</th><th>도움 받을 수 있는 것</th></tr></thead>
+        <tbody>
+          <tr><td>KT (올레)</td><td><strong>100</strong></td><td>인터넷·Wi-Fi 연결 문제, 비밀번호 초기화</td></tr>
+          <tr><td>SK브로드밴드</td><td><strong>106</strong></td><td>인터넷·Wi-Fi 연결 문제, 비밀번호 초기화</td></tr>
+          <tr><td>LG유플러스</td><td><strong>101</strong></td><td>인터넷·Wi-Fi 연결 문제, 비밀번호 초기화</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ 탭 6: 연습문제 ══════════ -->
+<div id="pnl-quiz" class="pnl">
+
+  <div class="card">
+    <div class="ctitle">
+      <div class="ico" style="background:var(--acc)">📝</div>
+      배운 내용을 확인해 봐요
+    </div>
+    <p>각 문제를 읽고 알맞은 답을 고르세요. 바로 확인할 수 있습니다.</p>
+  </div>
+
+  <div class="card qblock">
+    <span class="badge">문제 1</span>
+    <p class="qq">집에서 Wi-Fi를 쓰면 좋은 이유는 무엇인가요?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q1')">① 더 느리지만 안전하기 때문에</button>
+      <button class="qopt" onclick="ans(this,true ,'q1')">② 데이터 요금 소모 없이 인터넷을 쓸 수 있기 때문에</button>
+      <button class="qopt" onclick="ans(this,false,'q1')">③ Wi-Fi가 LTE보다 항상 빠르기 때문에</button>
+    </div>
+    <div id="res-q1" class="qres"></div>
+  </div>
+
+  <div class="card qblock">
+    <span class="badge">문제 2</span>
+    <p class="qq">집 Wi-Fi 비밀번호를 잊어버렸습니다. 가장 먼저 해볼 방법은?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q2')">① 통신사 고객센터에 바로 전화한다</button>
+      <button class="qopt" onclick="ans(this,true ,'q2')">② 집 공유기 뒷면 스티커에 적힌 비밀번호를 확인한다</button>
+      <button class="qopt" onclick="ans(this,false,'q2')">③ 스마트폰을 초기화한다</button>
+    </div>
+    <div id="res-q2" class="qres"></div>
+  </div>
+
+  <div class="card qblock">
+    <span class="badge">문제 3</span>
+    <p class="qq">카페에서 무료 Wi-Fi를 쓸 때 하면 안 되는 것은?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q3')">① 뉴스 기사 읽기</button>
+      <button class="qopt" onclick="ans(this,false,'q3')">② 가족에게 카카오톡 보내기</button>
+      <button class="qopt" onclick="ans(this,true ,'q3')">③ 인터넷 뱅킹으로 송금하기</button>
+    </div>
+    <div id="res-q3" class="qres"></div>
+  </div>
+
+  <div class="card qblock">
+    <span class="badge">문제 4</span>
+    <p class="qq">Wi-Fi에 연결했는데 인터넷이 안 됩니다. 가장 먼저 해볼 것은?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q4')">① 스마트폰을 초기화한다</button>
+      <button class="qopt" onclick="ans(this,true ,'q4')">② 공유기 전원을 껐다가 30초 후 다시 켠다</button>
+      <button class="qopt" onclick="ans(this,false,'q4')">③ 새 스마트폰을 산다</button>
+    </div>
+    <div id="res-q4" class="qres"></div>
+  </div>
+
+  <div class="card qblock">
+    <span class="badge">문제 5</span>
+    <p class="qq">화면 위쪽에 Wi-Fi 신호 아이콘(📶)이 보입니다. 무슨 뜻인가요?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q5')">① 배터리가 충전 중이다</button>
+      <button class="qopt" onclick="ans(this,true ,'q5')">② Wi-Fi에 연결돼 인터넷을 쓸 수 있다</button>
+      <button class="qopt" onclick="ans(this,false,'q5')">③ 전화가 오고 있다</button>
+    </div>
+    <div id="res-q5" class="qres"></div>
+  </div>
+
+  <div class="card qblock">
+    <span class="badge">문제 6</span>
+    <p class="qq">다음 중 연결해도 안전한 Wi-Fi는 어느 것인가요?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q6')">① 목록에 "FREE_WIFI_123"이라고 뜨는 모르는 Wi-Fi</button>
+      <button class="qopt" onclick="ans(this,true ,'q6')">② 직접 비밀번호를 알고 있는 집 Wi-Fi</button>
+      <button class="qopt" onclick="ans(this,false,'q6')">③ 비밀번호가 없는 주변 Wi-Fi</button>
+    </div>
+    <div id="res-q6" class="qres"></div>
+  </div>
+
+  <div id="quiz-end" class="card" style="display:none;text-align:center;">
+    <div class="hl" style="background:var(--ok-fg)">
+      <p class="big">🎉 수고하셨습니다!</p>
+      <p class="sm" id="quiz-msg"></p>
+    </div>
+    <p style="margin-top:14px">실제로 Wi-Fi를 연결해 보는 것이 가장 좋은 연습입니다.<br>모르는 것이 있으면 주변에 도움을 요청하세요!</p>
+  </div>
+
+</div>
+
+<p class="footer">시니어 디지털 교실 · Wi-Fi 연결 가이드</p>
+
+<script>
+  // 탭
+  const tabMap = { basic:'1. Wi-Fi란?', iphone:'2. 아이폰', galaxy:'3. 갤럭시', cases:'4. 상황별 해결', safety:'5. 주의사항', quiz:'6. 연습문제' };
+  function show(id) {
+    document.querySelectorAll('.pnl').forEach(p => p.classList.remove('on'));
+    document.querySelectorAll('.tb').forEach(b => b.classList.remove('on'));
+    document.getElementById('pnl-' + id).classList.add('on');
+    document.querySelectorAll('.tb').forEach(b => { if (b.textContent.trim() === tabMap[id]) b.classList.add('on'); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 아코디언
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  // 퀴즈
+  const answered = {};
+  let correct = 0;
+  const total = 6;
+
+  function ans(btn, ok, qid) {
+    if (answered[qid]) return;
+    answered[qid] = true;
+    btn.closest('.qopts').querySelectorAll('.qopt').forEach(o => { o.disabled = true; o.style.cursor = 'default'; });
+    const res = document.getElementById('res-' + qid);
+    if (ok) {
+      btn.classList.add('ok');
+      res.textContent = '✅ 정답입니다! 잘 하셨어요!';
+      res.className = 'qres show ok';
+      correct++;
+    } else {
+      btn.classList.add('no');
+      btn.closest('.qopts').querySelectorAll('.qopt').forEach(o => { if (o.onclick.toString().includes('true')) o.classList.add('ok'); });
+      res.textContent = '❌ 아쉽네요. 초록색 보기가 정답입니다.';
+      res.className = 'qres show no';
+    }
+    if (Object.keys(answered).length === total) {
+      setTimeout(() => {
+        const fin = document.getElementById('quiz-end');
+        fin.style.display = 'block';
+        document.getElementById('quiz-msg').textContent =
+          total + '문제 중 ' + correct + '문제 맞추셨습니다! ' +
+          (correct === total ? '완벽해요! 👏👏' : correct >= 4 ? '훌륭합니다! 조금만 더 복습해 보세요 👍' : '다시 한 번 천천히 읽어보세요 📖');
+        fin.scrollIntoView({ behavior: 'smooth' });
+      }, 500);
+    }
+  }
+</script>

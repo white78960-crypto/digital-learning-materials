@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>구글 플레이스토어 사용법</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: hero + sticky nav + tabbed content, Google Play green/teal accent */
+  :root {
+    --bg: #F3F6FF;
+    --surface: #FFFFFF;
+    --fg: #0D1A2D;
+    --fg-sub: #3A4A60;
+    --fg-muted: #7A8FA8;
+    --accent: #01875F;
+    --accent-dark: #005C43;
+    --accent-light: #E0F5EE;
+    --accent-2: #4285F4;
+    --accent-2-light: #E8F0FE;
+    --warn: #C0552A;
+    --warn-light: #FEF0E7;
+    --ok: #01875F;
+    --ok-light: #E0F5EE;
+    --border: #D8E0EE;
+    --shadow: 0 2px 12px rgba(0,20,60,0.08);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0A1120;
+      --surface: #111E32;
+      --fg: #E0EAF8;
+      --fg-sub: #8AAAC8;
+      --fg-muted: #48607A;
+      --accent: #2CC891;
+      --accent-dark: #1AAA78;
+      --accent-light: #052818;
+      --accent-2: #7BAAF7;
+      --accent-2-light: #071B44;
+      --warn: #F5894A;
+      --warn-light: #1E0E00;
+      --ok: #2CC891;
+      --ok-light: #052818;
+      --border: #1A2E48;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0A1120;
+    --surface: #111E32;
+    --fg: #E0EAF8;
+    --fg-sub: #8AAAC8;
+    --fg-muted: #48607A;
+    --accent: #2CC891;
+    --accent-dark: #1AAA78;
+    --accent-light: #052818;
+    --accent-2: #7BAAF7;
+    --accent-2-light: #071B44;
+    --warn: #F5894A;
+    --warn-light: #1E0E00;
+    --ok: #2CC891;
+    --ok-light: #052818;
+    --border: #1A2E48;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(145deg, #014D36 0%, #01875F 55%, #0EA873 100%);
+    color: #fff;
+    padding: 50px max(28px, env(safe-area-inset-left, 0px)) 42px;
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -70px; right: -40px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .play-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.72;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    opacity: 0.95;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.82;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ── Nav ── */
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── Content ── */
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  /* ── Section header ── */
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  /* ── Summary box ── */
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 86px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 7px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 1px;
+  }
+
+  .sb-val { color: var(--fg-sub); }
+
+  /* ── Info grid ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .ic {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .ic-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .ic h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .ic p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  /* ── Steps ── */
+  .steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .sn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .step p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  .tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 6px;
+    line-height: 1.55;
+  }
+
+  /* ── Alerts ── */
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--ok-light);   color: var(--ok); }
+  .a-warn { background: var(--warn-light);  color: var(--warn); }
+  .a-blue { background: var(--accent-2-light); color: var(--accent-2); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Menu path ── */
+  .mp {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 100px;
+    padding: 3px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mp span { opacity: 0.55; }
+
+  /* ── Method cards (install / delete) ── */
+  .method-block { margin-bottom: 32px; }
+
+  .method-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .method-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .mb-green { background: var(--accent-light); color: var(--accent); }
+  .mb-red   { background: var(--warn-light); color: var(--warn); }
+  .mb-blue  { background: var(--accent-2-light); color: var(--accent-2); }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* ── Table ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 320px; }
+  thead { background: var(--accent); color: #fff; }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  /* ── FAQ ── */
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Chips ── */
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--ok-light);   color: var(--ok); }
+  .co { background: var(--warn-light);  color: var(--warn); }
+  .cb { background: var(--accent-2-light); color: var(--accent-2); }
+
+  /* ── Screen mock ── */
+  .phone-mock {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    max-width: 340px;
+  }
+
+  .mock-bar {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .mock-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--fg-sub);
+  }
+
+  .mock-row:last-child { border-bottom: none; }
+
+  .mock-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .mock-row-text { flex: 1; min-width: 0; }
+  .mock-row-text strong { display: block; font-size: 13px; font-weight: 600; color: var(--fg); }
+  .mock-row-text span { font-size: 11.5px; color: var(--fg-muted); }
+
+  .install-btn {
+    padding: 5px 14px;
+    border-radius: 100px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .open-btn {
+    padding: 5px 14px;
+    border-radius: 100px;
+    background: var(--accent-2-light);
+    color: var(--accent-2);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 38px 18px 34px; }
+  }
+
+  @media (max-width: 360px) {
+    .info-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="play-icon">▶</div>
+    <div>
+      <div class="hero-label">Google · Android 공식</div>
+      <div class="hero-appname">Google Play 스토어</div>
+    </div>
+  </div>
+  <h1>앱 설치부터 삭제까지<br>플레이스토어 완전 정복</h1>
+  <p>스마트폰에서 앱을 찾아 설치하고 관리하는 방법을 단계별로 안내합니다. 처음 사용하는 분도 쉽게 따라 할 수 있습니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📱 Android 스마트폰</span>
+    <span class="hero-tag">🆓 기본 설치됨</span>
+    <span class="hero-tag">🌐 구글 계정 필요</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">소개</button>
+    <button class="nav-tab" role="tab" data-sec="screen">화면 구성</button>
+    <button class="nav-tab" role="tab" data-sec="install">앱 설치</button>
+    <button class="nav-tab" role="tab" data-sec="delete">앱 삭제</button>
+    <button class="nav-tab" role="tab" data-sec="manage">관리 팁</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- ① 소개 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">▶ 구글 플레이스토어란?</div>
+      <div class="sb-row"><span class="sb-label">정식 명칭</span><span class="sb-val">Google Play 스토어</span></div>
+      <div class="sb-row"><span class="sb-label">개발사</span><span class="sb-val">Google LLC</span></div>
+      <div class="sb-row"><span class="sb-label">대상 기기</span><span class="sb-val">Android 스마트폰·태블릿 (기본 탑재)</span></div>
+      <div class="sb-row"><span class="sb-label">필요 계정</span><span class="sb-val">구글 계정 (Gmail 주소)</span></div>
+      <div class="sb-row"><span class="sb-label">주요 역할</span><span class="sb-val">앱·게임·전자책·음악 등 디지털 콘텐츠 검색·설치·구매·관리</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">★</div><h2>플레이스토어로 할 수 있는 것</h2></div>
+
+    <div class="info-grid">
+      <div class="ic">
+        <span class="ic-emoji">🔍</span>
+        <h3>앱 검색 및 설치</h3>
+        <p>수백만 개의 앱·게임을 검색해 스마트폰에 바로 설치합니다.</p>
+      </div>
+      <div class="ic">
+        <span class="ic-emoji">🔄</span>
+        <h3>앱 업데이트</h3>
+        <p>설치된 앱의 최신 버전을 한 번에 업데이트해 보안을 유지합니다.</p>
+      </div>
+      <div class="ic">
+        <span class="ic-emoji">⭐</span>
+        <h3>평점·리뷰 확인</h3>
+        <p>앱을 설치하기 전에 다른 사용자의 평점과 후기를 미리 확인합니다.</p>
+      </div>
+      <div class="ic">
+        <span class="ic-emoji">👨‍👧</span>
+        <h3>가족·자녀 관리</h3>
+        <p>패밀리 링크로 자녀의 앱 설치를 승인하고 사용 시간을 관리합니다.</p>
+      </div>
+      <div class="ic">
+        <span class="ic-emoji">🛡️</span>
+        <h3>Play 프로텍트</h3>
+        <p>설치된 앱에서 악성 코드를 자동으로 검사해 기기를 보호합니다.</p>
+      </div>
+      <div class="ic">
+        <span class="ic-emoji">📚</span>
+        <h3>전자책·콘텐츠</h3>
+        <p>앱 외에도 전자책, 영화, 음악 등 다양한 디지털 콘텐츠를 이용합니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>구글 계정이 필요합니다.</strong> 플레이스토어를 처음 열면 구글 계정(Gmail) 로그인을 요청합니다. 계정이 없다면 화면 안내에 따라 무료로 만들 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ② 화면 구성 -->
+  <section id="screen" hidden>
+    <div class="sh"><div class="sh-icon">🖥</div><h2>플레이스토어 화면 구성</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>위치</th><th>이름</th><th>역할</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>상단 중앙</td>
+            <td><strong>검색창</strong></td>
+            <td>앱 이름이나 키워드를 입력해 앱·게임·콘텐츠를 검색</td>
+          </tr>
+          <tr>
+            <td>상단 오른쪽</td>
+            <td><strong>프로필 아이콘</strong></td>
+            <td>계정 정보, 내 앱·게임 관리, Play 프로텍트 접근</td>
+          </tr>
+          <tr>
+            <td>메인 탭</td>
+            <td><strong>홈</strong></td>
+            <td>추천 앱, 인기 차트, 카테고리별 앱 모아보기</td>
+          </tr>
+          <tr>
+            <td>메인 탭</td>
+            <td><strong>게임</strong></td>
+            <td>게임 전용 추천·차트·카테고리</td>
+          </tr>
+          <tr>
+            <td>앱 상세 화면</td>
+            <td><strong>설치 버튼</strong></td>
+            <td>무료 앱은 「설치」, 유료 앱은 가격이 표시되며 탭하면 결제 후 설치</td>
+          </tr>
+          <tr>
+            <td>앱 상세 화면</td>
+            <td><strong>열기 버튼</strong></td>
+            <td>이미 설치된 앱에서 표시되며 탭하면 앱 실행</td>
+          </tr>
+          <tr>
+            <td>앱 상세 화면</td>
+            <td><strong>업데이트 버튼</strong></td>
+            <td>새 버전이 있을 때 표시되며 탭하면 최신 버전으로 갱신</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sh" style="margin-top:28px;"><div class="sh-icon">📱</div><h2>앱 상세 페이지 읽는 법</h2></div>
+
+    <div class="steps">
+      <div class="step">
+        <div style="font-size:22px; flex-shrink:0; margin-top:2px;">⭐</div>
+        <div>
+          <h3>평점과 리뷰 수</h3>
+          <p>별점(1~5점)과 리뷰 개수가 표시됩니다. <strong>4.0 이상·리뷰 수천 건 이상</strong>이면 대체로 신뢰할 수 있습니다. 리뷰 내용을 직접 읽어보는 것도 좋습니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div style="font-size:22px; flex-shrink:0; margin-top:2px;">👤</div>
+        <div>
+          <h3>개발사(제공자) 이름</h3>
+          <p>앱 이름 아래 작게 표시됩니다. 공식 앱인지 반드시 확인하세요. 예) 카카오뱅크 → 개발자: <strong>Kakao Bank Corp.</strong></p>
+        </div>
+      </div>
+      <div class="step">
+        <div style="font-size:22px; flex-shrink:0; margin-top:2px;">📦</div>
+        <div>
+          <h3>앱 크기와 호환성</h3>
+          <p>설치에 필요한 저장 공간 크기와 지원 Android 버전을 확인합니다. 기기 저장 공간이 부족하면 설치가 안 됩니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div style="font-size:22px; flex-shrink:0; margin-top:2px;">🔑</div>
+        <div>
+          <h3>권한 정보</h3>
+          <p>앱이 요청하는 권한(카메라, 연락처, 위치 등)을 미리 확인할 수 있습니다. 앱의 기능과 무관한 권한이 많으면 주의가 필요합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">⚠️</span>
+      <div><strong>유사 앱 주의:</strong> 비슷한 아이콘·이름의 위조 앱이 있습니다. 항상 개발자(제공자) 이름을 확인하고, 의심스러우면 해당 서비스의 공식 홈페이지에서 플레이스토어 링크를 직접 찾아 설치하세요.</div>
+    </div>
+  </section>
+
+  <!-- ③ 앱 설치 -->
+  <section id="install" hidden>
+    <div class="sh"><div class="sh-icon">↓</div><h2>앱 설치하기</h2></div>
+
+    <!-- 방법 1: 검색으로 설치 -->
+    <div class="method-block">
+      <div class="method-title">
+        <span class="method-badge mb-green">방법 1 — 검색으로 설치 (가장 흔한 방법)</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="sn">1</div>
+          <div>
+            <h3>플레이스토어 열기</h3>
+            <p>스마트폰 홈 화면 또는 앱 서랍에서 <strong>「Play 스토어」</strong> 아이콘(흰 삼각형 ▶)을 탭합니다.</p>
+            <div class="tip">💡 처음 열면 구글 계정으로 로그인하라는 안내가 나옵니다. Gmail 주소와 비밀번호를 입력하세요.</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">2</div>
+          <div>
+            <h3>상단 검색창 탭 → 앱 이름 입력</h3>
+            <p>화면 상단의 검색창을 탭하고 설치하려는 앱 이름을 입력합니다. (예: 「카카오톡」, 「유튜브」, 「네이버」)</p>
+            <div class="tip">💡 정확한 이름이 기억나지 않으면 키워드만 입력해도 됩니다. 예: 「은행」, 「지도」</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">3</div>
+          <div>
+            <h3>검색 결과에서 올바른 앱 선택</h3>
+            <p>목록에서 원하는 앱을 찾아 탭합니다. <strong>앱 이름 아래 개발자 이름</strong>을 반드시 확인하세요.</p>
+            <div class="tip">⚠️ 비슷한 이름의 가짜 앱이 위에 뜨는 경우가 있습니다. 개발자를 꼭 확인하세요.</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">4</div>
+          <div>
+            <h3>「설치」 버튼 탭</h3>
+            <p>앱 상세 페이지에서 초록색 <strong>「설치」</strong> 버튼을 탭합니다. 유료 앱은 가격이 표시되며, 탭하면 결제 화면으로 이동합니다.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">5</div>
+          <div>
+            <h3>권한 동의 (일부 앱)</h3>
+            <p>카메라·연락처 등의 권한을 사용한다는 안내가 나오면 내용을 확인하고 <strong>「동의」</strong>를 탭합니다.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">6</div>
+          <div>
+            <h3>설치 완료 → 「열기」 탭</h3>
+            <p>다운로드 및 설치가 완료되면 버튼이 <strong>「열기」</strong>로 바뀝니다. 탭하면 앱이 실행되고, 홈 화면에도 아이콘이 추가됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 방법 2: 카테고리 탐색 -->
+    <div class="method-block">
+      <div class="method-title">
+        <span class="method-badge mb-blue">방법 2 — 카테고리 탐색으로 설치</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="sn">1</div>
+          <div>
+            <h3>홈 화면 아래로 스크롤</h3>
+            <p>플레이스토어 홈을 아래로 내리면 <strong>「인기 무료」, 「추천 앱」, 「카테고리별」</strong> 섹션이 나타납니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">2</div>
+          <div>
+            <h3>원하는 앱 탭 → 설치</h3>
+            <p>마음에 드는 앱을 탭해 상세 페이지로 이동한 뒤 「설치」를 탭합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div>설치 중 화면을 꺼도 괜찮습니다. 백그라운드에서 계속 다운로드되며, 완료되면 알림이 옵니다.</div>
+    </div>
+    <div class="alert a-warn">
+      <span class="a-icon">⚠️</span>
+      <div><strong>저장 공간 부족 시:</strong> 「저장공간이 부족합니다」 오류가 나오면 불필요한 앱을 삭제하거나 사진·동영상을 백업 후 정리해야 합니다.</div>
+    </div>
+  </section>
+
+  <!-- ④ 앱 삭제 -->
+  <section id="delete" hidden>
+    <div class="sh"><div class="sh-icon">✕</div><h2>앱 삭제·제거하기</h2></div>
+
+    <!-- 방법 1: 홈 화면에서 길게 누르기 -->
+    <div class="method-block">
+      <div class="method-title">
+        <span class="method-badge mb-red">방법 1 — 홈 화면에서 길게 누르기 (가장 빠른 방법)</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="sn">1</div>
+          <div>
+            <h3>홈 화면에서 삭제할 앱 아이콘을 길게 누르기</h3>
+            <p>삭제하려는 앱 아이콘을 약 <strong>1~2초 동안 꾹 누릅니다.</strong> 아이콘이 흔들리거나 메뉴가 나타납니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">2</div>
+          <div>
+            <h3>「앱 정보」 또는 「제거」 선택</h3>
+            <p>팝업 메뉴에서 <strong>「제거」</strong>를 바로 탭하거나, 화면 상단에 나타나는 <strong>휴지통(🗑) 아이콘</strong>으로 아이콘을 끌어다 놓습니다. 제조사(삼성·LG 등)에 따라 메뉴가 조금씩 다를 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">3</div>
+          <div>
+            <h3>「제거」 확인 버튼 탭</h3>
+            <p>「이 앱을 제거하시겠습니까?」 확인 창이 나오면 <strong>「제거」</strong>를 탭합니다. 앱과 앱 내 데이터가 삭제됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 방법 2: 플레이스토어에서 삭제 -->
+    <div class="method-block">
+      <div class="method-title">
+        <span class="method-badge mb-red">방법 2 — 플레이스토어에서 삭제</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="sn">1</div>
+          <div>
+            <h3>플레이스토어 열기 → 프로필 아이콘 탭</h3>
+            <p>상단 오른쪽의 <strong>프로필 아이콘(원형)</strong>을 탭합니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">2</div>
+          <div>
+            <h3>「앱 및 기기 관리」 탭</h3>
+            <p>메뉴에서 <strong>「앱 및 기기 관리」</strong>를 탭합니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">3</div>
+          <div>
+            <h3>「관리」 탭 → 삭제할 앱 선택</h3>
+            <p>상단 탭에서 <strong>「관리」</strong>를 탭하면 설치된 앱 목록이 나타납니다. 삭제할 앱 옆 <strong>체크박스</strong>를 선택합니다. 여러 개를 한 번에 선택해 삭제할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">4</div>
+          <div>
+            <h3>오른쪽 상단 휴지통 아이콘 탭 → 확인</h3>
+            <p>상단의 <strong>휴지통(🗑) 아이콘</strong>을 탭한 뒤 「제거」를 탭해 완료합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 방법 3: 설정에서 삭제 -->
+    <div class="method-block">
+      <div class="method-title">
+        <span class="method-badge mb-red">방법 3 — 스마트폰 설정에서 삭제</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="sn">1</div>
+          <div>
+            <h3>설정 앱 열기</h3>
+            <p>스마트폰의 <strong>「설정(⚙️)」</strong> 앱을 엽니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">2</div>
+          <div>
+            <h3>「앱」 또는 「애플리케이션」 탭</h3>
+            <p>메뉴에서 <span class="mp">앱</span> 또는 <span class="mp">애플리케이션 관리</span>를 탭합니다. (제조사마다 명칭이 다를 수 있습니다.)</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">3</div>
+          <div>
+            <h3>삭제할 앱 선택 → 「제거」</h3>
+            <p>목록에서 삭제할 앱을 찾아 탭한 뒤 <strong>「제거」</strong> 버튼을 탭합니다. 이 방법은 기본 탑재 앱(시스템 앱)의 경우 「제거」 대신 <strong>「비활성화」</strong>만 가능할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">⚠️</span>
+      <div><strong>앱 삭제 시 주의:</strong> 앱을 삭제하면 앱 내 저장된 데이터(채팅 기록, 설정 등)도 함께 삭제됩니다. 중요한 데이터는 미리 백업하세요.</div>
+    </div>
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>기본 탑재 앱(시스템 앱)은 완전 삭제가 안 됩니다.</strong> 제조사가 기본 설치한 앱은 「제거」 대신 「비활성화」만 가능합니다. 비활성화하면 홈 화면에서 사라지고 실행되지 않습니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑤ 관리 팁 -->
+  <section id="manage" hidden>
+    <div class="sh"><div class="sh-icon">🔧</div><h2>앱 관리 꿀팁</h2></div>
+
+    <!-- 업데이트 -->
+    <div style="margin-bottom: 28px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom: 14px;">
+        <span style="font-size:18px;">🔄</span>
+        <strong style="font-size: 15px;">앱 업데이트하기</strong>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="sn">1</div>
+          <div>
+            <h3>플레이스토어 → 프로필 아이콘 탭</h3>
+            <p>상단 오른쪽 프로필 아이콘을 탭합니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">2</div>
+          <div>
+            <h3>「앱 및 기기 관리」 → 「업데이트 가능」</h3>
+            <p>업데이트가 가능한 앱 목록이 보입니다. <strong>「모두 업데이트」</strong>를 탭하면 한 번에 최신 버전으로 갱신됩니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="alert a-ok" style="margin-top:10px;">
+        <span class="a-icon">✅</span>
+        <div>설정 → Play 스토어 → 앱 자동 업데이트를 켜 두면 Wi-Fi 연결 시 자동으로 최신 버전을 유지합니다.</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Play 프로텍트 -->
+    <div style="margin-bottom: 28px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom: 14px;">
+        <span style="font-size:18px;">🛡️</span>
+        <strong style="font-size: 15px;">Play 프로텍트로 기기 보호</strong>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="sn">1</div>
+          <div>
+            <h3>프로필 아이콘 → 「Play 프로텍트」</h3>
+            <p>메뉴에서 Play 프로텍트를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">2</div>
+          <div>
+            <h3>「검사」 탭</h3>
+            <p>「지금 검사」를 탭하면 설치된 앱에서 악성 코드 여부를 즉시 확인합니다. 이상 없으면 녹색 체크가 표시됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 삭제한 앱 다시 설치 -->
+    <div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom: 14px;">
+        <span style="font-size:18px;">♻️</span>
+        <strong style="font-size: 15px;">삭제한 앱 다시 설치하기</strong>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="sn">1</div>
+          <div>
+            <h3>프로필 → 「앱 및 기기 관리」 → 「관리」</h3>
+            <p>상단의 필터를 <strong>「설치됨」→「설치 안 됨」</strong>으로 변경하면 과거에 설치했던 앱 목록이 나타납니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">2</div>
+          <div>
+            <h3>원하는 앱 선택 → 다운로드 아이콘 탭</h3>
+            <p>다시 설치할 앱을 선택하고 클라우드(↓) 아이콘을 탭하면 무료로 재설치됩니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="alert a-blue" style="margin-top:10px;">
+        <span class="a-icon">ℹ️</span>
+        <div>동일한 구글 계정으로 로그인하면 새 스마트폰에서도 이전에 설치했던 앱 목록을 볼 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">?</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>앱을 설치하려면 돈이 드나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">대부분의 앱은 <strong>무료</strong>로 설치할 수 있습니다. 유료 앱은 가격이 표시되며, 결제 후 설치됩니다. 무료 앱 중에서도 앱 내 구매(아이템·구독 등)가 있을 수 있으니 설치 전 확인하세요. 무료 앱 설치에는 비용이 전혀 들지 않습니다.</div>
+      </details>
+
+      <details>
+        <summary>앱 설치가 계속 멈추거나 실패해요. <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">아래 순서대로 확인해 보세요.<br>
+        ① <strong>인터넷 연결</strong> 상태 확인 (Wi-Fi 또는 모바일 데이터)<br>
+        ② <strong>저장 공간</strong> 확인 (설정 → 저장공간에서 여유 공간 확인)<br>
+        ③ 플레이스토어 앱 <strong>캐시 삭제</strong> (설정 → 앱 → Play 스토어 → 저장공간 → 캐시 삭제)<br>
+        ④ 스마트폰 <strong>재시작</strong> 후 재시도</div>
+      </details>
+
+      <details>
+        <summary>앱을 삭제했는데 아이콘이 그대로 남아 있어요. <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">홈 화면의 아이콘은 앱 삭제 후에도 남아 있는 경우가 있습니다. 아이콘을 길게 눌러 <strong>「홈 화면에서 삭제」</strong> 또는 <strong>「제거」</strong>를 선택하세요. 아이콘만 사라지는 것이지 앱이 다시 설치되지는 않습니다.</div>
+      </details>
+
+      <details>
+        <summary>카카오톡·은행 앱 같은 기본 앱도 삭제할 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">직접 설치한 앱은 모두 삭제 가능합니다. 단, 제조사(삼성 등)가 기본 탑재한 <strong>시스템 앱</strong>(갤러리, 설정, 전화 등)은 완전히 삭제할 수 없고 <strong>「비활성화」</strong>만 가능합니다. 비활성화하면 홈 화면에서 사라지고 실행되지 않습니다.</div>
+      </details>
+
+      <details>
+        <summary>스마트폰을 바꾸면 앱을 다시 설치해야 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">새 기기에서 동일한 구글 계정으로 로그인하면, 이전 기기에 설치했던 앱 목록이 플레이스토어 → 앱 및 기기 관리 → 관리 → 「설치 안 됨」에서 확인됩니다. 여기서 선택해 한 번에 재설치할 수 있습니다. 앱 내 데이터(채팅 기록 등)는 별도 백업이 필요합니다.</div>
+      </details>
+
+      <details>
+        <summary>모바일 데이터로도 앱을 설치할 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">가능합니다. 다만 큰 용량의 앱(100MB 이상)은 모바일 데이터를 많이 소모합니다. 플레이스토어 설정에서 <strong>「앱 다운로드 환경설정」을 Wi-Fi만</strong>으로 설정하면 Wi-Fi 연결 시에만 다운로드되어 데이터 요금 절약에 도움이 됩니다.</div>
+      </details>
+
+      <details>
+        <summary>「이 앱은 내 기기와 호환되지 않습니다」라고 나와요. <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">해당 앱이 내 스마트폰의 Android 버전이나 하드웨어 사양을 지원하지 않을 때 발생합니다. 스마트폰이 너무 구형이거나, 특정 국가에서만 제공되는 앱일 수 있습니다. 설정 → 소프트웨어 업데이트에서 최신 버전으로 업데이트한 뒤 재시도하거나, 앱의 지원 기기 목록을 확인하세요.</div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>생성형 AI 앱은 현재 어떻게 쓰이고 있나</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', Arial, sans-serif;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.deck { width: 100%; max-width: 1200px; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: #fff;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  background: #222;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 9px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+.controls button:hover { background: #333; }
+.controls button:disabled { opacity: 0.3; cursor: default; }
+
+#counter { font-size: 14px; color: #888; min-width: 70px; text-align: center; }
+.hint { margin-left: auto; font-size: 12px; color: #555; }
+
+.slide-wrap {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 60px rgba(0,0,0,0.7);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.slide.active { display: flex; opacity: 1; }
+
+/* THEMES */
+.t-dark    { background: #111827; color: #F9FAFB; }
+.t-light   { background: #F8FAFC; color: #0F172A; }
+.t-indigo  { background: #312E81; color: #fff; }
+.t-blue    { background: #1E3A5F; color: #fff; }
+.t-teal    { background: #064E3B; color: #fff; }
+.t-orange  { background: #7C2D12; color: #fff; }
+
+/* INNER */
+.inner {
+  width: 100%; height: 100%;
+  padding: 5.5% 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.inner.top { justify-content: flex-start; padding-top: 5%; }
+
+/* TYPE */
+.eyebrow {
+  font-size: clamp(10px, 1.2vw, 17px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1em;
+  opacity: 0.65;
+}
+h1 { font-size: clamp(28px, 5vw, 72px); font-weight: 700; line-height: 1.1; margin-bottom: 0.5em; }
+h2 { font-size: clamp(22px, 3.5vw, 50px); font-weight: 700; line-height: 1.15; margin-bottom: 0.5em; }
+h3 { font-size: clamp(13px, 1.8vw, 26px); font-weight: 600; line-height: 1.25; margin-bottom: 0.4em; }
+p, li { font-size: clamp(11px, 1.5vw, 21px); line-height: 1.65; }
+.sub { font-size: clamp(11px, 1.4vw, 20px); opacity: 0.7; margin-top: 0.4em; }
+.note { font-size: clamp(9px, 1.1vw, 16px); opacity: 0.5; margin-top: 0.3em; }
+
+/* BIG STAT */
+.stat { text-align: center; }
+.stat .num {
+  font-size: clamp(32px, 5vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.15em;
+  color: #818CF8;
+}
+.t-light .stat .num { color: #4F46E5; }
+.stat .lbl { font-size: clamp(10px, 1.3vw, 18px); opacity: 0.72; line-height: 1.4; }
+.stat .src { font-size: clamp(8px, 0.9vw, 13px); opacity: 0.42; margin-top: 0.3em; }
+
+/* CARDS */
+.cards {
+  display: flex;
+  gap: 2%;
+  margin-top: 3%;
+  flex: 1;
+}
+.card {
+  flex: 1;
+  border-radius: 12px;
+  padding: 4% 5%;
+  display: flex;
+  flex-direction: column;
+}
+.c-glass   { background: rgba(255,255,255,0.09); }
+.c-white   { background: #fff; color: #0F172A; box-shadow: 0 2px 20px rgba(0,0,0,0.07); }
+.c-indigo  { background: rgba(99,102,241,0.18); }
+.c-teal    { background: rgba(20,184,166,0.15); }
+.c-warn    { background: rgba(245,158,11,0.15); }
+.c-red     { background: rgba(239,68,68,0.13); }
+
+.icon { font-size: clamp(18px, 2.5vw, 36px); margin-bottom: 0.4em; }
+.card h3 { color: #A5B4FC; }
+.c-white h3 { color: #4F46E5; }
+.c-teal h3  { color: #5EEAD4; }
+.c-warn h3  { color: #FCD34D; }
+.c-red  h3  { color: #FCA5A5; }
+
+/* TWO-COL */
+.two-col { display: flex; gap: 5%; margin-top: 3%; flex: 1; }
+.col { flex: 1; display: flex; flex-direction: column; }
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 2.5%; flex: 1; }
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 3%;
+  background: rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 3% 4%;
+}
+.t-light .step { background: #fff; box-shadow: 0 1px 12px rgba(0,0,0,0.07); }
+.step-num { font-size: clamp(16px, 2.2vw, 32px); font-weight: 700; color: #818CF8; min-width: 1.6em; }
+
+/* BULLET LIST */
+ul.arrow { list-style: none; padding: 0; }
+ul.arrow li {
+  padding: 0.3em 0 0.3em 1.6em;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+}
+.t-light ul.arrow li { border-bottom-color: rgba(0,0,0,0.06); }
+ul.arrow li::before { content: "→"; position: absolute; left: 0; color: #818CF8; font-weight: 700; }
+.t-light ul.arrow li::before { color: #4F46E5; }
+
+/* BAR CHART */
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 2%;
+  margin-bottom: 2.5%;
+}
+.bar-label { font-size: clamp(10px, 1.3vw, 18px); min-width: 28%; text-align: right; opacity: 0.9; }
+.bar-track { flex: 1; height: clamp(10px, 1.6vw, 22px); background: rgba(255,255,255,0.1); border-radius: 100px; overflow: hidden; }
+.t-light .bar-track { background: rgba(0,0,0,0.07); }
+.bar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, #6366F1, #38BDF8); }
+.bar-val { font-size: clamp(10px, 1.3vw, 18px); min-width: 3.5em; font-weight: 700; color: #A5B4FC; }
+.t-light .bar-val { color: #4F46E5; }
+
+/* TABLE */
+.tbl-wrap { flex: 1; margin-top: 3%; }
+table { width: 100%; border-collapse: collapse; font-size: clamp(10px, 1.3vw, 19px); }
+thead th { background: rgba(99,102,241,0.55); padding: 0.65em 0.9em; text-align: left; font-weight: 600; color: #fff; }
+tbody td { padding: 0.6em 0.9em; border-bottom: 1px solid rgba(255,255,255,0.07); }
+tbody tr:nth-child(even) td { background: rgba(255,255,255,0.04); }
+.t-light thead th { background: #4F46E5; }
+.t-light tbody td { border-bottom-color: rgba(0,0,0,0.06); }
+.t-light tbody tr:nth-child(even) td { background: rgba(79,70,229,0.05); }
+
+/* BADGE */
+.badge { display: inline-block; padding: 0.15em 0.6em; border-radius: 6px; font-size: 0.85em; font-weight: 600; }
+.bg { background: rgba(16,185,129,0.2); color: #6EE7B7; }
+.br { background: rgba(239,68,68,0.2); color: #FCA5A5; }
+.t-light .bg { background: #DCFCE7; color: #16A34A; }
+.t-light .br { background: #FEE2E2; color: #DC2626; }
+
+/* DECO */
+.deco { position: absolute; border-radius: 50%; pointer-events: none; }
+
+/* PROGRESS */
+.prog { position: absolute; bottom: 0; left: 0; height: 3px; background: linear-gradient(90deg, #6366F1, #38BDF8); }
+.snum { position: absolute; bottom: 14px; right: 20px; font-size: 10px; opacity: 0.3; }
+
+/* SOURCE FOOTER */
+.source-row {
+  position: absolute;
+  bottom: 22px; left: 7%;
+  font-size: clamp(8px, 0.95vw, 13px);
+  opacity: 0.42;
+}
+
+/* TAG */
+.tag {
+  display: inline-block;
+  background: rgba(165,180,252,0.15);
+  color: #A5B4FC;
+  font-size: clamp(9px, 1vw, 14px);
+  font-weight: 600;
+  padding: 0.25em 0.75em;
+  border-radius: 100px;
+  margin: 0.2em 0.2em 0.2em 0;
+}
+.t-light .tag { background: #EDE9FE; color: #4F46E5; }
+
+/* DIVIDER */
+.divider { height: 1px; background: rgba(255,255,255,0.1); margin: 2% 0; }
+.t-light .divider { background: rgba(0,0,0,0.08); }
+</style>
+</head>
+<body>
+
+<div class="deck">
+  <div class="controls">
+    <button id="prev" disabled>◀ 이전</button>
+    <span id="counter">1 / 11</span>
+    <button id="next">다음 ▶</button>
+    <span class="hint">← → 키로도 이동 가능</span>
+  </div>
+
+  <div class="slide-wrap">
+
+    <!-- ══ 1. COVER ══ -->
+    <div class="slide active t-dark">
+      <div class="deco" style="right:-60px;top:-60px;width:480px;height:480px;background:linear-gradient(135deg,#6366F1,#38BDF8);opacity:0.11;"></div>
+      <div class="deco" style="left:-40px;bottom:-40px;width:260px;height:260px;background:#6366F1;opacity:0.08;"></div>
+      <div class="inner">
+        <p class="eyebrow">현황 분석 · 2026년 11월</p>
+        <h1>생성형 AI 앱,<br>지금 어떻게<br>쓰이고 있나</h1>
+        <p class="sub">국내 이용 통계 · 해외 소비자 조사 · 공공 연구 종합</p>
+        <div style="margin-top:5%;">
+          <span class="tag">KISDI</span>
+          <span class="tag">한국은행</span>
+          <span class="tag">Deloitte</span>
+          <span class="tag">Prophet</span>
+          <span class="tag">Forrester</span>
+          <span class="tag">We Are Social</span>
+        </div>
+      </div>
+      <div class="prog" style="width:9%;"></div>
+      <span class="snum">1 / 11</span>
+    </div>
+
+    <!-- ══ 2. 한줄 요약 ══ -->
+    <div class="slide t-indigo">
+      <div class="deco" style="right:-80px;bottom:-80px;width:500px;height:500px;background:rgba(255,255,255,0.05);"></div>
+      <div class="inner">
+        <p class="eyebrow">핵심 메시지</p>
+        <h2 style="font-size:clamp(20px,3.2vw,46px); line-height:1.3;">
+          생성형 AI는<br>
+          <span style="color:#A5B4FC;">신기한 글쓰기 앱</span>에서<br>
+          <span style="color:#67E8F9; font-size:1.1em;">검색·학습·업무·일상을 돕는<br>상시 도구</span>로 넓어지고 있다
+        </h2>
+        <div class="divider" style="margin-top:5%;"></div>
+        <p style="margin-top:3%; opacity:0.8;">
+          다만 <b>앱을 써본 사람이 많아진 것</b>과<br>
+          <b>실제 업무에 깊게 정착한 것</b>은 구분해서 볼 필요가 있습니다.
+        </p>
+      </div>
+      <div class="prog" style="width:18%;"></div>
+      <span class="snum">2 / 11</span>
+    </div>
+
+    <!-- ══ 3. 한국 이용자 현황 ══ -->
+    <div class="slide t-dark">
+      <div class="inner top">
+        <p class="eyebrow">국내 현황</p>
+        <h2>한국, 이용자 빠르게 증가 중</h2>
+        <div class="cards" style="margin-top:3%;">
+          <div class="card c-glass" style="text-align:center; justify-content:center;">
+            <div class="stat">
+              <div class="num">3,075<span style="font-size:0.45em;">만</span></div>
+              <div class="lbl">2026년 9월 국내<br>생성형 AI 앱 이용자<br>(중복 제거)</div>
+              <div class="src">전년 동월 대비 +19%</div>
+              <div class="src">와이즈앱·리테일</div>
+            </div>
+          </div>
+          <div class="card c-glass" style="text-align:center; justify-content:center;">
+            <div class="stat">
+              <div class="num">46<span style="font-size:0.45em;">억분</span></div>
+              <div class="lbl">월간 총 사용시간</div>
+              <div class="src">전년 동월 대비 +64%</div>
+              <div class="src">와이즈앱·리테일</div>
+            </div>
+          </div>
+          <div class="card c-glass" style="text-align:center; justify-content:center;">
+            <div class="stat">
+              <div class="num">31.6<span style="font-size:0.45em;">%</span></div>
+              <div class="lbl">2025년 국민 생성형 AI<br>이용률</div>
+              <div class="src">2024년 13.7% → 2025년 31.6%</div>
+              <div class="src">KISDI 한국미디어패널</div>
+            </div>
+          </div>
+          <div class="card c-glass" style="text-align:center; justify-content:center;">
+            <div class="stat">
+              <div class="num">73<span style="font-size:0.45em;">%</span></div>
+              <div class="lbl">만 14~69세 생성형 AI<br>실제 사용률 (인지율 87%)</div>
+              <div class="src">함샤우트 ATR, 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prog" style="width:27%;"></div>
+      <span class="snum">3 / 11</span>
+    </div>
+
+    <!-- ══ 4. 앱별 이용자 ══ -->
+    <div class="slide t-light">
+      <div class="inner top">
+        <p class="eyebrow">국내 앱별 현황</p>
+        <h2>ChatGPT 압도적 1위, 사용시간은 더 빠르게 성장</h2>
+        <p class="sub" style="margin-bottom:3%;">2026년 9월 국내 월간 활성 이용자 (와이즈앱·리테일)</p>
+
+        <div class="bar-row">
+          <span class="bar-label">ChatGPT</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+          <span class="bar-val">2,470만</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Gemini</span>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;"></div></div>
+          <span class="bar-val">987만</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Claude</span>
+          <div class="bar-track"><div class="bar-fill" style="width:16%;"></div></div>
+          <span class="bar-val">404만</span>
+        </div>
+
+        <div class="divider" style="margin-top:4%;"></div>
+        <p style="margin-top:3%; font-size:clamp(10px,1.4vw,20px);">
+          📌 위 수치는 <b>전용 앱 이용 통계</b>이며, 다른 앱에 내장된 AI 사용(오피스·검색·SNS 등)은 포함되지 않습니다.
+        </p>
+        <p style="margin-top:1.5%; font-size:clamp(10px,1.3vw,18px); opacity:0.7;">
+          글로벌 기준(EMI Research, 2026): ChatGPT 61% · Gemini 47% · Claude 19% 순
+        </p>
+      </div>
+      <div class="prog" style="width:36%;"></div>
+      <span class="snum">4 / 11</span>
+    </div>
+
+    <!-- ══ 5. 글로벌 현황 ══ -->
+    <div class="slide t-blue">
+      <div class="inner top">
+        <p class="eyebrow">글로벌 현황</p>
+        <h2>전 세계 사용자 2년 만에 2배 이상</h2>
+        <div class="cards" style="margin-top:3%;">
+          <div class="card c-glass" style="justify-content:center; align-items:center;">
+            <div class="stat">
+              <div class="num">24.2<span style="font-size:0.4em;">억</span></div>
+              <div class="lbl">글로벌 생성형 AI<br>활성 사용자</div>
+              <div class="src">전년 대비 +141% (2025→2026년)</div>
+              <div class="src">We Are Social / Digital 2026</div>
+            </div>
+          </div>
+          <div class="card c-glass" style="justify-content:center; align-items:center;">
+            <div class="stat">
+              <div class="num">73<span style="font-size:0.4em;">%</span></div>
+              <div class="lbl">소비자 생성형 AI 사용률</div>
+              <div class="src">2024년 45% → 2026년 73%</div>
+              <div class="src">Prophet, 5개국 2,000명+ 조사</div>
+            </div>
+          </div>
+          <div class="card c-glass" style="justify-content:center; align-items:center;">
+            <div class="stat">
+              <div class="num">62<span style="font-size:0.4em;">%</span></div>
+              <div class="lbl">주 1회 이상<br>AI 활용 비율</div>
+              <div class="src">전년 대비 2~12%p 상승</div>
+              <div class="src">Forrester, 2026</div>
+            </div>
+          </div>
+          <div class="card c-glass" style="justify-content:center; align-items:center;">
+            <div class="stat">
+              <div class="num">53<span style="font-size:0.4em;">%</span></div>
+              <div class="lbl">실험·정기 사용 비율<br>(이 중 절반은 매일 사용)</div>
+              <div class="src">Deloitte, 미국 소비자 조사 2025</div>
+            </div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:3%; text-align:center;">* 조사 대상·기준·시점이 다르므로 수치 간 직접 비교는 주의 필요</p>
+      </div>
+      <div class="prog" style="width:45%;"></div>
+      <span class="snum">5 / 11</span>
+    </div>
+
+    <!-- ══ 6. 목적별 활용 ══ -->
+    <div class="slide t-dark">
+      <div class="inner top">
+        <p class="eyebrow">활용 목적</p>
+        <h2>무엇을 위해 쓰나?</h2>
+        <div class="two-col" style="flex:1;">
+          <div class="col">
+            <h3 style="color:#A5B4FC; margin-bottom:3%;">🇰🇷 한국 (KISDI, 2025)</h3>
+            <div class="bar-row" style="margin-bottom:3.5%;">
+              <span class="bar-label" style="min-width:38%; font-size:clamp(9px,1.3vw,18px);">일상 정보검색</span>
+              <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+              <span class="bar-val">42.5%</span>
+            </div>
+            <div class="bar-row" style="margin-bottom:3.5%;">
+              <span class="bar-label" style="min-width:38%; font-size:clamp(9px,1.3vw,18px);">업무 활용</span>
+              <div class="bar-track"><div class="bar-fill" style="width:58%;"></div></div>
+              <span class="bar-val">24.6%</span>
+            </div>
+            <div class="bar-row" style="margin-bottom:3.5%;">
+              <span class="bar-label" style="min-width:38%; font-size:clamp(9px,1.3vw,18px);">학업</span>
+              <div class="bar-track"><div class="bar-fill" style="width:38%;"></div></div>
+              <span class="bar-val">16.0%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" style="min-width:38%; font-size:clamp(9px,1.3vw,18px);">취미·일상대화</span>
+              <div class="bar-track"><div class="bar-fill" style="width:40%;"></div></div>
+              <span class="bar-val">증가 추세</span>
+            </div>
+          </div>
+          <div class="col">
+            <h3 style="color:#A5B4FC; margin-bottom:3%;">🌐 해외 소비자 (Deloitte)</h3>
+            <ul class="arrow">
+              <li>글쓰기·편집·이메일 초안</li>
+              <li>정보 조사 및 요약</li>
+              <li>개념 설명·질의응답</li>
+              <li>이미지·콘텐츠 생성</li>
+              <li>여행·제품 추천·고민 상담</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note" style="margin-top:2%;">💡 "일상 검색"이 1위 — AI가 포털 검색을 대체하는 흐름이 뚜렷해지고 있음</p>
+      </div>
+      <div class="prog" style="width:54%;"></div>
+      <span class="snum">6 / 11</span>
+    </div>
+
+    <!-- ══ 7. 직장인 활용 ══ -->
+    <div class="slide t-light">
+      <div class="inner top">
+        <p class="eyebrow">업무 활용</p>
+        <h2>직장인은 얼마나 쓰고 있나?</h2>
+        <div class="cards" style="margin-top:3%;">
+          <div class="card c-white" style="justify-content:center; align-items:center;">
+            <div class="stat">
+              <div class="num">63.5%</div>
+              <div class="lbl">근로자 중<br>AI 1회 이상 사용</div>
+              <div class="src">한국은행 조사</div>
+            </div>
+          </div>
+          <div class="card c-white" style="justify-content:center; align-items:center;">
+            <div class="stat">
+              <div class="num">51.8%</div>
+              <div class="lbl">업무 목적으로<br>AI 사용 경험 보유</div>
+              <div class="src">한국은행 조사</div>
+            </div>
+          </div>
+          <div class="card c-white" style="justify-content:center; align-items:center;">
+            <div class="stat">
+              <div class="num">61.5%</div>
+              <div class="lbl">업무 중 AI 도구<br>현재 사용 중</div>
+              <div class="src">노션·대학내일20대연구소 (2026.2)</div>
+            </div>
+          </div>
+        </div>
+        <div class="divider" style="margin-top:2.5%;"></div>
+        <div class="two-col" style="margin-top:2%; flex:0; align-items:flex-start;">
+          <div class="col">
+            <h3 style="margin-bottom:1.5%;">주요 업무 활용</h3>
+            <ul class="arrow">
+              <li>자료 조사 및 요약</li>
+              <li>이메일·문서 초안 작성</li>
+              <li>코드 작성 및 디버깅</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 style="margin-bottom:1.5%;">사용 경로 (복수응답, 미국)</h3>
+            <ul class="arrow">
+              <li>기존 서비스 내장 AI 69%</li>
+              <li>전용 앱 65%</li>
+              <li>서비스 웹사이트 60%</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note" style="margin-top:2%;">출처: Deloitte 미국 소비자 조사 / 한국 수치는 조사 기관별 별도 집계</p>
+      </div>
+      <div class="prog" style="width:63%;"></div>
+      <span class="snum">7 / 11</span>
+    </div>
+
+    <!-- ══ 8. 섀도 AI & 세대 격차 ══ -->
+    <div class="slide t-dark">
+      <div class="inner top">
+        <p class="eyebrow">주목할 이슈</p>
+        <h2>섀도 AI · 세대 격차 · 신뢰 위기</h2>
+        <div class="cards" style="margin-top:3%;">
+          <div class="card c-warn">
+            <div class="icon">🕵️</div>
+            <h3>섀도 AI (Shadow AI)</h3>
+            <p>조직이 승인하지 않은 개인 계정·기기로 업무에 AI 사용 → 보안·관리 공백 위험</p>
+            <p style="margin-top:0.8em; opacity:0.75; font-size:0.9em;">회사 문서·코드·고객 정보가 외부 서비스로 유출될 수 있음</p>
+          </div>
+          <div class="card c-red">
+            <div class="icon">👴</div>
+            <h3>세대 간 이용률 격차</h3>
+            <p>2025년 이용률: 20~40대·학생 집단 高, 60·70대 이상 低 (KISDI)</p>
+            <p style="margin-top:0.8em; opacity:0.75; font-size:0.9em;">전체 이용자 증가만으로 디지털 활용 격차가 해소됐다고 보기 어려움</p>
+            <p style="margin-top:0.5em; opacity:0.7; font-size:0.85em;">글로벌: 65세 이상 비사용자 61% (EMI Research)</p>
+          </div>
+          <div class="card c-glass">
+            <div class="icon">🔍</div>
+            <h3>온라인 콘텐츠 신뢰 하락</h3>
+            <p>합성 이미지·음성·영상 증가로 실제와 생성물 구별이 어려워짐</p>
+            <p style="margin-top:0.8em; opacity:0.75; font-size:0.9em;">"AI 확산으로 온라인 콘텐츠 신뢰가 어려워졌다" — Deloitte 조사 응답자 다수</p>
+          </div>
+        </div>
+      </div>
+      <div class="prog" style="width:72%;"></div>
+      <span class="snum">8 / 11</span>
+    </div>
+
+    <!-- ══ 9. 주의사항 ══ -->
+    <div class="slide t-light">
+      <div class="inner top">
+        <p class="eyebrow">주의사항</p>
+        <h2>함께 커지는 위험 4가지</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.5%; margin-top:3%; flex:1;">
+          <div class="step" style="padding:3.5% 4%;">
+            <span class="step-num" style="color:#EF4444; font-size:clamp(18px,2.5vw,36px);">01</span>
+            <div>
+              <h3>답변 오류 (할루시네이션)</h3>
+              <p>그럴듯한 오답·잘못된 정보를 그대로 믿을 수 있음.<br>이용자 53%는 AI 답변을 따로 확인 (Deloitte) →<br><b>중요 정보는 원문·공식 자료와 대조 필수</b></p>
+            </div>
+          </div>
+          <div class="step" style="padding:3.5% 4%;">
+            <span class="step-num" style="color:#EF4444; font-size:clamp(18px,2.5vw,36px);">02</span>
+            <div>
+              <h3>개인정보 · 기밀 유출</h3>
+              <p>대화창에 입력한 개인정보·회사 자료·고객 정보가 서비스 데이터 처리 방식에 따라 위험에 노출.<br>국내 소비자 우려 증가 추세 (파이낸셜뉴스 +9%)</p>
+            </div>
+          </div>
+          <div class="step" style="padding:3.5% 4%;">
+            <span class="step-num" style="color:#EF4444; font-size:clamp(18px,2.5vw,36px);">03</span>
+            <div>
+              <h3>업무 규정 · 저작권 위반</h3>
+              <p>미승인 앱에 문서·코드 업로드,<br>AI 생성물 무검토 제출 →<br>보안·저작권·품질 문제 발생 가능</p>
+            </div>
+          </div>
+          <div class="step" style="padding:3.5% 4%;">
+            <span class="step-num" style="color:#EF4444; font-size:clamp(18px,2.5vw,36px);">04</span>
+            <div>
+              <h3>콘텐츠 진위 판별 어려움</h3>
+              <p>합성 이미지·음성·영상 급증으로 실제와 생성물 구별이 어려워짐 → 출처 확인과 비판적 판단 역량이 더욱 중요</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prog" style="width:81%;"></div>
+      <span class="snum">9 / 11</span>
+    </div>
+
+    <!-- ══ 10. 올바른 활용 ══ -->
+    <div class="slide t-teal">
+      <div class="deco" style="right:-60px;top:-60px;width:400px;height:400px;background:rgba(255,255,255,0.06);"></div>
+      <div class="inner top">
+        <p class="eyebrow">실무 가이드</p>
+        <h2>가장 현실적인 사용 방식</h2>
+        <div class="cards" style="margin-top:2%; flex:1;">
+          <div class="card c-glass" style="padding:3% 4%;">
+            <p style="font-size:clamp(16px,2.2vw,32px); margin-bottom:0.5em;">✅</p>
+            <h3 style="color:#6EE7B7; margin-bottom:3%;">적극 활용하기 좋은 곳</h3>
+            <ul class="arrow" style="font-size:clamp(10px,1.35vw,19px);">
+              <li>초안 작성 · 아이디어 탐색</li>
+              <li>문서 요약 · 번역</li>
+              <li>반복 작업 자동화</li>
+              <li>코드 초안 · 오류 수정</li>
+              <li>개념 설명 · 학습 보조</li>
+            </ul>
+          </div>
+          <div class="card c-glass" style="padding:3% 4%;">
+            <p style="font-size:clamp(16px,2.2vw,32px); margin-bottom:0.5em;">⚠️</p>
+            <h3 style="color:#FCD34D; margin-bottom:3%;">반드시 사람이 검토할 곳</h3>
+            <ul class="arrow" style="font-size:clamp(10px,1.35vw,19px);">
+              <li>수치·통계·법률·의학 정보</li>
+              <li>사실 확인이 필요한 주장</li>
+              <li>공식 문서·계약 최종본</li>
+              <li>개인정보·기밀 포함 내용</li>
+              <li>저작권 주의 콘텐츠</li>
+            </ul>
+          </div>
+          <div class="card c-glass" style="padding:3% 4%;">
+            <p style="font-size:clamp(16px,2.2vw,32px); margin-bottom:0.5em;">🏢</p>
+            <h3 style="color:#93C5FD; margin-bottom:3%;">조직 차원 준비</h3>
+            <ul class="arrow" style="font-size:clamp(10px,1.35vw,19px);">
+              <li>공식 AI 도구·사용 지침 마련</li>
+              <li>섀도 AI 방지 정책 수립</li>
+              <li>세대별 AI 리터러시 교육</li>
+              <li>데이터 보안 기준 재정비</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="prog" style="width:90%;"></div>
+      <span class="snum">10 / 11</span>
+    </div>
+
+    <!-- ══ 11. 결론 ══ -->
+    <div class="slide t-indigo">
+      <div class="deco" style="right:-40px;bottom:-40px;width:380px;height:380px;background:rgba(255,255,255,0.06);"></div>
+      <div class="inner">
+        <p class="eyebrow">결론</p>
+        <h2>지금 가장 중요한 것</h2>
+        <div class="steps" style="margin-top:3%; gap:2.5%; flex:1;">
+          <div class="step" style="padding:3% 4%;">
+            <span class="step-num" style="font-size:clamp(18px,2.5vw,36px);">🔵</span>
+            <div>
+              <h3>이용률은 빠르게 올라가고 있다</h3>
+              <p>국내 3,075만 명 · 글로벌 24억 명. AI는 이미 일상 도구</p>
+            </div>
+          </div>
+          <div class="step" style="padding:3% 4%;">
+            <span class="step-num" style="font-size:clamp(18px,2.5vw,36px);">🟣</span>
+            <div>
+              <h3>가장 많이 쓰이는 곳은 "일상 검색과 요약"</h3>
+              <p>글쓰기·학습·업무 보조·창작으로 활용 범위가 계속 넓어지는 중</p>
+            </div>
+          </div>
+          <div class="step" style="padding:3% 4%;">
+            <span class="step-num" style="font-size:clamp(18px,2.5vw,36px);">🟡</span>
+            <div>
+              <h3>이용률 증가 ≠ 결과의 정확성 보장</h3>
+              <p><b>초안·요약·탐색에는 적극 활용, 사실 확인·보안 관리에는 사람 기준</b>을 두는 것이 현재 가장 현실적인 방식</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prog" style="width:100%;"></div>
+      <span class="snum">11 / 11</span>
+    </div>
+
+  </div><!-- /.slide-wrap -->
+
+  <!-- SOURCES -->
+  <div style="margin-top:16px; padding:16px 20px; background:#111; border-radius:10px; color:#666; font-size:12px; line-height:1.9;">
+    <b style="color:#888;">출처</b><br>
+    와이즈앱·리테일 (2026.9) · KISDI 한국미디어패널 분석 (2024·2025) · 한국은행 근로자 조사 · 함샤우트 Global ATR 2026 · 노션·대학내일20대연구소 (2026.2) ·
+    Deloitte 미국 소비자 AI 조사 (2025) · Prophet 소비자 AI 리포트 (2026.5) · Forrester "State of Gen AI and Consumers" (2026) ·
+    We Are Social / Digital 2026 Mid-Year · EMI Research (2026)
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const counter = document.getElementById('counter');
+let cur = 0;
+
+function go(n) {
+  slides[cur].classList.remove('active');
+  cur = Math.max(0, Math.min(n, slides.length - 1));
+  slides[cur].classList.add('active');
+  counter.textContent = (cur+1) + ' / ' + slides.length;
+  prev.disabled = cur === 0;
+  next.disabled = cur === slides.length - 1;
+}
+
+prev.addEventListener('click', () => go(cur - 1));
+next.addEventListener('click', () => go(cur + 1));
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(cur + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(cur - 1);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi 연결 가이드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+:root{
+  --bg:#EBF4EF;--sf:#fff;--sf2:#F2F9F5;
+  --p:#0C6349;--p2:#1A8A63;--p3:#D6EFDF;
+  --ac:#B5451B;--ac2:#E05A25;
+  --ok:#1A7A47;--ok-bg:#EAFAF1;--ok-bd:#27AE60;
+  --dn:#C0392B;--dn-bg:#FDF0EE;--dn-bd:#E74C3C;
+  --wn:#7D6608;--wn-bg:#FEF9E7;--wn-bd:#F4D03F;
+  --fg:#1A202C;--fg2:#4A5568;--fg3:#718096;
+  --bd:#BDC3C7;--sh:0 4px 20px rgba(12,99,73,.12);
+  --r:16px;--f:'Noto Sans KR',sans-serif;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#081410;--sf:#112219;--sf2:#0D1E14;
+  --p:#3CB87A;--p2:#52D494;--p3:#0A2918;
+  --ac:#F07848;--ok:#48BB78;--ok-bg:#0A2015;--ok-bd:#27AE60;
+  --dn:#F07070;--dn-bg:#2A0A06;--dn-bd:#E53E3E;
+  --wn:#F6C90E;--wn-bg:#1A1200;--wn-bd:#B8960F;
+  --fg:#E8F5EE;--fg2:#96B4A0;--fg3:#5A7A65;
+  --bd:#1E3D2A;--sh:0 4px 20px rgba(0,0,0,.5);
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --bg:#081410;--sf:#112219;--sf2:#0D1E14;
+  --p:#3CB87A;--p2:#52D494;--p3:#0A2918;
+  --ac:#F07848;--ok:#48BB78;--ok-bg:#0A2015;--ok-bd:#27AE60;
+  --dn:#F07070;--dn-bg:#2A0A06;--dn-bd:#E53E3E;
+  --wn:#F6C90E;--wn-bg:#1A1200;--wn-bd:#B8960F;
+  --fg:#E8F5EE;--fg2:#96B4A0;--fg3:#5A7A65;
+  --bd:#1E3D2A;--sh:0 4px 20px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:19px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 40px}
+
+/* ─── 헤더 ─── */
+.hdr{background:linear-gradient(135deg,#0A5240,#1A8A63);color:#fff;text-align:center;
+  padding-block:28px 24px;
+  padding-left:max(24px,env(safe-area-inset-left,0px));
+  padding-right:max(24px,env(safe-area-inset-right,0px));
+  margin-left:max(-16px,calc(-1*env(safe-area-inset-left,0px)));
+  margin-right:max(-16px,calc(-1*env(safe-area-inset-right,0px)));
+  margin-bottom:28px}
+.hdr h1{font-size:clamp(26px,6vw,44px);font-weight:900;text-wrap:balance}
+.hdr p{font-size:17px;opacity:.88;margin-top:6px}
+
+/* ─── 탭 ─── */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.tb{background:var(--sf);border:2px solid var(--bd);border-radius:40px;color:var(--fg2);
+  cursor:pointer;font-family:var(--f);font-size:16px;font-weight:700;padding:10px 18px;
+  transition:all .18s;white-space:nowrap}
+.tb:hover{border-color:var(--p2);color:var(--p)}
+.tb.on{background:var(--p);border-color:var(--p);color:#fff}
+.pnl{display:none}.pnl.on{display:block}
+
+/* ─── 카드 ─── */
+.card{background:var(--sf);border-radius:var(--r);box-shadow:var(--sh);padding:24px 20px;margin-bottom:18px}
+.ctitle{font-size:20px;font-weight:900;color:var(--p);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;font-size:17px}
+
+/* ─── 메모 박스 ─── */
+.tip{background:var(--wn-bg);border-left:5px solid var(--wn-bd);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0;font-size:17px}
+.ok-box{background:var(--ok-bg);border-left:5px solid var(--ok-bd);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0;font-size:17px;color:var(--ok);font-weight:700}
+.dn-box{background:var(--dn-bg);border-left:5px solid var(--dn-bd);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0;font-size:17px;color:var(--dn)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+
+/* ─── 하이라이트 ─── */
+.hl{background:var(--p);color:#fff;border-radius:var(--r);padding:22px 20px;margin:16px 0;text-align:center}
+.hl .big{font-size:23px;font-weight:900;margin-bottom:6px}
+.hl .sm{font-size:16px;opacity:.88;line-height:1.6}
+
+/* ─── 그리드 ─── */
+.g2{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:600px){.g2{grid-template-columns:1fr 1fr}}
+
+/* ─── 단계 ─── */
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.snum{width:42px;height:42px;background:var(--p);color:#fff;border-radius:50%;display:grid;
+  place-items:center;font-size:19px;font-weight:900;flex-shrink:0;margin-top:2px}
+.sbody{min-width:0}
+.stitle{font-size:19px;font-weight:700;color:var(--p);margin-bottom:3px}
+.sdesc{font-size:17px;color:var(--fg2)}
+
+/* ─── 아코디언 ─── */
+.sit{background:var(--sf);border:2px solid var(--bd);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.sit.open{border-color:var(--p)}
+.sit-hdr{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;user-select:none}
+.sit-hdr:hover{background:var(--sf2)}
+.sit-emoji{font-size:28px;flex-shrink:0}
+.sit-info{flex:1;min-width:0}
+.sit-name{font-size:18px;font-weight:700;color:var(--p)}
+.sit-desc{font-size:14px;color:var(--fg3)}
+.sit-arr{font-size:18px;color:var(--fg3);transition:transform .2s;flex-shrink:0}
+.sit.open .sit-arr{transform:rotate(90deg)}
+.sit-body{display:none;padding:4px 18px 18px}
+.sit.open .sit-body{display:block}
+
+/* ─── 퀴즈 ─── */
+.qblock{margin-bottom:22px}
+.qq{font-size:19px;font-weight:700;margin-bottom:12px;color:var(--p)}
+.qopts{display:flex;flex-direction:column;gap:9px}
+.qopt{background:var(--sf);border:2px solid var(--bd);border-radius:12px;padding:12px 16px;
+  cursor:pointer;font-size:17px;font-family:var(--f);color:var(--fg);text-align:left;transition:all .15s}
+.qopt:hover{border-color:var(--p2)}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);font-weight:700}
+.qopt.no{background:var(--dn-bg);border-color:var(--dn-bd);color:var(--dn)}
+.qres{margin-top:10px;padding:12px 16px;border-radius:12px;font-size:17px;font-weight:700;display:none}
+.qres.show{display:block}
+.qres.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+.qres.no{background:var(--dn-bg);color:var(--dn);border:1px solid var(--dn-bd)}
+.badge{display:inline-block;background:var(--ac);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:9px}
+
+/* ═══════════════════════════════════════
+   모션 애니메이션
+═══════════════════════════════════════ */
+
+/* ── 라우터→폰 메인 애니메이션 ── */
+.anim-wrap{display:flex;justify-content:center;align-items:center;padding:24px 0;overflow:hidden}
+.router-scene{position:relative;width:min(360px,100%);height:200px}
+
+/* 라우터 */
+.router-box{position:absolute;left:16px;top:60px;width:60px;height:50px;
+  background:var(--p);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.router-box::before{content:'';position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+  width:3px;height:16px;background:var(--p);border-radius:2px}
+.router-box::after{content:'📡';font-size:22px}
+.router-label{position:absolute;left:0;bottom:30px;font-size:12px;color:var(--fg3);font-weight:700;text-align:center;width:92px}
+
+/* 신호파 */
+.wave{position:absolute;left:66px;top:50%;transform:translateY(-50%);
+  border-top:3px solid var(--p2);border-right:3px solid var(--p2);
+  border-radius:0 100% 0 0;opacity:0;transform-origin:left center}
+.wave1{width:36px;height:36px;animation:wv 2.4s .0s ease-out infinite}
+.wave2{width:60px;height:60px;animation:wv 2.4s .4s ease-out infinite}
+.wave3{width:86px;height:86px;animation:wv 2.4s .8s ease-out infinite}
+.wave4{width:116px;height:116px;animation:wv 2.4s 1.2s ease-out infinite}
+@keyframes wv{0%{opacity:0;transform:translateY(-50%) scale(.3)}
+  20%{opacity:.9}60%{opacity:.5}100%{opacity:0;transform:translateY(-50%) scale(1)}}
+
+/* 폰 */
+.phone-box{position:absolute;right:12px;top:40px;width:54px;height:88px;
+  background:#222;border-radius:10px;padding:5px;display:flex;flex-direction:column;align-items:center}
+.phone-screen-mini{background:#fff;border-radius:6px;width:100%;flex:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:18px}
+.bar{width:5px;background:#ccc;border-radius:2px;transition:background .3s,height .3s}
+.bar.lit{background:var(--p)}
+.bar1{height:6px}.bar2{height:9px}.bar3{height:13px}.bar4{height:17px}
+.conn-txt{font-size:7px;color:#333;text-align:center;font-weight:700}
+.phone-label{position:absolute;right:0;bottom:30px;font-size:12px;color:var(--fg3);font-weight:700;text-align:center;width:78px}
+
+/* 연결 성공 뱃지 */
+.conn-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:var(--ok-bg);border:2px solid var(--ok-bd);border-radius:12px;
+  padding:6px 14px;font-size:14px;font-weight:700;color:var(--ok);
+  opacity:0;animation:cbadge 2.4s 1.6s ease-in-out infinite;white-space:nowrap}
+@keyframes cbadge{0%,70%{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+  80%,95%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0}}
+
+@media(prefers-reduced-motion:reduce){
+  .wave1,.wave2,.wave3,.wave4{animation:none;opacity:.5}
+  .conn-badge{animation:none;opacity:1}
+}
+
+/* ── 폰 화면 단계 애니메이션 ── */
+.phone-demo{margin:16px auto;position:relative;width:200px}
+.phone-frame{background:#111;border-radius:28px;padding:12px 10px;
+  box-shadow:0 8px 32px rgba(0,0,0,.35)}
+.pscreen{background:#f5f5f5;border-radius:18px;overflow:hidden;height:360px;position:relative}
+
+/* 각 화면 레이어 */
+.sc{position:absolute;inset:0;padding:0;opacity:0;transition:opacity .6s;display:flex;flex-direction:column}
+.sc.active{opacity:1}
+.sc-bar{background:#1A1A2E;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;flex-shrink:0}
+.sc-bar span{color:#fff;font-size:10px}
+
+/* 홈화면 */
+.sc-home .app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 10px}
+.app{width:44px;height:44px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:700;color:#333}
+.app-label{font-size:8px;color:#555;text-align:center}
+.app-settings{background:#8E8E93;font-size:20px}
+.app-kakao{background:#FAE100;font-size:20px}
+.app-naver{background:#03C75A;font-size:20px}
+.app-camera{background:linear-gradient(135deg,#A8A8A8,#E0E0E0);font-size:20px}
+
+/* 탭 아이콘 애니메이션 */
+.tap-anim{position:absolute;width:36px;height:36px;border-radius:50%;
+  background:rgba(26,99,73,.3);animation:tap 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes tap{0%,100%{transform:scale(0);opacity:.8}
+  50%{transform:scale(1.2);opacity:0}}
+
+/* 설정화면 */
+.sc-settings{background:#F2F2F7}
+.settings-title{font-size:14px;font-weight:900;padding:12px 12px 6px;color:#000}
+.srow{display:flex;align-items:center;gap:10px;padding:11px 12px;background:#fff;border-bottom:1px solid #E5E5EA}
+.srow-ico{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.srow-name{font-size:13px;font-weight:600;color:#000;flex:1}
+.srow-val{font-size:12px;color:#8E8E93}
+.srow-arr{font-size:12px;color:#C7C7CC}
+.srow.hl-row{background:#E8F5E9}
+
+/* Wi-Fi 목록 */
+.sc-wifilist{background:#F2F2F7}
+.wl-title{font-size:14px;font-weight:900;padding:12px 12px 6px;color:#000;display:flex;align-items:center;justify-content:space-between}
+.wl-toggle{width:40px;height:22px;background:var(--p);border-radius:11px;position:relative;flex-shrink:0}
+.wl-toggle::after{content:'';position:absolute;right:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%}
+.wl-section{font-size:11px;color:#8E8E93;padding:4px 12px;background:#F2F2F7;font-weight:700}
+.wl-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-bottom:1px solid #E5E5EA}
+.wl-name{font-size:13px;font-weight:600;color:#000;flex:1}
+.wl-sig{font-size:14px}
+.wl-row.selected{background:#E8F5E9}
+.wl-check{color:var(--p);font-size:14px;font-weight:900}
+
+/* 비밀번호 화면 */
+.sc-pw{background:#F2F2F7}
+.pw-title{font-size:14px;font-weight:900;padding:10px 12px;color:#000;text-align:center;border-bottom:1px solid #E5E5EA;background:#fff}
+.pw-field{margin:14px 10px 0;background:#fff;border-radius:10px;padding:12px;display:flex;align-items:center;gap:8px}
+.pw-label{font-size:11px;color:#8E8E93;font-weight:700}
+.pw-dots{display:flex;gap:5px;flex:1;justify-content:flex-end}
+.dot{width:8px;height:8px;border-radius:50%;background:#1A1A2E;opacity:0}
+.dot.show{opacity:1}
+.pw-btn{margin:10px;background:var(--p);border-radius:10px;padding:11px;text-align:center;color:#fff;font-size:13px;font-weight:700}
+
+/* 연결 완료 */
+.sc-done{background:#F2F2F7;align-items:center;justify-content:center;gap:14px}
+.done-circle{width:80px;height:80px;border-radius:50%;background:var(--ok-bg);border:3px solid var(--ok-bd);
+  display:flex;align-items:center;justify-content:center;font-size:36px;
+  animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.done-txt{font-size:15px;font-weight:900;color:var(--ok);text-align:center}
+.done-name{font-size:12px;color:#666;text-align:center}
+
+/* 단계 인디케이터 */
+.step-indicator{display:flex;justify-content:center;gap:8px;margin:12px 0 4px}
+.si-dot{width:10px;height:10px;border-radius:50%;background:var(--bd);transition:background .3s;cursor:pointer}
+.si-dot.on{background:var(--p)}
+.step-label{text-align:center;font-size:14px;font-weight:700;color:var(--p);margin-bottom:4px;min-height:22px}
+.step-nav{display:flex;justify-content:center;gap:14px;margin-top:8px}
+.step-btn{background:var(--p);color:#fff;border:none;border-radius:20px;padding:9px 22px;
+  font-family:var(--f);font-size:16px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.step-btn:hover{opacity:.8}
+.step-btn:disabled{background:var(--bd);cursor:default}
+
+/* ── 라우터 재시작 애니메이션 ── */
+.restart-anim{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0}
+.rst-stages{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;gap:4px}
+.rst-stage{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.3;transition:opacity .5s}
+.rst-stage.on{opacity:1}
+.rst-icon{font-size:38px}
+.rst-label{font-size:13px;font-weight:700;color:var(--fg2);text-align:center}
+.rst-arrow{font-size:22px;color:var(--fg3);align-self:center;padding-bottom:16px}
+.rst-btn{background:var(--p);color:#fff;border:none;border-radius:20px;padding:10px 24px;
+  font-family:var(--f);font-size:16px;font-weight:700;cursor:pointer}
+
+/* ── Wi-Fi vs 데이터 비교 애니메이션 ── */
+.compare-anim{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:12px 0}
+.cmp-box{flex:1;min-width:140px;max-width:200px;background:var(--sf2);border-radius:14px;padding:16px 12px;text-align:center;position:relative;overflow:hidden}
+.cmp-title{font-size:15px;font-weight:900;margin-bottom:10px}
+.cmp-scene{height:80px;position:relative}
+/* 동전 날아가는 애니메이션 */
+.coin{position:absolute;font-size:16px;animation:coinfly 1.6s ease-in infinite}
+.coin:nth-child(1){left:30%;animation-delay:0s}
+.coin:nth-child(2){left:50%;animation-delay:.4s}
+.coin:nth-child(3){left:70%;animation-delay:.8s}
+@keyframes coinfly{0%{top:60px;opacity:1}100%{top:-10px;opacity:0}}
+/* Wi-Fi 신호 작은 버전 */
+.mini-waves{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;height:60px;justify-content:center}
+.mw{border-top:2.5px solid var(--p2);border-right:2.5px solid var(--p2);border-radius:0 100% 0 0;opacity:0}
+.mw1{width:16px;height:16px;animation:mwfade 1.8s .0s infinite}
+.mw2{width:28px;height:28px;animation:mwfade 1.8s .3s infinite}
+.mw3{width:40px;height:40px;animation:mwfade 1.8s .6s infinite}
+@keyframes mwfade{0%{opacity:0}30%{opacity:1}80%{opacity:.4}100%{opacity:0}}
+.cmp-free{font-size:13px;font-weight:700;color:var(--ok);margin-top:4px}
+.cmp-cost{font-size:13px;font-weight:700;color:var(--dn);margin-top:4px}
+
+/* ── 신호 강도 애니메이션 ── */
+.signal-demo{display:flex;justify-content:center;gap:28px;padding:12px 0;flex-wrap:wrap}
+.sig-case{text-align:center}
+.sig-label{font-size:13px;font-weight:700;color:var(--fg2);margin-bottom:6px}
+.sig-bars{display:flex;align-items:flex-end;gap:4px;justify-content:center;height:36px}
+.sb{width:9px;border-radius:3px;background:var(--bd)}
+.sb.on{background:var(--p)}
+.sb.on-dn{background:var(--dn)}
+.sb1{height:10px}.sb2{height:16px}.sb3{height:23px}.sb4{height:30px}
+.sig-txt{font-size:12px;margin-top:4px;color:var(--fg3)}
+
+/* ── 보안 위험 애니메이션 ── */
+.danger-anim{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:12px 0}
+.da-item{text-align:center;flex:1;min-width:110px}
+.da-icon{font-size:40px;margin-bottom:6px;animation:shake 2s 1s infinite}
+@keyframes shake{0%,90%,100%{transform:rotate(0)}92%{transform:rotate(-8deg)}95%{transform:rotate(8deg)}98%{transform:rotate(-5deg)}}
+.da-label{font-size:13px;font-weight:700;color:var(--dn)}
+.da-desc{font-size:12px;color:var(--fg2);margin-top:3px}
+@media(prefers-reduced-motion:reduce){
+  .coin,.mw1,.mw2,.mw3,.wave1,.wave2,.wave3,.wave4,.tap-anim,.conn-badge{animation:none!important;opacity:1}
+  .da-icon{animation:none}
+}
+
+h2{font-size:21px;font-weight:900;margin-bottom:12px;color:var(--p);text-wrap:balance}
+p{margin-bottom:10px}p:last-child{margin-bottom:0}
+strong{color:var(--p)}
+.footer{text-align:center;color:var(--fg3);font-size:14px;margin-top:28px;padding-top:20px;border-top:1px solid var(--bd)}
+</style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<header class="hdr">
+  <svg width="52" height="38" viewBox="0 0 52 38" fill="none" style="margin-bottom:8px">
+    <path d="M26 30a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+    <path d="M16 22c2.7-2.7 6.1-4.2 10-4.2s7.3 1.5 10 4.2" stroke="white" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".95"/>
+    <path d="M8 14C12.2 9.8 18.8 7.2 26 7.2s13.8 2.6 18 6.8" stroke="white" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".7"/>
+    <path d="M1 7C6.5 1.5 15.8-1 26-1s19.5 2.5 25 8" stroke="white" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".45"/>
+  </svg>
+  <h1>Wi-Fi 연결 가이드</h1>
+  <p>모션 그래픽으로 쉽게 배우는 와이파이 연결법</p>
+</header>
+
+<!-- 탭 -->
+<nav class="tabs" role="tablist">
+  <button class="tb on" onclick="show('basic')">1. Wi-Fi란?</button>
+  <button class="tb" onclick="show('iphone')">2. 아이폰</button>
+  <button class="tb" onclick="show('galaxy')">3. 갤럭시</button>
+  <button class="tb" onclick="show('cases')">4. 상황별 해결</button>
+  <button class="tb" onclick="show('safety')">5. 주의사항</button>
+  <button class="tb" onclick="show('quiz')">6. 연습문제</button>
+</nav>
+
+<!-- ══ 탭1: Wi-Fi란? ══ -->
+<div id="pnl-basic" class="pnl on">
+  <div class="card">
+    <div class="ctitle"><div class="ico" style="background:var(--p)">
+      <svg width="20" height="16" viewBox="0 0 20 16" fill="none"><path d="M10 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" fill="white"/><path d="M5.5 8.5C6.9 7.1 8.4 6.4 10 6.4s3.1.7 4.5 2.1" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M1.5 4.5C4 2 6.9.8 10 .8s6 1.2 8.5 3.7" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/></svg>
+    </div>공유기에서 스마트폰으로 — 어떻게 연결될까요?</div>
+
+    <!-- 메인 애니메이션 -->
+    <div class="anim-wrap">
+      <div class="router-scene" id="mainScene">
+        <div class="router-box"></div>
+        <div class="router-label">공유기<br>(인터넷 장치)</div>
+
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+        <div class="wave wave4"></div>
+
+        <div class="phone-box">
+          <div class="phone-screen-mini">
+            <div class="bars">
+              <div class="bar bar1" id="b1"></div>
+              <div class="bar bar2" id="b2"></div>
+              <div class="bar bar3" id="b3"></div>
+              <div class="bar bar4" id="b4"></div>
+            </div>
+            <div class="conn-txt" id="connTxt">수신 중...</div>
+          </div>
+        </div>
+        <div class="phone-label">내 스마트폰</div>
+
+        <div class="conn-badge" id="connBadge">✅ 연결 완료!</div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:16px;color:var(--fg2)">공유기가 보이지 않는 <strong>전파 신호</strong>를 보내고, 스마트폰이 그 신호를 잡아 인터넷에 연결됩니다.</p>
+  </div>
+
+  <!-- Wi-Fi vs 데이터 비교 -->
+  <div class="card">
+    <div class="ctitle"><div class="ico" style="background:var(--ac)">⚖️</div>Wi-Fi와 데이터, 어떻게 다른가요?</div>
+    <div class="compare-anim">
+      <div class="cmp-box" style="border:2px solid var(--ok-bd)">
+        <div class="cmp-title" style="color:var(--ok)">🏠 Wi-Fi 사용</div>
+        <div class="cmp-scene">
+          <div class="mini-waves" style="margin:0 auto;width:fit-content">
+            <div class="mw mw1"></div>
+            <div class="mw mw2"></div>
+            <div class="mw mw3"></div>
+          </div>
+        </div>
+        <div class="cmp-free">요금 없음 ✅</div>
+      </div>
+      <div class="cmp-box" style="border:2px solid var(--dn-bd)">
+        <div class="cmp-title" style="color:var(--dn)">📡 데이터 사용</div>
+        <div class="cmp-scene" style="position:relative">
+          <span style="font-size:28px;position:absolute;left:50%;top:30px;transform:translateX(-50%)">🗼</span>
+          <div class="coin" style="left:50%;margin-left:-8px">💰</div>
+          <div class="coin" style="left:30%;animation-delay:.5s">💰</div>
+          <div class="coin" style="left:70%;animation-delay:1s">💰</div>
+        </div>
+        <div class="cmp-cost">요금 소모 ❌</div>
+      </div>
+    </div>
+    <div class="tip"><p class="lbl">💡 꿀팁</p><p>집에서는 반드시 Wi-Fi를 연결하세요! 데이터 요금이 절약됩니다.</p></div>
+  </div>
+
+  <!-- 신호 강도 -->
+  <div class="card">
+    <div class="ctitle"><div class="ico" style="background:var(--p)">📶</div>신호 세기에 따라 연결 품질이 달라져요</div>
+    <div class="signal-demo">
+      <div class="sig-case">
+        <div class="sig-label">🟢 아주 잘됨</div>
+        <div class="sig-bars"><div class="sb sb1 on"></div><div class="sb sb2 on"></div><div class="sb sb3 on"></div><div class="sb sb4 on"></div></div>
+        <div class="sig-txt">공유기 가까이</div>
+      </div>
+      <div class="sig-case">
+        <div class="sig-label">🟡 보통</div>
+        <div class="sig-bars"><div class="sb sb1 on"></div><div class="sb sb2 on"></div><div class="sb sb3 on"></div><div class="sb sb4"></div></div>
+        <div class="sig-txt">같은 방</div>
+      </div>
+      <div class="sig-case">
+        <div class="sig-label">🟠 약함</div>
+        <div class="sig-bars"><div class="sb sb1 on"></div><div class="sb sb2 on"></div><div class="sb sb3"></div><div class="sb sb4"></div></div>
+        <div class="sig-txt">다른 방</div>
+      </div>
+      <div class="sig-case">
+        <div class="sig-label">🔴 거의 없음</div>
+        <div class="sig-bars"><div class="sb sb1 on-dn"></div><div class="sb sb2"></div><div class="sb sb3"></div><div class="sb sb4"></div></div>
+        <div class="sig-txt">너무 멀 때</div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:4px"><p>신호가 약하면 공유기 가까이 이동하세요!</p></div>
+  </div>
+</div>
+
+<!-- ══ 탭2: 아이폰 ══ -->
+<div id="pnl-iphone" class="pnl">
+  <div class="card">
+    <div class="ctitle"><div class="ico" style="background:#555">🍎</div>아이폰 — 화면을 따라 해보세요</div>
+    <p>아래 화면이 순서대로 넘어갑니다. 화살표 버튼으로도 넘길 수 있어요.</p>
+
+    <!-- 폰 애니메이션 -->
+    <div class="phone-demo" id="demoIphone">
+      <div class="step-label" id="iphone-label">1단계: 설정 앱 찾기</div>
+      <div class="phone-frame">
+        <div class="pscreen">
+
+          <!-- 화면 0: 홈화면 -->
+          <div class="sc sc-home active" id="isc-0">
+            <div class="sc-bar"><span>9:41</span><span>🔋</span></div>
+            <div class="app-grid" style="margin-top:8px">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px;position:relative">
+                <div class="app app-settings">⚙️</div>
+                <div class="app-label">설정</div>
+                <div class="tap-anim" style="top:2px;left:2px"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div class="app app-kakao">💬</div><div class="app-label">카카오톡</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div class="app app-naver">N</div><div class="app-label">네이버</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div class="app app-camera">📷</div><div class="app-label">카메라</div></div>
+            </div>
+            <div style="text-align:center;font-size:11px;color:#555;margin-top:8px;padding:0 12px">⬆️ <strong>설정</strong> 앱을 누르세요</div>
+          </div>
+
+          <!-- 화면 1: 설정 목록 -->
+          <div class="sc sc-settings" id="isc-1">
+            <div class="sc-bar"><span style="color:#fff;font-weight:700">설정</span><span></span></div>
+            <div style="padding:4px 0;position:relative">
+              <div class="srow" style="margin-bottom:1px">
+                <div class="srow-ico" style="background:#007AFF">🔵</div>
+                <span class="srow-name">Apple ID</span>
+                <span class="srow-arr">›</span>
+              </div>
+              <div class="srow hl-row" style="position:relative">
+                <div class="srow-ico" style="background:var(--p)">
+                  <svg width="16" height="13" viewBox="0 0 16 13" fill="none"><path d="M8 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill="white"/><path d="M4 6.5C5 5.5 6.4 4.9 8 4.9s3 .6 4 1.6" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1 3.5C2.8 1.7 5.3.8 8 .8s5.2.9 7 2.7" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"/></svg>
+                </div>
+                <span class="srow-name" style="color:var(--p);font-weight:900">Wi-Fi</span>
+                <span class="srow-val">미연결</span>
+                <span class="srow-arr">›</span>
+                <div class="tap-anim" style="top:6px;left:0;width:100%;height:calc(100% - 12px);border-radius:8px"></div>
+              </div>
+              <div class="srow"><div class="srow-ico" style="background:#007AFF">🔷</div><span class="srow-name">Bluetooth</span><span class="srow-val">켬</span><span class="srow-arr">›</span></div>
+              <div class="srow"><div class="srow-ico" style="background:#34C759">📱</div><span class="srow-name">셀룰러</span><span class="srow-arr">›</span></div>
+            </div>
+            <div style="text-align:center;font-size:11px;color:#555;margin-top:8px;padding:0 8px">⬆️ <strong>Wi-Fi</strong>를 누르세요</div>
+          </div>
+
+          <!-- 화면 2: Wi-Fi 목록 -->
+          <div class="sc sc-wifilist" id="isc-2">
+            <div class="sc-bar"><span style="color:#fff">‹ 설정</span><span style="color:#fff;font-weight:700">Wi-Fi</span><span></span></div>
+            <div style="padding:4px 0">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#fff;border-bottom:1px solid #E5E5EA">
+                <span style="font-size:14px;font-weight:700;color:#000">Wi-Fi</span>
+                <div class="wl-toggle"></div>
+              </div>
+              <div class="wl-section">내 네트워크</div>
+              <div class="wl-row selected" style="position:relative">
+                <span class="wl-check">✓</span>
+                <span class="wl-name" style="color:var(--p);font-weight:900">우리집_5G</span>
+                <span class="wl-sig">📶</span>
+              </div>
+              <div class="wl-section">다른 네트워크</div>
+              <div class="wl-row" style="position:relative">
+                <span class="wl-name">KT_GiGA_1234</span>
+                <span class="wl-sig">🔒📶</span>
+                <div class="tap-anim" style="top:3px;right:0;width:100%;height:calc(100%-6px)"></div>
+              </div>
+              <div class="wl-row"><span class="wl-name">iptime_AB</span><span class="wl-sig">🔒📶</span></div>
+            </div>
+            <div style="text-align:center;font-size:11px;color:#555;margin-top:4px;padding:0 8px">⬆️ 내 Wi-Fi 이름을 누르세요</div>
+          </div>
+
+          <!-- 화면 3: 비밀번호 -->
+          <div class="sc sc-pw" id="isc-3">
+            <div class="sc-bar"><span style="color:#fff">‹</span><span style="color:#fff;font-weight:700">암호 입력</span><span></span></div>
+            <div class="pw-title">"우리집_5G"에 연결하려면<br>암호를 입력하십시오</div>
+            <div class="pw-field">
+              <span class="pw-label">암호</span>
+              <div class="pw-dots" id="ipwDots">
+                <div class="dot" id="id1"></div>
+                <div class="dot" id="id2"></div>
+                <div class="dot" id="id3"></div>
+                <div class="dot" id="id4"></div>
+                <div class="dot" id="id5"></div>
+                <div class="dot" id="id6"></div>
+                <div class="dot" id="id7"></div>
+                <div class="dot" id="id8"></div>
+              </div>
+            </div>
+            <div class="pw-btn">연결</div>
+            <div style="text-align:center;font-size:11px;color:#555;margin-top:8px;padding:0 8px">⬆️ 비밀번호를 입력하고 <strong>연결</strong>을 누르세요</div>
+          </div>
+
+          <!-- 화면 4: 연결 완료 -->
+          <div class="sc sc-done" id="isc-4">
+            <div class="sc-bar" style="position:absolute;top:0;left:0;right:0"><span style="color:#fff">‹ 설정</span><span style="color:#fff;font-weight:700">Wi-Fi</span><span></span></div>
+            <div class="done-circle" id="doneCircle">✅</div>
+            <div class="done-txt">연결 완료!</div>
+            <div class="done-name">우리집_5G</div>
+            <div style="font-size:11px;color:#666;text-align:center;padding:0 20px">화면 위쪽에 Wi-Fi 아이콘이 나타납니다</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-indicator" id="iphone-dots">
+        <div class="si-dot on" onclick="goStep('iphone',0)"></div>
+        <div class="si-dot" onclick="goStep('iphone',1)"></div>
+        <div class="si-dot" onclick="goStep('iphone',2)"></div>
+        <div class="si-dot" onclick="goStep('iphone',3)"></div>
+        <div class="si-dot" onclick="goStep('iphone',4)"></div>
+      </div>
+      <div class="step-nav">
+        <button class="step-btn" id="iphone-prev" onclick="prevStep('iphone')" disabled>◀ 이전</button>
+        <button class="step-btn" id="iphone-next" onclick="nextStep('iphone')">다음 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>빠른 Wi-Fi 켜기/끄기</h2>
+    <div class="steps">
+      <div class="step"><div class="snum">1</div><div class="sbody"><p class="stitle">화면 오른쪽 위에서 아래로 쓸기</p><p class="sdesc">손가락으로 화면 오른쪽 위 모서리에서 아래로 천천히 내립니다</p></div></div>
+      <div class="step"><div class="snum">2</div><div class="sbody"><p class="stitle">Wi-Fi 버튼 누르기</p><p class="sdesc">부채꼴 모양을 누릅니다. <strong>파란색 = 켜짐</strong>, 흰색 = 꺼짐</p></div></div>
+    </div>
+    <div class="ok-box" style="margin-top:14px">✅ 한 번 연결한 Wi-Fi는 범위 안에 들어오면 자동 연결됩니다!</div>
+  </div>
+</div>
+
+<!-- ══ 탭3: 갤럭시 ══ -->
+<div id="pnl-galaxy" class="pnl">
+  <div class="card">
+    <div class="ctitle"><div class="ico" style="background:#1428A0">🤖</div>갤럭시 — 화면을 따라 해보세요</div>
+    <p>아래 화면이 순서대로 넘어갑니다.</p>
+
+    <div class="phone-demo" id="demoGalaxy">
+      <div class="step-label" id="galaxy-label">1단계: 설정 앱 찾기</div>
+      <div class="phone-frame">
+        <div class="pscreen">
+
+          <!-- 화면 0: 홈화면 -->
+          <div class="sc sc-home active" id="gsc-0">
+            <div class="sc-bar" style="background:#1428A0"><span>9:41</span><span>🔋</span></div>
+            <div class="app-grid" style="margin-top:8px">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px;position:relative">
+                <div class="app" style="background:#E0E0E0">⚙️</div>
+                <div class="app-label">설정</div>
+                <div class="tap-anim" style="top:2px;left:2px"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div class="app app-kakao">💬</div><div class="app-label">카카오톡</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div class="app app-naver">N</div><div class="app-label">네이버</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div class="app" style="background:#1428A0;font-size:20px">📸</div><div class="app-label">카메라</div></div>
+            </div>
+            <div style="text-align:center;font-size:11px;color:#555;margin-top:8px;padding:0 12px">⬆️ <strong>설정</strong> 앱을 누르세요</div>
+          </div>
+
+          <!-- 화면 1: 설정 -->
+          <div class="sc sc-settings" id="gsc-1">
+            <div class="sc-bar" style="background:#1428A0"><span style="color:#fff;font-weight:700">설정</span><span></span></div>
+            <div style="padding:0">
+              <div class="srow hl-row" style="position:relative">
+                <div class="srow-ico" style="background:var(--p)">
+                  <svg width="16" height="13" viewBox="0 0 16 13" fill="none"><path d="M8 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill="white"/><path d="M4 6.5C5 5.5 6.4 4.9 8 4.9s3 .6 4 1.6" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M1 3.5C2.8 1.7 5.3.8 8 .8s5.2.9 7 2.7" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"/></svg>
+                </div>
+                <span class="srow-name" style="color:var(--p);font-weight:900">연결</span>
+                <span class="srow-val" style="font-size:11px">Wi-Fi · 블루투스</span>
+                <span class="srow-arr">›</span>
+                <div class="tap-anim" style="top:3px;left:0;width:100%;height:calc(100%-6px)"></div>
+              </div>
+              <div class="srow"><div class="srow-ico" style="background:#9C27B0">🔊</div><span class="srow-name">소리 및 진동</span><span class="srow-arr">›</span></div>
+              <div class="srow"><div class="srow-ico" style="background:#FF9800">🔔</div><span class="srow-name">알림</span><span class="srow-arr">›</span></div>
+              <div class="srow"><div class="srow-ico" style="background:#2196F3">🖥️</div><span class="srow-name">디스플레이</span><span class="srow-arr">›</span></div>
+            </div>
+            <div style="text-align:center;font-size:11px;color:#555;margin-top:8px;padding:0 8px">⬆️ <strong>연결</strong>을 누르세요</div>
+          </div>
+
+          <!-- 화면 2: Wi-Fi 목록 -->
+          <div class="sc sc-wifilist" id="gsc-2">
+            <div class="sc-bar" style="background:#1428A0"><span style="color:#fff">‹ 연결</span><span style="color:#fff;font-weight:700">Wi-Fi</span><span></span></div>
+            <div style="padding:4px 0">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#fff;border-bottom:1px solid #E5E5EA">
+                <span style="font-size:14px;font-weight:700;color:#000">Wi-Fi</span>
+                <div class="wl-toggle"></div>
+              </div>
+              <div class="wl-section">현재 네트워크</div>
+              <div class="wl-row selected">
+                <span class="wl-check">✓</span>
+                <span class="wl-name" style="color:var(--p);font-weight:900">우리집_WiFi</span>
+                <span class="wl-sig">📶</span>
+              </div>
+              <div class="wl-section">사용 가능한 네트워크</div>
+              <div class="wl-row" style="position:relative">
+                <span class="wl-name">SK_WiFi_5678</span>
+                <span class="wl-sig">🔒📶</span>
+                <div class="tap-anim" style="top:3px;right:0;width:100%;height:calc(100%-6px)"></div>
+              </div>
+              <div class="wl-row"><span class="wl-name">iptime_1234</span><span class="wl-sig">🔒📶</span></div>
+            </div>
+            <div style="text-align:center;font-size:11px;color:#555;margin-top:4px;padding:0 8px">⬆️ 내 Wi-Fi 이름을 누르세요</div>
+          </div>
+
+          <!-- 화면 3: 비밀번호 -->
+          <div class="sc sc-pw" id="gsc-3">
+            <div class="sc-bar" style="background:#1428A0"><span style="color:#fff">‹</span><span style="color:#fff;font-weight:700">우리집_WiFi</span><span></span></div>
+            <div class="pw-title">비밀번호를 입력하세요</div>
+            <div class="pw-field">
+              <span class="pw-label">비밀번호</span>
+              <div class="pw-dots" id="gpwDots">
+                <div class="dot" id="gd1"></div><div class="dot" id="gd2"></div>
+                <div class="dot" id="gd3"></div><div class="dot" id="gd4"></div>
+                <div class="dot" id="gd5"></div><div class="dot" id="gd6"></div>
+                <div class="dot" id="gd7"></div><div class="dot" id="gd8"></div>
+              </div>
+            </div>
+            <div style="margin:8px 10px;display:flex;align-items:center;gap:6px">
+              <div style="width:16px;height:16px;border:2px solid var(--p);border-radius:3px;display:grid;place-items:center"><span style="font-size:10px;color:var(--p)">✓</span></div>
+              <span style="font-size:12px;color:#555">비밀번호 표시</span>
+            </div>
+            <div class="pw-btn" style="background:#1428A0">연결</div>
+            <div style="text-align:center;font-size:11px;color:#555;margin-top:8px;padding:0 8px">⬆️ 비밀번호 입력 후 <strong>연결</strong>을 누르세요</div>
+          </div>
+
+          <!-- 화면 4: 완료 -->
+          <div class="sc sc-done" id="gsc-4">
+            <div class="sc-bar" style="background:#1428A0;position:absolute;top:0;left:0;right:0"><span style="color:#fff">‹ 연결</span><span style="color:#fff;font-weight:700">Wi-Fi</span><span></span></div>
+            <div class="done-circle">✅</div>
+            <div class="done-txt">연결됨</div>
+            <div class="done-name">우리집_WiFi</div>
+            <div style="font-size:11px;color:#666;text-align:center;padding:0 20px">Wi-Fi 이름 아래 "연결됨"이 표시됩니다</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-indicator" id="galaxy-dots">
+        <div class="si-dot on" onclick="goStep('galaxy',0)"></div>
+        <div class="si-dot" onclick="goStep('galaxy',1)"></div>
+        <div class="si-dot" onclick="goStep('galaxy',2)"></div>
+        <div class="si-dot" onclick="goStep('galaxy',3)"></div>
+        <div class="si-dot" onclick="goStep('galaxy',4)"></div>
+      </div>
+      <div class="step-nav">
+        <button class="step-btn" id="galaxy-prev" onclick="prevStep('galaxy')" disabled>◀ 이전</button>
+        <button class="step-btn" id="galaxy-next" onclick="nextStep('galaxy')">다음 ▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 탭4: 상황별 ══ -->
+<div id="pnl-cases" class="pnl">
+
+  <div class="card">
+    <div class="ctitle"><div class="ico" style="background:var(--ac)">🛠️</div>상황별 해결 방법</div>
+    <p>해당하는 상황을 눌러 보세요.</p>
+  </div>
+
+  <!-- 비밀번호 모를 때 -->
+  <div class="sit" id="s1">
+    <div class="sit-hdr" onclick="toggle('s1')">
+      <div class="sit-emoji">🔑</div>
+      <div class="sit-info"><p class="sit-name">비밀번호를 모를 때</p><p class="sit-desc">처음 연결하거나 잊어버린 경우</p></div>
+      <span class="sit-arr">▶</span>
+    </div>
+    <div class="sit-body">
+      <div style="text-align:center;padding:12px 0 4px">
+        <div style="display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center">
+          <div style="text-align:center"><div style="font-size:46px">📡</div><div style="font-size:13px;font-weight:700;color:var(--p);margin-top:4px">공유기 뒷면</div></div>
+          <div style="font-size:28px;color:var(--fg3)">→</div>
+          <div style="background:var(--sf2);border-radius:12px;padding:12px 16px;text-align:left">
+            <div style="font-size:12px;color:var(--fg3);margin-bottom:4px">스티커 예시</div>
+            <div style="font-family:monospace;font-size:14px;line-height:1.8;background:#fff;padding:8px 12px;border-radius:8px;border:1px solid var(--bd)">
+              SSID: <strong>우리집_5G</strong><br>
+              KEY: <strong>abc12345678</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ok-box" style="margin-top:8px">✅ SSID = Wi-Fi 이름, KEY/PW = 비밀번호입니다</div>
+      <div class="tip" style="margin-top:8px"><p class="lbl">📞 그래도 모를 때</p><p>KT 100 / SK 106 / LG유플러스 101에 전화하면 재설정 도움을 받을 수 있어요</p></div>
+    </div>
+  </div>
+
+  <!-- 연결 안 될 때 — 라우터 재시작 애니메이션 -->
+  <div class="sit" id="s2">
+    <div class="sit-hdr" onclick="toggle('s2')">
+      <div class="sit-emoji">❌</div>
+      <div class="sit-info"><p class="sit-name">연결이 안 될 때</p><p class="sit-desc">비밀번호가 맞는데도 안 되는 경우</p></div>
+      <span class="sit-arr">▶</span>
+    </div>
+    <div class="sit-body">
+      <div class="restart-anim">
+        <div class="rst-stages">
+          <div class="rst-stage" id="rst0"><div class="rst-icon">🔴</div><div class="rst-label">문제 발생</div></div>
+          <div class="rst-arrow">→</div>
+          <div class="rst-stage" id="rst1"><div class="rst-icon">🔌</div><div class="rst-label">전원 뽑기</div></div>
+          <div class="rst-arrow">→</div>
+          <div class="rst-stage" id="rst2"><div class="rst-icon">⏱️</div><div class="rst-label">30초 기다리기</div></div>
+          <div class="rst-arrow">→</div>
+          <div class="rst-stage" id="rst3"><div class="rst-icon">🔌</div><div class="rst-label">전원 다시 꽂기</div></div>
+          <div class="rst-arrow">→</div>
+          <div class="rst-stage" id="rst4"><div class="rst-icon">🟢</div><div class="rst-label">연결 완료!</div></div>
+        </div>
+        <button class="rst-btn" onclick="playRestart()">▶ 애니메이션 보기</button>
+      </div>
+      <div class="tip"><p class="lbl">💡 그래도 안 되면</p>
+        <p>① 스마트폰 Wi-Fi 껐다 켜기<br>② 스마트폰 재시작<br>③ 저장된 Wi-Fi 삭제 후 다시 연결</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 카페 Wi-Fi -->
+  <div class="sit" id="s3">
+    <div class="sit-hdr" onclick="toggle('s3')">
+      <div class="sit-emoji">☕</div>
+      <div class="sit-info"><p class="sit-name">카페·식당 무료 Wi-Fi</p><p class="sit-desc">외출 중 공공장소에서 연결</p></div>
+      <span class="sit-arr">▶</span>
+    </div>
+    <div class="sit-body">
+      <div class="steps">
+        <div class="step"><div class="snum" style="width:36px;height:36px;font-size:15px">1</div><div class="sbody"><p class="sdesc">직원에게 "와이파이 비밀번호가 어떻게 되나요?" 라고 물어보거나, 테이블·영수증에서 확인</p></div></div>
+        <div class="step"><div class="snum" style="width:36px;height:36px;font-size:15px">2</div><div class="sbody"><p class="sdesc">설정 → Wi-Fi에서 가게 이름이 들어간 Wi-Fi 선택</p></div></div>
+        <div class="step"><div class="snum" style="width:36px;height:36px;font-size:15px">3</div><div class="sbody"><p class="sdesc">연결 후 약관 동의 창이 뜨면 <strong>"동의"</strong>를 누르세요</p></div></div>
+      </div>
+      <div class="dn-box" style="margin-top:12px">⚠️ 카페 Wi-Fi에서는 인터넷뱅킹·비밀번호 변경 금지!</div>
+    </div>
+  </div>
+
+  <!-- 인터넷 안 될 때 -->
+  <div class="sit" id="s4">
+    <div class="sit-hdr" onclick="toggle('s4')">
+      <div class="sit-emoji">📶</div>
+      <div class="sit-info"><p class="sit-name">연결은 됐는데 인터넷이 안 될 때</p><p class="sit-desc">Wi-Fi 아이콘은 뜨는데 화면이 안 열리는 경우</p></div>
+      <span class="sit-arr">▶</span>
+    </div>
+    <div class="sit-body">
+      <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:12px 0">
+        <div style="text-align:center;flex:1;min-width:100px">
+          <div style="font-size:40px;animation:blink 1s step-end infinite" id="routerBlink">🟢</div>
+          <div style="font-size:13px;font-weight:700;color:var(--p);margin-top:4px">정상 (녹색 불)</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:100px">
+          <div style="font-size:40px">🔴</div>
+          <div style="font-size:13px;font-weight:700;color:var(--dn);margin-top:4px">문제 (빨간 불)</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:100px">
+          <div style="font-size:40px">⚫</div>
+          <div style="font-size:13px;font-weight:700;color:var(--fg3);margin-top:4px">꺼짐 (전원 없음)</div>
+        </div>
+      </div>
+      <style>@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}</style>
+      <div class="tip"><p class="lbl">해결 순서</p>
+        <p>① 공유기 불빛 확인 → 빨간 불이면 공유기 재시작<br>
+        ② 그래도 안 되면 → 통신사 고객센터 전화 (KT 100 / SK 106 / LG 101)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 가족 핫스팟 -->
+  <div class="sit" id="s5">
+    <div class="sit-hdr" onclick="toggle('s5')">
+      <div class="sit-emoji">👨‍👩‍👧</div>
+      <div class="sit-info"><p class="sit-name">가족 스마트폰 핫스팟 연결</p><p class="sit-desc">자녀 폰을 공유기처럼 쓰기</p></div>
+      <span class="sit-arr">▶</span>
+    </div>
+    <div class="sit-body">
+      <div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0">
+        <div style="text-align:center"><div style="font-size:40px">📱</div><div style="font-size:12px;font-weight:700;color:var(--fg2)">자녀 폰<br>(핫스팟 켜기)</div></div>
+        <div>
+          <svg width="60" height="30" viewBox="0 0 60 30"><path d="M5 15 Q 30 2 55 15" stroke="var(--p2)" stroke-width="2.5" stroke-dasharray="5,3" fill="none"/><text x="27" y="27" font-size="9" fill="var(--fg3)" font-family="sans-serif">신호 공유</text></svg>
+        </div>
+        <div style="text-align:center"><div style="font-size:40px">📱</div><div style="font-size:12px;font-weight:700;color:var(--fg2)">내 폰<br>(Wi-Fi 연결)</div></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="snum" style="width:34px;height:34px;font-size:14px">1</div><div class="sbody"><p class="sdesc"><strong>자녀 폰:</strong> 설정 → 연결 → 모바일 핫스팟 켜기</p></div></div>
+        <div class="step"><div class="snum" style="width:34px;height:34px;font-size:14px">2</div><div class="sbody"><p class="sdesc"><strong>내 폰:</strong> Wi-Fi 목록에서 "○○○의 iPhone" 또는 자녀 폰 이름 찾아 연결</p></div></div>
+      </div>
+      <div class="dn-box" style="margin-top:10px">⚠️ 핫스팟은 자녀의 데이터 요금을 소모합니다. 동영상 시청은 삼가세요.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 탭5: 주의사항 ══ -->
+<div id="pnl-safety" class="pnl">
+
+  <div class="card">
+    <div class="ctitle"><div class="ico" style="background:var(--dn)">⚠️</div>이것만은 꼭 지켜주세요!</div>
+    <div class="danger-anim">
+      <div class="da-item">
+        <div class="da-icon">🏧</div>
+        <div class="da-label">공공 Wi-Fi에서<br>뱅킹 금지</div>
+        <div class="da-desc">개인정보 도용<br>위험</div>
+      </div>
+      <div class="da-item">
+        <div class="da-icon" style="animation-delay:.5s">❓</div>
+        <div class="da-label">모르는 Wi-Fi<br>연결 금지</div>
+        <div class="da-desc">가짜 Wi-Fi<br>위험</div>
+      </div>
+      <div class="da-item">
+        <div class="da-icon" style="animation-delay:1s">📲</div>
+        <div class="da-label">문자로 받은<br>링크·QR 주의</div>
+        <div class="da-desc">사기 사이트<br>위험</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ico" style="background:var(--ok)">✅</div>안전하게 Wi-Fi 쓰는 습관</div>
+    <div class="steps">
+      <div class="step"><div class="snum" style="background:var(--ok)">✓</div><div class="sbody"><p class="stitle">집에 오면 Wi-Fi 연결 확인</p><p class="sdesc">화면 위쪽에 Wi-Fi 아이콘(扇)이 있는지 확인하세요</p></div></div>
+      <div class="step"><div class="snum" style="background:var(--ok)">✓</div><div class="sbody"><p class="stitle">비밀번호 메모해 두기</p><p class="sdesc">공유기 스티커를 사진으로 찍어 보관하세요</p></div></div>
+      <div class="step"><div class="snum" style="background:var(--ok)">✓</div><div class="sbody"><p class="stitle">모를 때는 도움 요청</p><p class="sdesc">주변 가족이나 직원에게 도움을 요청하세요</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hl">
+      <p class="big">🏠 집 Wi-Fi = 안전 &nbsp;·&nbsp; 🌐 모르는 Wi-Fi = 주의</p>
+      <p class="sm">직접 비밀번호를 아는 Wi-Fi는 안심<br>출처를 모르는 Wi-Fi에서는 중요한 작업 금지</p>
+    </div>
+    <div style="margin-top:16px">
+      <p style="font-weight:700;margin-bottom:8px">📞 도움이 필요할 때</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:100px;background:var(--sf2);border-radius:10px;padding:12px;text-align:center">
+          <div style="font-size:13px;color:var(--fg3)">KT</div>
+          <div style="font-size:26px;font-weight:900;color:var(--p)">100</div>
+        </div>
+        <div style="flex:1;min-width:100px;background:var(--sf2);border-radius:10px;padding:12px;text-align:center">
+          <div style="font-size:13px;color:var(--fg3)">SK브로드밴드</div>
+          <div style="font-size:26px;font-weight:900;color:var(--p)">106</div>
+        </div>
+        <div style="flex:1;min-width:100px;background:var(--sf2);border-radius:10px;padding:12px;text-align:center">
+          <div style="font-size:13px;color:var(--fg3)">LG유플러스</div>
+          <div style="font-size:26px;font-weight:900;color:var(--p)">101</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 탭6: 퀴즈 ══ -->
+<div id="pnl-quiz" class="pnl">
+  <div class="card">
+    <div class="ctitle"><div class="ico" style="background:var(--ac)">📝</div>배운 내용 확인하기</div>
+    <p>답을 고르면 바로 확인됩니다.</p>
+  </div>
+
+  <div class="card qblock"><span class="badge">문제 1</span>
+    <p class="qq">집에서 Wi-Fi를 사용하면 가장 좋은 점은?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q1')">① 화질이 좋아진다</button>
+      <button class="qopt" onclick="ans(this,true,'q1')">② 데이터 요금 소모 없이 인터넷을 쓸 수 있다</button>
+      <button class="qopt" onclick="ans(this,false,'q1')">③ 배터리가 더 오래 간다</button>
+    </div>
+    <div id="res-q1" class="qres"></div>
+  </div>
+
+  <div class="card qblock"><span class="badge">문제 2</span>
+    <p class="qq">Wi-Fi 비밀번호를 잊어버렸을 때 가장 먼저 확인할 곳은?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q2')">① 스마트폰 메모장</button>
+      <button class="qopt" onclick="ans(this,true,'q2')">② 집 공유기 뒷면 스티커</button>
+      <button class="qopt" onclick="ans(this,false,'q2')">③ 인터넷 검색</button>
+    </div>
+    <div id="res-q2" class="qres"></div>
+  </div>
+
+  <div class="card qblock"><span class="badge">문제 3</span>
+    <p class="qq">Wi-Fi에 연결했는데 인터넷이 안 됩니다. 가장 먼저 해볼 것은?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q3')">① 스마트폰 초기화</button>
+      <button class="qopt" onclick="ans(this,true,'q3')">② 공유기 전원을 뽑았다가 30초 후 다시 꽂기</button>
+      <button class="qopt" onclick="ans(this,false,'q3')">③ 새 스마트폰 구입</button>
+    </div>
+    <div id="res-q3" class="qres"></div>
+  </div>
+
+  <div class="card qblock"><span class="badge">문제 4</span>
+    <p class="qq">카페에서 무료 Wi-Fi로 하면 안 되는 것은?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q4')">① 뉴스 읽기</button>
+      <button class="qopt" onclick="ans(this,false,'q4')">② 카카오톡 보내기</button>
+      <button class="qopt" onclick="ans(this,true,'q4')">③ 인터넷 뱅킹 송금</button>
+    </div>
+    <div id="res-q4" class="qres"></div>
+  </div>
+
+  <div class="card qblock"><span class="badge">문제 5</span>
+    <p class="qq">화면 위쪽에 Wi-Fi 신호 모양(📶)이 보입니다. 무슨 뜻인가요?</p>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q5')">① 충전 중</button>
+      <button class="qopt" onclick="ans(this,true,'q5')">② Wi-Fi에 연결돼 인터넷 사용 가능</button>
+      <button class="qopt" onclick="ans(this,false,'q5')">③ 전화가 옴</button>
+    </div>
+    <div id="res-q5" class="qres"></div>
+  </div>
+
+  <div id="quiz-end" class="card" style="display:none;text-align:center">
+    <div class="hl" style="background:var(--ok)">
+      <p class="big">🎉 수고하셨습니다!</p>
+      <p class="sm" id="quiz-msg"></p>
+    </div>
+    <p style="margin-top:14px">실제로 Wi-Fi를 연결해 보는 것이 가장 좋은 연습입니다!</p>
+  </div>
+</div>
+
+<p class="footer">시니어 디지털 교실 · Wi-Fi 연결 가이드 (모션그래픽 버전)</p>
+
+<script>
+/* ── 탭 ── */
+const TL={'basic':'1. Wi-Fi란?','iphone':'2. 아이폰','galaxy':'3. 갤럭시','cases':'4. 상황별 해결','safety':'5. 주의사항','quiz':'6. 연습문제'};
+function show(id){
+  document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pnl-'+id).classList.add('on');
+  document.querySelectorAll('.tb').forEach(b=>{if(b.textContent.trim()===TL[id])b.classList.add('on');});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── 아코디언 ── */
+function toggle(id){document.getElementById(id).classList.toggle('open')}
+
+/* ── 폰 화면 단계 ── */
+const STEPS={
+  iphone:{cur:0,total:5,labels:['1단계: 설정 앱 찾기','2단계: Wi-Fi 메뉴 선택','3단계: 내 Wi-Fi 선택','4단계: 비밀번호 입력','5단계: 연결 완료!'],prefix:'isc'},
+  galaxy:{cur:0,total:5,labels:['1단계: 설정 앱 찾기','2단계: 연결 → Wi-Fi 선택','3단계: 내 Wi-Fi 선택','4단계: 비밀번호 입력','5단계: 연결 완료!'],prefix:'gsc'}
+};
+function goStep(ph,n){
+  const s=STEPS[ph];
+  const old=document.getElementById(s.prefix+'-'+s.cur);
+  if(old)old.classList.remove('active');
+  s.cur=n;
+  const nw=document.getElementById(s.prefix+'-'+s.cur);
+  if(nw)nw.classList.add('active');
+  document.getElementById(ph+'-label').textContent=s.labels[n];
+  document.querySelectorAll('#'+ph+'-dots .si-dot').forEach((d,i)=>d.classList.toggle('on',i===n));
+  document.getElementById(ph+'-prev').disabled=(n===0);
+  document.getElementById(ph+'-next').disabled=(n===s.total-1);
+  /* 비밀번호 화면 도트 애니메이션 */
+  const pre=ph==='iphone'?'i':'g';
+  if(n===3){
+    let d=0;
+    const iv=setInterval(()=>{
+      const dot=document.getElementById(pre+'d'+(d+1));
+      if(dot)dot.classList.add('show');
+      d++;if(d>=8)clearInterval(iv);
+    },200);
+  } else {
+    for(let i=1;i<=8;i++){const dot=document.getElementById(pre+'d'+i);if(dot)dot.classList.remove('show');}
+  }
+  /* 완료 화면 팝인 */
+  if(n===4){
+    const c=document.querySelector('#'+s.prefix+'-4 .done-circle');
+    if(c){c.style.animation='none';void c.offsetWidth;c.style.animation='';}
+  }
+}
+function nextStep(ph){const s=STEPS[ph];if(s.cur<s.total-1)goStep(ph,s.cur+1);}
+function prevStep(ph){const s=STEPS[ph];if(s.cur>0)goStep(ph,s.cur-1);}
+
+/* ── 라우터 재시작 애니메이션 ── */
+let rstPlaying=false;
+function playRestart(){
+  if(rstPlaying)return;rstPlaying=true;
+  for(let i=0;i<5;i++){const el=document.getElementById('rst'+i);if(el)el.classList.remove('on');}
+  let i=0;
+  function next(){
+    const el=document.getElementById('rst'+i);
+    if(el)el.classList.add('on');
+    i++;if(i<5)setTimeout(next,900);else rstPlaying=false;
+  }
+  next();
+}
+
+/* ── 신호 바 애니메이션 (메인 화면) ── */
+let barState=0;
+function animBars(){
+  const bars=['b1','b2','b3','b4'];
+  const txt=document.getElementById('connTxt');
+  if(!txt)return;
+  barState=(barState+1)%6;
+  if(barState<4){
+    bars.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.classList.toggle('lit',i<=barState);});
+    if(txt)txt.textContent='수신 중...';
+  } else {
+    bars.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('lit');});
+    if(txt)txt.textContent='연결됨 ✅';
+  }
+}
+setInterval(animBars,500);
+
+/* ── 퀴즈 ── */
+const answered={};let correct=0;const total=5;
+function ans(btn,ok,qid){
+  if(answered[qid])return;answered[qid]=true;
+  btn.closest('.qopts').querySelectorAll('.qopt').forEach(o=>{o.disabled=true;o.style.cursor='default';});
+  const res=document.getElementById('res-'+qid);
+  if(ok){btn.classList.add('ok');res.textContent='✅ 정답입니다! 잘 하셨어요!';res.className='qres show ok';correct++;}
+  else{btn.classList.add('no');btn.closest('.qopts').querySelectorAll('.qopt').forEach(o=>{if(o.onclick.toString().includes('true'))o.classList.add('ok');});res.textContent='❌ 아쉽네요. 초록색 보기가 정답이에요.';res.className='qres show no';}
+  if(Object.keys(answered).length===total){
+    setTimeout(()=>{
+      const f=document.getElementById('quiz-end');f.style.display='block';
+      document.getElementById('quiz-msg').textContent=total+'문제 중 '+correct+'문제 정답! '+(correct===total?'완벽해요! 👏':correct>=3?'훌륭합니다! 👍':'조금 더 복습해 보세요 📖');
+      f.scrollIntoView({behavior:'smooth'});
+    },500);
+  }
+}
+</script>
+</body>
+</html>

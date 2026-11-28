@@ -1,0 +1,1001 @@
+<title>AI 안경 강의 자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+
+<style>
+/* ── 토큰 ───────────────────────────────────────────── */
+:root {
+  --bg:       #f4f6fb;
+  --surface:  #ffffff;
+  --fg:       #1a2744;
+  --fg2:      #4b5563;
+  --fg3:      #9ca3af;
+  --accent:   #2563eb;
+  --accent-s: #eff6ff;
+  --warn:     #d97706;
+  --warn-s:   #fffbeb;
+  --danger:   #dc2626;
+  --danger-s: #fff1f2;
+  --ok:       #16a34a;
+  --ok-s:     #f0fdf4;
+  --border:   #e2e8f0;
+  --shadow:   0 2px 12px rgba(26,39,68,.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117; --surface: #161b25; --fg: #e2e8f0; --fg2: #94a3b8;
+    --fg3: #64748b; --accent: #3b82f6; --accent-s: #1e2f4f;
+    --warn: #fbbf24; --warn-s: #261d00; --danger: #f87171; --danger-s: #2d0808;
+    --ok: #4ade80; --ok-s: #0a2d14; --border: #2d3748;
+    --shadow: 0 2px 12px rgba(0,0,0,.35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117; --surface: #161b25; --fg: #e2e8f0; --fg2: #94a3b8;
+  --fg3: #64748b; --accent: #3b82f6; --accent-s: #1e2f4f;
+  --warn: #fbbf24; --warn-s: #261d00; --danger: #f87171; --danger-s: #2d0808;
+  --ok: #4ade80; --ok-s: #0a2d14; --border: #2d3748;
+  --shadow: 0 2px 12px rgba(0,0,0,.35); color-scheme: dark;
+}
+
+/* ── 기본 ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.7;
+  font-size: 16px;
+  padding-left:  max(0px, env(safe-area-inset-left,  0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+img { max-width: 100%; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── 레이아웃 ────────────────────────────────────────── */
+.page-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-left:  max(20px, env(safe-area-inset-left,  0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 48px;
+}
+
+/* ── 헤더 ───────────────────────────────────────────── */
+.site-header {
+  background: var(--fg);
+  color: #fff;
+  padding: 48px max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.site-header .inner { max-width: 860px; margin: 0 auto; }
+.header-eyebrow {
+  font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+  color: #93c5fd; text-transform: uppercase; margin-bottom: 10px;
+}
+.site-header h1 {
+  font-size: clamp(1.9rem, 5vw, 2.9rem); font-weight: 900;
+  line-height: 1.15; margin: 0 0 14px; text-wrap: balance;
+}
+.header-sub {
+  font-size: .95rem; color: #94a3b8; margin: 0;
+}
+.header-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 24px;
+  margin-top: 20px;
+}
+.header-meta span {
+  font-size: .82rem; color: #64748b;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ── 목차 ───────────────────────────────────────────── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 48px;
+  box-shadow: var(--shadow);
+}
+.toc h2 { font-size: 1rem; font-weight: 700; margin: 0 0 14px; color: var(--fg2); letter-spacing: .05em; }
+.toc ol { margin: 0; padding-left: 20px; }
+.toc li { font-size: .92rem; padding: 3px 0; }
+.toc a { color: var(--accent); }
+
+/* ── 섹션 공통 ──────────────────────────────────────── */
+section { margin-bottom: 56px; scroll-margin-top: 24px; }
+.section-eyebrow {
+  font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent);
+  margin: 0 0 8px;
+}
+h2.section-title {
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  font-weight: 900; margin: 0 0 24px;
+  text-wrap: balance; line-height: 1.25;
+}
+h3.sub-title {
+  font-size: 1.08rem; font-weight: 700; margin: 0 0 10px;
+  color: var(--fg);
+}
+p { margin: 0 0 14px; }
+
+/* ── 목표 카드 ──────────────────────────────────────── */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+.goal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.goal-num {
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--accent); line-height: 1;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.goal-card p { font-size: .9rem; color: var(--fg2); margin: 0; }
+
+/* ── 기능 태그 ──────────────────────────────────────── */
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tag {
+  font-size: .82rem; font-weight: 500;
+  background: var(--accent-s); color: var(--accent);
+  padding: 4px 12px; border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ── 데이터 흐름 SVG 래퍼 ───────────────────────────── */
+.flow-fig {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 24px 0;
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.flow-fig svg { max-width: 100%; height: auto; }
+
+/* ── 제품 테이블 ─────────────────────────────────────── */
+.table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: .88rem; min-width: 480px;
+}
+th {
+  background: var(--fg); color: #fff;
+  padding: 11px 16px; text-align: left; font-weight: 700;
+  font-size: .82rem;
+}
+td { padding: 11px 16px; border-bottom: 1px solid var(--border); color: var(--fg2); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
+.badge {
+  font-size: .75rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 6px; display: inline-block;
+}
+.badge-ok     { background: var(--ok-s);     color: var(--ok); }
+.badge-blue   { background: var(--accent-s); color: var(--accent); }
+.badge-muted  { background: var(--border);   color: var(--fg3); }
+
+/* ── 혜택 카드 ──────────────────────────────────────── */
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+.benefit-card {
+  background: var(--ok-s);
+  border: 1px solid color-mix(in srgb, var(--ok) 20%, transparent);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.benefit-card .icon-label {
+  font-size: 1.3rem; margin-bottom: 8px;
+}
+.benefit-card h3 { font-size: .92rem; font-weight: 700; margin: 0 0 6px; color: var(--ok); }
+.benefit-card p  { font-size: .82rem; color: var(--fg2); margin: 0; }
+
+/* ── 위험 섹션 ──────────────────────────────────────── */
+.risk-header {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+}
+.risk-badge {
+  font-size: .75rem; font-weight: 900; letter-spacing: .08em;
+  background: var(--danger); color: #fff;
+  padding: 4px 12px; border-radius: 20px; white-space: nowrap;
+}
+.risk-header h2 { margin: 0; }
+.risk-box {
+  background: var(--danger-s);
+  border: 1px solid color-mix(in srgb, var(--danger) 20%, transparent);
+  border-left: 4px solid var(--danger);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  font-size: .9rem; color: var(--fg);
+}
+.warn-box {
+  background: var(--warn-s);
+  border: 1px solid color-mix(in srgb, var(--warn) 20%, transparent);
+  border-left: 4px solid var(--warn);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  font-size: .9rem; color: var(--fg);
+}
+.info-box {
+  background: var(--accent-s);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  font-size: .9rem; color: var(--fg);
+}
+.risk-cols { display: flex; gap: 20px; flex-wrap: wrap; }
+.risk-cols > div { flex: 1; min-width: 200px; min-width: 0; }
+
+/* ── 목록 ───────────────────────────────────────────── */
+ul.icon-list { list-style: none; padding: 0; margin: 0 0 14px; }
+ul.icon-list li {
+  padding: 7px 0 7px 32px; position: relative;
+  font-size: .9rem; color: var(--fg2); border-bottom: 1px solid var(--border);
+}
+ul.icon-list li:last-child { border-bottom: none; }
+ul.icon-list li::before {
+  content: attr(data-icon);
+  position: absolute; left: 0; top: 7px;
+}
+
+/* ── 비판적 보기 ─────────────────────────────────────── */
+.critical-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.critical-card {
+  border-radius: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+}
+.critical-card.c-ok     { background: var(--ok-s); border-color: color-mix(in srgb, var(--ok)     20%, transparent); }
+.critical-card.c-warn   { background: var(--warn-s); border-color: color-mix(in srgb, var(--warn)   20%, transparent); }
+.critical-card.c-blue   { background: var(--accent-s); border-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+.critical-card.c-muted  { background: var(--surface); }
+.critical-card h3 { font-size: .9rem; font-weight: 700; margin: 0 0 10px; }
+.critical-card ul { margin: 0; padding-left: 18px; font-size: .82rem; color: var(--fg2); }
+.critical-card li { padding: 4px 0; }
+.c-ok   h3 { color: var(--ok); }
+.c-warn h3 { color: var(--warn); }
+.c-blue h3 { color: var(--accent); }
+
+/* ── 토론 상황 ──────────────────────────────────────── */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.scenario-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.sc-label {
+  font-size: .75rem; font-weight: 900; letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+.sc-q { font-size: .88rem; color: var(--fg2); margin: 0 0 12px; }
+.sc-answer {
+  font-size: .82rem; padding: 10px 12px;
+  background: var(--accent-s);
+  color: var(--accent);
+  border-radius: 8px; font-weight: 500;
+}
+.sc-label.sl-ok     { color: var(--ok); }
+.sc-label.sl-blue   { color: var(--accent); }
+.sc-label.sl-danger { color: var(--danger); }
+.sc-label.sl-warn   { color: var(--warn); }
+
+/* ── 체크리스트 ─────────────────────────────────────── */
+.checklist-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 600px) { .checklist-cols { grid-template-columns: 1fr; } }
+.checklist-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.checklist-block h3 {
+  font-size: .88rem; font-weight: 700;
+  margin: 0 0 14px; color: var(--fg);
+  display: flex; align-items: center; gap: 8px;
+}
+.checklist-block ul { list-style: none; padding: 0; margin: 0; }
+.checklist-block li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: .85rem; color: var(--fg2);
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+}
+.checklist-block li:last-child { border-bottom: none; }
+.check-box {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 2px solid var(--border);
+  flex-shrink: 0; margin-top: 2px;
+  background: var(--surface);
+}
+
+/* ── 이해 확인 ──────────────────────────────────────── */
+.review-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 600px) { .review-cards { grid-template-columns: 1fr; } }
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.review-q {
+  font-size: .9rem; font-weight: 700; margin: 0 0 14px; color: var(--fg);
+}
+.review-a {
+  font-size: .85rem; color: var(--accent);
+  background: var(--accent-s);
+  border-radius: 8px; padding: 12px 14px;
+  line-height: 1.6; margin: 0;
+}
+
+/* ── 마무리 배너 ─────────────────────────────────────── */
+.close-banner {
+  background: var(--fg);
+  color: #e2e8f0;
+  border-radius: 16px;
+  padding: 36px 40px;
+  text-align: center;
+  margin-top: 40px;
+}
+.close-banner h2 { color: #fff; font-size: 1.3rem; margin: 0 0 20px; }
+.close-three {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: center; margin-top: 16px;
+}
+.close-pill {
+  background: #2563eb;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: .9rem;
+}
+.close-note { font-size: .82rem; color: #64748b; margin: 16px 0 0; }
+
+/* ── 국가 대응 카드 ─────────────────────────────────── */
+.response-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.response-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: .84rem;
+}
+.response-card strong { color: var(--accent); font-weight: 700; display: block; margin-bottom: 4px; }
+.response-card p { color: var(--fg2); margin: 0; line-height: 1.5; }
+
+/* ── 반응형 ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .risk-cols { flex-direction: column; }
+  .close-banner { padding: 24px 20px; }
+}
+
+/* ── 인쇄용 구분선 ──────────────────────────────────── */
+hr.section-rule {
+  border: none; border-top: 1px solid var(--border);
+  margin: 48px 0;
+}
+
+/* ── 접근성 ─────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<!-- ═══════════════════════════════════════════════════════
+     헤더
+═══════════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="inner">
+    <p class="header-eyebrow">디지털 리터러시 강의 자료 · 2026년 11월 17일</p>
+    <h1>AI 안경,<br>편리함과 위험 사이</h1>
+    <p class="header-sub">내가 편리하게 쓰는 AI 안경이 주변 사람에게는 어떤 영향을 줄까?</p>
+    <div class="header-meta">
+      <span>🎯 강의 대상: 일반 성인·디지털 초보 학습자</span>
+      <span>⏱ 강의 시간: 50분</span>
+      <span>📋 형태: 설명·사례 토론·개인 점검</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════
+     본문
+═══════════════════════════════════════════════════════ -->
+<main class="page-wrap">
+
+  <!-- 목차 -->
+  <nav class="toc" aria-label="목차">
+    <h2>📌 목차</h2>
+    <ol>
+      <li><a href="#goals">강의 목표</a></li>
+      <li><a href="#what-is">AI 안경이란?</a></li>
+      <li><a href="#products">주요 제품 현황</a></li>
+      <li><a href="#benefits">기대되는 도움</a></li>
+      <li><a href="#risks">주요 위험 5가지</a>
+        — ① 촬영 사실 모름 &nbsp;② 정보 흐름 &nbsp;③ 부정행위 &nbsp;④ 얼굴 식별 &nbsp;⑤ AI 맹신
+      </li>
+      <li><a href="#response">현재 대응 현황</a></li>
+      <li><a href="#critical">비판적으로 보기</a></li>
+      <li><a href="#activity">상황별 판단 활동</a></li>
+      <li><a href="#checklist">안전한 사용 체크리스트</a></li>
+      <li><a href="#review">이해 확인 및 마무리</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. 강의 목표 -->
+  <section id="goals">
+    <p class="section-eyebrow">1</p>
+    <h2 class="section-title">강의 목표</h2>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <div class="goal-num">01</div>
+        <p>AI 안경의 <strong>기본 기능과 데이터 처리 흐름</strong>을 설명할 수 있다</p>
+      </div>
+      <div class="goal-card">
+        <div class="goal-num">02</div>
+        <p>사생활 침해·정보 유출·부정행위 등 <strong>주요 위험을 구분</strong>할 수 있다</p>
+      </div>
+      <div class="goal-card">
+        <div class="goal-num">03</div>
+        <p><strong>확인된 사실</strong>과 의혹·가능성·과장을 <strong>구별</strong>할 수 있다</p>
+      </div>
+      <div class="goal-card">
+        <div class="goal-num">04</div>
+        <p>AI 안경을 사용할 때 지켜야 할 <strong>기본 원칙</strong>을 말할 수 있다</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- 2. AI 안경이란? -->
+  <section id="what-is">
+    <p class="section-eyebrow">2</p>
+    <h2 class="section-title">AI 안경이란 무엇인가?</h2>
+    <p>카메라와 마이크가 달린 안경으로, 착용자가 보고 듣는 정보를 바탕으로 AI가 질문에 답하거나 안내를 제공하는 웨어러블 기기입니다. 제품에 따라 스마트폰·인터넷 서비스와 연결됩니다.</p>
+
+    <!-- 데이터 흐름 그림 -->
+    <figure class="flow-fig" aria-label="AI 안경 데이터 흐름 도식">
+      <svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg" width="760" height="160" role="img" aria-label="AI 안경에서 스마트폰 앱, 온라인 AI 서비스로 데이터가 이동하는 흐름">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M1,1 L7,4 L1,7 Z" fill="#2563eb"/>
+          </marker>
+        </defs>
+        <!-- 박스 1: AI 안경 -->
+        <rect x="20" y="40" width="150" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <!-- 안경 아이콘 SVG -->
+        <text x="95" y="68" text-anchor="middle" font-size="22">🕶</text>
+        <text x="95" y="88" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="13" font-weight="700" fill="#1a2744">AI 안경</text>
+        <text x="95" y="106" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="11" fill="#4b5563">카메라·마이크</text>
+
+        <!-- 화살표 1 -->
+        <line x1="170" y1="80" x2="225" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="197" y="72" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="10" fill="#2563eb">영상·음성</text>
+
+        <!-- 박스 2: 스마트폰 앱 -->
+        <rect x="225" y="40" width="150" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="300" y="68" text-anchor="middle" font-size="22">📱</text>
+        <text x="300" y="88" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="13" font-weight="700" fill="#1a2744">스마트폰 앱</text>
+        <text x="300" y="106" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="11" fill="#4b5563">전송·처리</text>
+
+        <!-- 화살표 2 -->
+        <line x1="375" y1="80" x2="430" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="402" y="72" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="10" fill="#2563eb">인터넷</text>
+
+        <!-- 박스 3: AI 서비스 -->
+        <rect x="430" y="40" width="150" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="505" y="68" text-anchor="middle" font-size="22">☁️</text>
+        <text x="505" y="88" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="13" font-weight="700" fill="#1a2744">온라인 AI 서비스</text>
+        <text x="505" y="106" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="11" fill="#4b5563">저장·분석·학습</text>
+
+        <!-- 화살표 3 (점선, 불확실) -->
+        <line x1="580" y1="80" x2="635" y2="80" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr)"/>
+        <text x="607" y="72" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="10" fill="#dc2626">?</text>
+
+        <!-- 박스 4: 결과 불명 -->
+        <rect x="635" y="40" width="110" height="80" rx="12" fill="#fff1f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="690" y="68" text-anchor="middle" font-size="22">❓</text>
+        <text x="690" y="88" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="#dc2626">어디에?</text>
+        <text x="690" y="106" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="11" fill="#dc2626">확인 필요</text>
+      </svg>
+      <p style="font-size:.78rem;color:var(--fg3);margin-top:8px;text-align:center;">▲ AI 안경에서 발생하는 데이터 흐름. 마지막 단계(저장·공유·삭제)는 서비스별로 다릅니다.</p>
+    </figure>
+
+    <h3 class="sub-title">가능한 기능</h3>
+    <div class="tag-row">
+      <span class="tag">📷 사진·영상 촬영</span>
+      <span class="tag">🎙 음성 녹음</span>
+      <span class="tag">📞 전화·메시지</span>
+      <span class="tag">🌐 외국어 번역</span>
+      <span class="tag">🗺 길 안내</span>
+      <span class="tag">♿ 시각·청각 보조</span>
+      <span class="tag">🤖 AI 질문·답변</span>
+    </div>
+
+    <div class="info-box" style="margin-top:20px;">
+      <strong>개인정보보호위원회:</strong> 스마트 글래스는 카메라·마이크·센서로 정보를 수집하고, 생성형 AI와 연동될 수 있는 기기입니다. 영상·음성이 기기뿐 아니라 앱, 클라우드, AI 서비스 등으로 처리될 수 있어 서비스별 확인이 필요합니다.
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- 3. 주요 제품 현황 -->
+  <section id="products">
+    <p class="section-eyebrow">3</p>
+    <h2 class="section-title">주요 제품 현황 <small style="font-size:.6em;font-weight:400;color:var(--fg3);">(2026년 11월 기준)</small></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>제조사</th>
+            <th>제품</th>
+            <th>특징</th>
+            <th>국내</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>메타 × 레이밴</strong></td>
+            <td>Ray-Ban Meta</td>
+            <td>카메라·마이크·스피커, 디스플레이 없음, 메타 AI 연동</td>
+            <td><span class="badge badge-ok">출시 완료</span></td>
+          </tr>
+          <tr>
+            <td><strong>삼성 × 구글</strong></td>
+            <td>갤럭시 AI 글라스</td>
+            <td>젠틀몬스터·워비파커 디자인, 구글 제미나이, Android XR</td>
+            <td><span class="badge badge-blue">2026.12.10</span></td>
+          </tr>
+          <tr>
+            <td><strong>TCL 등</strong></td>
+            <td>다수 모델</td>
+            <td>CES 2026 공개, 저가형 시장</td>
+            <td><span class="badge badge-muted">해외 출시 중</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box" style="margin-top:16px;">
+      📈 2026년 글로벌 AI 스마트 안경 출하량 <strong>전년 대비 85% 증가, 1,500만 대 돌파</strong> 전망
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- 4. 기대되는 도움 -->
+  <section id="benefits">
+    <p class="section-eyebrow">4</p>
+    <h2 class="section-title">기대되는 도움</h2>
+    <p>AI 안경은 위험만 있는 기술이 아닙니다. 중요한 것은 기술을 무조건 금지하는 것이 아니라 <strong>누구에게 어떤 도움이 되고, 어떤 피해를 만들 수 있는지</strong> 살펴보는 것입니다.</p>
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="icon-label">🙌</div>
+        <h3>핸즈프리 조작</h3>
+        <p>두 손을 써야 하는 작업 중에도 음성으로 AI를 조작하고 정보를 얻을 수 있습니다.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon-label">♿</div>
+        <h3>접근성 보조</h3>
+        <p>시각장애인에게 주변 상황을 음성으로 안내하거나 청각장애인의 소통을 돕습니다.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon-label">🌐</div>
+        <h3>언어·정보 지원</h3>
+        <p>외국어 번역, 주변 사물 설명, 길 안내 등 현장에서 필요한 정보를 즉시 제공합니다.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon-label">🏭</div>
+        <h3>현장 업무 보조</h3>
+        <p>의료·산업 현장에서의 핸즈프리 기록, 절차 안내, 원격 지원에 활용됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- 5. 위험 -->
+  <section id="risks">
+    <p class="section-eyebrow">5</p>
+    <h2 class="section-title">주요 위험 5가지</h2>
+
+    <!-- 위험 ① -->
+    <div style="margin-bottom:40px;">
+      <div class="risk-header">
+        <span class="risk-badge">위험 ①</span>
+        <h2 class="section-title" style="font-size:1.3rem;margin:0;">주변 사람은 촬영 사실을 모를 수 있다</h2>
+      </div>
+
+      <!-- 비교 그림 -->
+      <figure class="flow-fig" aria-label="스마트폰 촬영과 AI 안경 촬영 비교">
+        <svg viewBox="0 0 620 140" xmlns="http://www.w3.org/2000/svg" width="620" height="140" role="img" aria-label="스마트폰은 꺼내는 동작이 보이지만 AI 안경은 착용 상태로 촬영해 알아차리기 어려움을 보여주는 비교 그림">
+          <!-- 왼쪽: 스마트폰 -->
+          <rect x="20" y="20" width="260" height="100" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="150" y="52" text-anchor="middle" font-size="26">📱</text>
+          <text x="150" y="80" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="13" font-weight="700" fill="#15803d">스마트폰 촬영</text>
+          <text x="150" y="100" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="11" fill="#16a34a">꺼내는 동작 → 눈에 띔 ✓</text>
+          <!-- 오른쪽: AI 안경 -->
+          <rect x="340" y="20" width="260" height="100" rx="12" fill="#fff1f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="470" y="52" text-anchor="middle" font-size="26">🕶</text>
+          <text x="470" y="80" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="13" font-weight="700" fill="#b91c1c">AI 안경 촬영</text>
+          <text x="470" y="100" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="11" fill="#dc2626">그냥 쓰고 있으면 됨 → 모름 ✗</text>
+        </svg>
+        <p style="font-size:.78rem;color:var(--fg3);margin-top:8px;text-align:center;">▲ 스마트폰은 꺼내는 동작으로 촬영을 알아차릴 수 있지만, AI 안경은 착용 상태로 촬영이 가능합니다.</p>
+      </figure>
+
+      <div class="risk-cols">
+        <div>
+          <ul class="icon-list">
+            <li data-icon="⚠">평범한 안경처럼 보일 수 있음</li>
+            <li data-icon="⚠">손을 들지 않고 촬영 가능</li>
+            <li data-icon="⚠">표시등을 주변 사람이 놓칠 수 있음</li>
+            <li data-icon="⚠">표시등을 가려도 촬영 계속 가능 (일부 제품)</li>
+            <li data-icon="⚠">주변 사람의 얼굴·음성이 담길 수 있음</li>
+          </ul>
+        </div>
+        <div>
+          <div class="risk-box">
+            <strong>🇰🇷 국내 사례</strong><br>
+            메타 AI 안경으로 데이트 상대를 <strong>동의 없이 촬영해 SNS에 올린 사건</strong> 수사 중 (서울 강서경찰서, 2026)
+          </div>
+          <div class="info-box">
+            <strong>개인정보보호위원회 권고</strong><br>
+            촬영·녹음 사실을 주변에 알리고, 상대가 거부하면 중단하세요. 화장실·탈의실·법원·시험장에서는 사용을 자제하세요.
+          </div>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-top:4px;">
+        ⚠ <strong>표시등의 한계:</strong> 법제연구원은 "표시등 의무화만으로는 피촬영자의 동의까지 보장하지 못한다"고 지적합니다. 장소·상황·촬영 대상·공개 여부에 따라 적용되는 규칙이 다를 수 있습니다.
+      </div>
+    </div>
+
+    <!-- 위험 ② -->
+    <div style="margin-bottom:40px;">
+      <div class="risk-header">
+        <span class="risk-badge">위험 ②</span>
+        <h2 class="section-title" style="font-size:1.3rem;margin:0;">촬영한 정보는 어디로 갈까?</h2>
+      </div>
+      <div class="risk-cols">
+        <div>
+          <h3 class="sub-title">확인해야 할 사항</h3>
+          <ul class="icon-list">
+            <li data-icon="🔍">제품·앱의 개인정보 설정</li>
+            <li data-icon="🔍">AI 기능 사용 시 데이터 처리 안내</li>
+            <li data-icon="🔍">저장·삭제 방법과 보관 기간</li>
+            <li data-icon="🔍">불필요한 마이크·카메라·앱 권한</li>
+          </ul>
+        </div>
+        <div>
+          <div class="risk-box">
+            <strong>Meta 외주 검토 논란 (2026)</strong><br>
+            외주 계약직 직원이 AI 안경으로 찍힌 민감한 영상을 검토했다는 보도와 소송이 있었습니다.<br>
+            <span style="font-size:.8rem;color:var(--fg3);">※ 소송 주장과 회사 설명을 구별해야 하며, 모든 영상이 외주에 전달된다고 일반화할 수 없습니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 위험 ③ -->
+    <div style="margin-bottom:40px;">
+      <div class="risk-header">
+        <span class="risk-badge">위험 ③</span>
+        <h2 class="section-title" style="font-size:1.3rem;margin:0;">부정행위와 정보 유출</h2>
+      </div>
+      <div class="risk-cols">
+        <div>
+          <ul class="icon-list">
+            <li data-icon="⚠">시험 문제 촬영과 답안 확인</li>
+            <li data-icon="⚠">회사·기관의 민감 자료 촬영</li>
+            <li data-icon="⚠">면접·회의에서 동의 없는 기록</li>
+            <li data-icon="⚠">카메라를 꺼도 오디오로 정보 유출 가능</li>
+          </ul>
+          <div class="warn-box" style="margin-top:8px;">
+            실시간 번역 기능만 써도 대화 내용이 제3자 서버로 전송될 수 있습니다.
+          </div>
+        </div>
+        <div>
+          <!-- 적발 현황 그림 -->
+          <figure class="flow-fig" aria-label="시험 부정행위 적발 현황">
+            <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" width="280" height="160" role="img" aria-label="2026년 시험 부정행위 적발 건수: 중고교 내신 4건, 국가자격시험 12건">
+              <text x="140" y="22" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="#1a2744">🇰🇷 시험 부정행위 적발 현황</text>
+              <!-- 막대 1 -->
+              <rect x="40" y="60" width="80" height="40" rx="6" fill="#fbbf24"/>
+              <text x="80" y="85" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="20" font-weight="900" fill="#fff">4</text>
+              <text x="80" y="118" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="10" fill="#4b5563">중·고교 내신</text>
+              <text x="80" y="132" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="9" fill="#9ca3af">(교육부 전수조사)</text>
+              <!-- 막대 2 -->
+              <rect x="160" y="30" width="80" height="70" rx="6" fill="#dc2626"/>
+              <text x="200" y="72" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="26" font-weight="900" fill="#fff">12</text>
+              <text x="200" y="118" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="10" fill="#4b5563">국가자격시험</text>
+              <text x="200" y="132" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="9" fill="#9ca3af">(산인공, 2026.11.16)</text>
+            </svg>
+          </figure>
+          <p style="font-size:.78rem;color:var(--fg3);text-align:center;margin:0;">⚠ 외형이 일반 안경과 구별 불가능해 감독관 적발이 매우 어렵습니다.</p>
+        </div>
+      </div>
+      <div class="risk-box" style="margin-top:8px;">
+        <strong>주의:</strong> 세무사 시험 관련 사건은 초소형 카메라·스마트폰·생성형 AI를 이용한 사건으로, 스마트 안경 사용 사례와 혼동하지 않아야 합니다.
+      </div>
+    </div>
+
+    <!-- 위험 ④ -->
+    <div style="margin-bottom:40px;">
+      <div class="risk-header">
+        <span class="risk-badge">위험 ④</span>
+        <h2 class="section-title" style="font-size:1.3rem;margin:0;">얼굴 식별과 표적 범죄 가능성</h2>
+      </div>
+      <div class="risk-cols">
+        <div>
+          <div class="risk-box">
+            <strong>Meta NameTag 논란 (2026)</strong><br>
+            카메라로 타인 얼굴 인식 → 이름·SNS·개인정보를 실시간 조회하는 "NameTag" 기능 도입 시도 보도 (NYT). EPIC이 FTC에 차단 요청 후 Meta가 앱에서 코드 삭제.
+          </div>
+          <div class="warn-box">
+            <strong>하버드 학생 시연 (2025):</strong> 스마트 안경 + 얼굴 검색 도구를 조합해 낯선 사람의 신원을 추정하는 시연. <strong>안경의 기본 탑재 기능이 아닌</strong> 별도 소프트웨어 결합 사례입니다.
+          </div>
+        </div>
+        <div>
+          <div class="info-box">
+            <strong>정확한 구분이 중요합니다</strong>
+            <ul class="icon-list" style="margin-top:10px;">
+              <li data-icon="→">얼굴인식은 현재 <strong>기본 탑재 기능이 아님</strong></li>
+              <li data-icon="→">표적 보이스피싱 등 <strong>우려할 만한 시나리오</strong></li>
+              <li data-icon="→">일반적으로 이미 벌어지는 수법이라고 <strong>단정 불가</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 위험 ⑤ -->
+    <div>
+      <div class="risk-header">
+        <span class="risk-badge">위험 ⑤</span>
+        <h2 class="section-title" style="font-size:1.3rem;margin:0;">AI 안내를 무조건 믿지 않기</h2>
+      </div>
+      <div class="risk-cols">
+        <div>
+          <ul class="icon-list">
+            <li data-icon="⚠">물체나 장면을 잘못 알아볼 수 있음</li>
+            <li data-icon="⚠">번역·길 안내가 부정확할 수 있음</li>
+            <li data-icon="⚠">안전 관련 상황은 직접 확인 필수</li>
+          </ul>
+        </div>
+        <div>
+          <div class="warn-box">
+            <strong>생활 예시:</strong> AI가 "이쪽으로 건너가세요"라고 하더라도, <strong>신호등·차량·표지판을 직접 확인</strong>한 뒤 움직입니다. AI 안경의 안내는 보조 수단입니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- 6. 현재 대응 현황 -->
+  <section id="response">
+    <p class="section-eyebrow">6</p>
+    <h2 class="section-title">현재 대응 현황</h2>
+
+    <h3 class="sub-title">각국·기관 규제 동향</h3>
+    <div class="response-grid">
+      <div class="response-card">
+        <strong>🇰🇷 한국</strong>
+        <p>법제연구원, 촬영 표시장치 의무화 법제 개선안 제출. 개인정보보호위원회 위험 분석 보고서 공개 (2026.11)</p>
+      </div>
+      <div class="response-card">
+        <strong>🇳🇴 노르웨이</strong>
+        <p>공원·학교 등 공공장소 AI 안경 임시 금지 추진 (2026년 10월)</p>
+      </div>
+      <div class="response-card">
+        <strong>🇺🇸 미국</strong>
+        <p>상원의원들이 Meta에 "피촬영자 동의 방안" 공식 질의. EPIC이 FTC에 얼굴인식 차단 촉구</p>
+      </div>
+      <div class="response-card">
+        <strong>🇪🇺 EU</strong>
+        <p>AI 법(AI Act) 적용 범위에 웨어러블 AI 포함 논의 진행 중</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title" style="margin-top:24px;">제조사 대응</h3>
+    <ul class="icon-list">
+      <li data-icon="✓">삼성: LED 차단 시 카메라 작동 중지 기능 적용 예정</li>
+      <li data-icon="✓">삼성: 만 18세 이상만 사용하도록 제한 계획</li>
+      <li data-icon="✓">젠틀몬스터: 얼굴 자동 비식별 처리 기능 설명</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>전문가 지적:</strong> "표시등만으로는 한계가 있고, 수집 데이터의 <strong>전송·보관·삭제 기준</strong>을 법으로 명확히 해야 한다"고 지적합니다.
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- 7. 비판적으로 보기 -->
+  <section id="critical">
+    <p class="section-eyebrow">7</p>
+    <h2 class="section-title">정보를 비판적으로 보기</h2>
+    <p>영상이나 기사는 실제 사례와 위험을 소개하지만, 강한 표현과 확인된 사실이 함께 나옵니다. 주장마다 근거와 시점을 확인해야 합니다.</p>
+    <div class="critical-grid">
+      <div class="critical-card c-ok">
+        <h3>✅ 확인된 사실</h3>
+        <ul>
+          <li>삼성 예약 판매·출시 일정</li>
+          <li>중·고교 내신평가 4건 (교육부)</li>
+          <li>국가자격시험 12건 (2026.11.16 기준)</li>
+          <li>뉴욕주 법원 AI 안경 반입 제한</li>
+        </ul>
+      </div>
+      <div class="critical-card c-warn">
+        <h3>⚠ 의혹·소송·조사 중</h3>
+        <ul>
+          <li>Meta 외주 직원 영상 열람 관련 주장</li>
+          <li>세무사 시험 초기 의혹과 조사 결과</li>
+        </ul>
+      </div>
+      <div class="critical-card c-blue">
+        <h3>💡 가능성 시나리오</h3>
+        <ul>
+          <li>얼굴 정보를 범죄에 활용 가능성</li>
+          <li>표적 보이스피싱 우려</li>
+        </ul>
+      </div>
+      <div class="critical-card c-muted">
+        <h3>🔎 추가 확인 필요</h3>
+        <ul>
+          <li>채용 설문 81%·92% 수치</li>
+          <li>Meta 시장 점유율 80% 이상</li>
+          <li>일부 해외 제품 출시 세부 주장</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:16px;">
+      사례를 말할 때는 <strong>"확인됐다" / "보도됐다" / "소송에서 주장됐다" / "가능성이 우려된다"</strong>를 정확히 구분합시다.
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- 8. 상황별 판단 활동 -->
+  <section id="activity">
+    <p class="section-eyebrow">8</p>
+    <h2 class="section-title">상황별 판단 활동</h2>
+    <p>각 상황에 대해 토론해 보세요. <strong>"사용해도 될까요? 무엇을 먼저 확인해야 할까요?"</strong></p>
+    <div class="scenario-grid">
+      <div class="scenario-card">
+        <div class="sc-label sl-blue">상황 A</div>
+        <p class="sc-q">친구와 카페에서 대화 중, AI 안경으로 대화를 녹음해 요약하려 합니다.</p>
+        <div class="sc-answer">상대에게 알리고 동의를 구하는 것이 바람직합니다.</div>
+      </div>
+      <div class="scenario-card">
+        <div class="sc-label sl-ok">상황 B</div>
+        <p class="sc-q">시각장애인이 길을 걸으며 주변 상황을 음성으로 안내받으려 합니다.</p>
+        <div class="sc-answer" style="background:var(--ok-s);color:var(--ok);">보조기기의 이점을 고려하되 장소 규칙과 주변인의 정보도 살핍니다.</div>
+      </div>
+      <div class="scenario-card">
+        <div class="sc-label sl-danger">상황 C</div>
+        <p class="sc-q">시험 중 안경으로 문제를 촬영해 AI에게 답을 물어봅니다.</p>
+        <div class="sc-answer" style="background:var(--danger-s);color:var(--danger);">시험 규정 위반. 사용하지 않습니다.</div>
+      </div>
+      <div class="scenario-card">
+        <div class="sc-label sl-danger">상황 D</div>
+        <p class="sc-q">화장실이나 탈의실에서 카메라가 달린 안경을 착용하고 있습니다.</p>
+        <div class="sc-answer" style="background:var(--danger-s);color:var(--danger);">사용을 피하고 기기를 벗어두는 것이 안전합니다.</div>
+      </div>
+      <div class="scenario-card">
+        <div class="sc-label sl-warn">상황 E</div>
+        <p class="sc-q">처음 만난 사람이 내 이름과 자녀 직장을 알고 있다며 급하게 돈을 요구합니다.</p>
+        <div class="sc-answer" style="background:var(--warn-s);color:var(--warn);">바로 송금하지 말고 전화를 끊은 뒤, 내가 아는 번호로 직접 확인합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- 9. 안전한 사용 체크리스트 -->
+  <section id="checklist">
+    <p class="section-eyebrow">9</p>
+    <h2 class="section-title">안전한 사용 체크리스트</h2>
+    <div class="checklist-cols">
+      <div class="checklist-block">
+        <h3>📋 사용할 때</h3>
+        <ul>
+          <li><span class="check-box"></span>촬영·녹음 사실을 주변에 알렸는가?</li>
+          <li><span class="check-box"></span>상대가 거부하면 바로 중단할 수 있는가?</li>
+          <li><span class="check-box"></span>이 장소에서 촬영·녹음이 허용되는가?</li>
+          <li><span class="check-box"></span>영상·음성이 어디로 전송되는지 확인했는가?</li>
+          <li><span class="check-box"></span>불필요한 기능과 앱 권한을 껐는가?</li>
+          <li><span class="check-box"></span>AI 안내를 중요한 결정에 그대로 믿지 않는가?</li>
+        </ul>
+      </div>
+      <div class="checklist-block">
+        <h3>🛒 구매 전</h3>
+        <ul>
+          <li><span class="check-box"></span>표시등이 주변 사람에게 잘 보이는가?</li>
+          <li><span class="check-box"></span>표시등을 가리면 카메라가 멈추는가?</li>
+          <li><span class="check-box"></span>AI 기능 사용 시 데이터가 온라인으로 전송되는가?</li>
+          <li><span class="check-box"></span>영상·음성이 저장·제품 개선에 활용되는가?</li>
+          <li><span class="check-box"></span>녹화물과 계정 데이터를 쉽게 삭제할 수 있는가?</li>
+        </ul>
+      </div>
+      <div class="checklist-block">
+        <h3>🔒 개인정보 보호 습관</h3>
+        <ul>
+          <li><span class="check-box"></span>은행 앱 비밀번호·보안카드 입력 시 화면을 가린다</li>
+          <li><span class="check-box"></span>얼굴 사진과 가족 정보가 함께 보이는 게시물 공개 범위를 확인한다</li>
+          <li><span class="check-box"></span>급하게 돈 요구 시 전화 끊고 내가 아는 번호로 확인한다</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- 10. 이해 확인 -->
+  <section id="review">
+    <p class="section-eyebrow">10</p>
+    <h2 class="section-title">이해 확인 질문</h2>
+    <div class="review-cards">
+      <div class="review-card">
+        <p class="review-q">Q1. AI 안경이 주변 사람에게 불안을 줄 수 있는 이유는 무엇인가요?</p>
+        <p class="review-a">촬영 사실을 알아차리기 어렵고, 주변 사람의 얼굴·음성이 동의 없이 기록되거나 외부 서비스로 전달될 수 있기 때문입니다.</p>
+      </div>
+      <div class="review-card">
+        <p class="review-q">Q2. AI 안경으로 촬영·녹음할 때 지켜야 할 기본 원칙은 무엇인가요?</p>
+        <p class="review-a">촬영 사실을 알리고, 상대가 거부하면 중단하며, 촬영이 제한된 장소에서는 사용하지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 마무리 -->
+  <div class="close-banner">
+    <h2>오늘 기억할 3가지</h2>
+    <div class="close-three">
+      <span class="close-pill">① 촬영 사실을 알리기</span>
+      <span class="close-pill">② 상대가 거부하면 중단하기</span>
+      <span class="close-pill">③ 수집 정보가 어디로 가는지 확인하기</span>
+    </div>
+    <p class="close-note">기술이 편리해질수록 주변 사람의 권리와 개인정보도 함께 생각해야 합니다.</p>
+  </div>
+
+</main>

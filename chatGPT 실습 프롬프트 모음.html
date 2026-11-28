@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시니어를 위한 ChatGPT 실습 프롬프트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --fg: #1A1A1A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --card: #FFFFFF;
+  --shadow: 0 2px 12px rgba(0,0,0,.07);
+
+  --c1: #2563EB; /* 파랑 — 건강 */
+  --c1-bg: #EFF6FF;
+  --c2: #16A34A; /* 초록 — 가족 */
+  --c2-bg: #F0FDF4;
+  --c3: #D97706; /* 황금 — 취미 */
+  --c3-bg: #FFFBEB;
+  --c4: #9333EA; /* 보라 — 생활 */
+  --c4-bg: #FAF5FF;
+  --c5: #0891B2; /* 하늘 — 여행 */
+  --c5-bg: #ECFEFF;
+  --c6: #DC2626; /* 빨강 — 도움 */
+  --c6-bg: #FEF2F2;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.page-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 28px 80px;
+}
+
+/* header */
+.header {
+  text-align: center;
+  margin-bottom: 44px;
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--border);
+}
+.header .label {
+  display: inline-block;
+  background: #EFF6FF;
+  color: #2563EB;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 100px;
+  margin-bottom: 14px;
+}
+.header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.header p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* tip box */
+.tip-box {
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 44px;
+  font-size: 16px;
+}
+.tip-box strong { color: #92400E; }
+.tip-box ul { padding-left: 1.2em; margin-top: 8px; }
+.tip-box li { margin-bottom: 4px; }
+
+/* category section */
+.category { margin-bottom: 48px; }
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.cat-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 15px; color: #fff;
+  flex-shrink: 0;
+}
+.cat-title { font-size: 20px; font-weight: 700; }
+.cat-sub { color: var(--muted); font-size: 14px; }
+
+/* prompt card */
+.prompts { display: flex; flex-direction: column; gap: 14px; }
+.prompt-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.prompt-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.12); }
+.prompt-num {
+  position: absolute;
+  top: 16px; right: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: .6;
+}
+.prompt-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+.prompt-text {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.65;
+  margin-bottom: 8px;
+  color: #1A1A1A;
+  background: #F8FAFC;
+  border-left: 4px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 0 6px 6px 0;
+  white-space: pre-wrap;
+}
+.prompt-hint {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.prompt-hint::before { content: "💡 "; }
+
+/* color variants */
+.c1 .cat-num { background: var(--c1); }
+.c1 .cat-title { color: var(--c1); }
+.c1 .prompt-label { background: var(--c1-bg); color: var(--c1); }
+.c1 .prompt-text { border-left-color: var(--c1); }
+
+.c2 .cat-num { background: var(--c2); }
+.c2 .cat-title { color: var(--c2); }
+.c2 .prompt-label { background: var(--c2-bg); color: var(--c2); }
+.c2 .prompt-text { border-left-color: var(--c2); }
+
+.c3 .cat-num { background: var(--c3); }
+.c3 .cat-title { color: var(--c3); }
+.c3 .prompt-label { background: var(--c3-bg); color: var(--c3); }
+.c3 .prompt-text { border-left-color: var(--c3); }
+
+.c4 .cat-num { background: var(--c4); }
+.c4 .cat-title { color: var(--c4); }
+.c4 .prompt-label { background: var(--c4-bg); color: var(--c4); }
+.c4 .prompt-text { border-left-color: var(--c4); }
+
+.c5 .cat-num { background: var(--c5); }
+.c5 .cat-title { color: var(--c5); }
+.c5 .prompt-label { background: var(--c5-bg); color: var(--c5); }
+.c5 .prompt-text { border-left-color: var(--c5); }
+
+.c6 .cat-num { background: var(--c6); }
+.c6 .cat-title { color: var(--c6); }
+.c6 .prompt-label { background: var(--c6-bg); color: var(--c6); }
+.c6 .prompt-text { border-left-color: var(--c6); }
+
+/* practice note */
+.practice-note {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-top: 48px;
+}
+.practice-note h2 { font-size: 18px; margin-bottom: 14px; }
+.practice-note ol { padding-left: 1.4em; }
+.practice-note li { margin-bottom: 8px; font-size: 16px; }
+
+/* print */
+@media print {
+  body { font-size: 13px; background: #fff; }
+  .page-wrap { padding: 20px; max-width: 100%; }
+  .prompt-card { break-inside: avoid; }
+  .category { break-inside: avoid; }
+  .header h1 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="header">
+    <span class="label">ChatGPT 실습 자료</span>
+    <h1>시니어를 위한 ChatGPT 실습 프롬프트 모음</h1>
+    <p>아래 파란 상자의 문장을 그대로 복사하거나 타이핑해서 ChatGPT에 입력해 보세요.</p>
+  </div>
+
+  <div class="tip-box">
+    <strong>📌 프롬프트를 잘 쓰는 3가지 비법</strong>
+    <ul>
+      <li><strong>구체적으로</strong> — "설명해줘" 보다 "70대 초보자에게 쉽게 설명해줘"가 훨씬 좋습니다.</li>
+      <li><strong>역할을 주세요</strong> — "당신은 친절한 의사입니다"처럼 역할을 먼저 알려주면 더 나은 답변이 나옵니다.</li>
+      <li><strong>다시 물어보세요</strong> — 답변이 마음에 안 들면 "더 쉽게 설명해줘", "짧게 요약해줘" 라고 추가 요청하면 됩니다.</li>
+    </ul>
+  </div>
+
+
+  <!-- 1. 건강 -->
+  <div class="category c1">
+    <div class="cat-header">
+      <div class="cat-num">1</div>
+      <div>
+        <div class="cat-title">건강 &amp; 의료 정보</div>
+        <div class="cat-sub">병원 가기 전 궁금한 것들을 미리 물어보세요 (진단 대신 참고용으로)</div>
+      </div>
+    </div>
+    <div class="prompts">
+
+      <div class="prompt-card">
+        <span class="prompt-num">1-1</span>
+        <span class="prompt-label">약 복용</span>
+        <div class="prompt-text">당뇨약과 혈압약을 함께 먹어도 되나요? 70대 노인에게 주의해야 할 점을 쉽게 설명해 주세요.</div>
+        <p class="prompt-hint">실제 복용 중인 약 이름을 넣으면 더 구체적인 정보를 얻을 수 있어요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">1-2</span>
+        <span class="prompt-label">증상 이해</span>
+        <div class="prompt-text">무릎이 계단을 내려갈 때마다 아픈데, 어떤 질환일 수 있는지 가능성을 알려 주세요. 병원에 가면 어떤 과에 가야 하나요?</div>
+        <p class="prompt-hint">ChatGPT는 의사가 아니에요. 반드시 실제 진료를 받으세요!</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">1-3</span>
+        <span class="prompt-label">건강 식단</span>
+        <div class="prompt-text">고혈압이 있는 70대 남성에게 좋은 1주일 식단을 짜 주세요. 한식 위주로, 짜지 않게 만들어 주세요.</div>
+        <p class="prompt-hint">"짜지 않게", "한식 위주로"처럼 조건을 추가하면 맞춤 답변이 나와요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">1-4</span>
+        <span class="prompt-label">운동 추천</span>
+        <div class="prompt-text">무릎이 좋지 않은 70대 여성이 집에서 할 수 있는 가벼운 운동을 5가지 추천해 주세요. 각각 몇 분씩 하면 좋은지도 알려 주세요.</div>
+        <p class="prompt-hint">조건(나이, 상태, 장소)이 많을수록 맞춤 답변이 나와요.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- 2. 가족·소통 -->
+  <div class="category c2">
+    <div class="cat-header">
+      <div class="cat-num">2</div>
+      <div>
+        <div class="cat-title">가족 &amp; 소통 도우미</div>
+        <div class="cat-sub">편지, 문자, 감사 인사 등 글쓰기를 도와줘요</div>
+      </div>
+    </div>
+    <div class="prompts">
+
+      <div class="prompt-card">
+        <span class="prompt-num">2-1</span>
+        <span class="prompt-label">편지 쓰기</span>
+        <div class="prompt-text">손녀가 대학에 합격했어요. 할머니로서 진심 어린 축하 편지를 써 주세요. 따뜻하고 감동적으로, 200자 정도로요.</div>
+        <p class="prompt-hint">글자 수, 느낌(따뜻하게·유머있게 등)을 함께 적어주면 더 좋아요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">2-2</span>
+        <span class="prompt-label">문자 대신</span>
+        <div class="prompt-text">아들이 오랫동안 연락이 없어서 걱정되는데, 서운하지 않게 연락을 유도하는 카카오톡 메시지를 써 주세요. 너무 길지 않게요.</div>
+        <p class="prompt-hint">상황을 자세히 설명할수록 더 현실적인 문장을 만들어줘요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">2-3</span>
+        <span class="prompt-label">생일 축하</span>
+        <div class="prompt-text">친한 친구의 70번째 생일을 축하하는 짧은 시를 써 주세요. 우정, 건강, 행복을 담아서요.</div>
+        <p class="prompt-hint">"시로 써줘", "노래 가사처럼"도 가능해요!</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">2-4</span>
+        <span class="prompt-label">감사 인사</span>
+        <div class="prompt-text">오랫동안 나를 돌봐준 주치의 선생님께 드릴 감사 카드 문구를 써 주세요. 진심이 담기도록 정중하고 따뜻하게요.</div>
+        <p class="prompt-hint">감사 인사, 사과 편지, 부탁 편지 등 모든 종류의 글쓰기가 가능해요.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- 3. 취미·여가 -->
+  <div class="category c3">
+    <div class="cat-header">
+      <div class="cat-num">3</div>
+      <div>
+        <div class="cat-title">취미 &amp; 여가 활동</div>
+        <div class="cat-sub">요리, 정원, 독서, 노래 등 좋아하는 것에 AI를 활용해요</div>
+      </div>
+    </div>
+    <div class="prompts">
+
+      <div class="prompt-card">
+        <span class="prompt-num">3-1</span>
+        <span class="prompt-label">요리 레시피</span>
+        <div class="prompt-text">냉장고에 두부, 애호박, 된장이 있어요. 혈압에 좋은 국 레시피를 쉽게 알려 주세요. 요리 초보도 따라 할 수 있게요.</div>
+        <p class="prompt-hint">재료를 나열하고 조건만 붙이면 맞춤 레시피가 나와요!</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">3-2</span>
+        <span class="prompt-label">독서 추천</span>
+        <div class="prompt-text">70대 여성이 읽기 좋은 한국 소설을 5권 추천해 주세요. 너무 슬프지 않고, 감동적이면서도 삶의 지혜를 주는 책이면 좋겠어요.</div>
+        <p class="prompt-hint">좋아하는 장르나 싫어하는 내용도 함께 말해주면 더 잘 맞는 추천을 받아요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">3-3</span>
+        <span class="prompt-label">노래 가사</span>
+        <div class="prompt-text">1960년대 한국 가요 중에서 고향, 어머니, 그리움을 주제로 한 노래 10곡을 알려 주세요. 각 노래의 느낌도 한 줄로 설명해 주세요.</div>
+        <p class="prompt-hint">노래방, 경로당 행사 준비에도 활용할 수 있어요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">3-4</span>
+        <span class="prompt-label">정원·화분</span>
+        <div class="prompt-text">베란다에서 키우기 쉬운 허브 식물 5가지를 알려 주세요. 물 주는 주기, 햇빛 필요량, 주의사항도 함께 알려 주세요.</div>
+        <p class="prompt-hint">키우는 환경(실내, 베란다, 햇빛 정도 등)을 알려주면 더 정확해요.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- 4. 생활 정보 -->
+  <div class="category c4">
+    <div class="cat-header">
+      <div class="cat-num">4</div>
+      <div>
+        <div class="cat-title">생활 &amp; 행정 도우미</div>
+        <div class="cat-sub">복지 혜택, 서류 작성, 생활 정보를 쉽게 알아봐요</div>
+      </div>
+    </div>
+    <div class="prompts">
+
+      <div class="prompt-card">
+        <span class="prompt-num">4-1</span>
+        <span class="prompt-label">복지 혜택</span>
+        <div class="prompt-text">만 70세 이상 한국 노인이 받을 수 있는 정부 복지 혜택을 알려 주세요. 기초연금, 의료비 지원, 무료 버스 등 종류별로 정리해 주세요.</div>
+        <p class="prompt-hint">지역을 추가하면(예: 서울, 경기) 더 구체적인 지역 혜택도 알 수 있어요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">4-2</span>
+        <span class="prompt-label">민원 서류</span>
+        <div class="prompt-text">주민등록등본을 인터넷으로 발급받는 방법을 70대 초보자도 이해할 수 있게 단계별로 설명해 주세요. 사진 찍듯이 하나씩 알려 주세요.</div>
+        <p class="prompt-hint">"단계별로", "초보자에게"를 붙이면 훨씬 쉽게 설명해줘요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">4-3</span>
+        <span class="prompt-label">계약·서류</span>
+        <div class="prompt-text">아래 전세 계약서 조항의 뜻을 쉽게 설명해 주세요. 법률 용어 없이, 중학생도 이해할 수 있는 말로요. [여기에 계약서 내용을 붙여넣으세요]</div>
+        <p class="prompt-hint">어려운 계약서, 보험 약관을 붙여넣으면 쉽게 풀어줘요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">4-4</span>
+        <span class="prompt-label">사기 예방</span>
+        <div class="prompt-text">노인을 대상으로 한 최근 보이스피싱 수법과 예방 방법을 알려 주세요. 실제 사례 위주로, 가족에게 알려줄 수 있도록 간단하게 정리해 주세요.</div>
+        <p class="prompt-hint">스미싱, 투자 사기, 전화 사기 등 종류별로 물어볼 수도 있어요.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- 5. 여행 -->
+  <div class="category c5">
+    <div class="cat-header">
+      <div class="cat-num">5</div>
+      <div>
+        <div class="cat-title">여행 계획 도우미</div>
+        <div class="cat-sub">국내외 여행 일정을 ChatGPT와 함께 짜봐요</div>
+      </div>
+    </div>
+    <div class="prompts">
+
+      <div class="prompt-card">
+        <span class="prompt-num">5-1</span>
+        <span class="prompt-label">국내 여행</span>
+        <div class="prompt-text">서울에서 출발하는 2박 3일 경주 여행 일정을 짜 주세요. 70대 부부가 가는 여행이라 무리하지 않게, 유명한 역사 유적지 위주로요. 식당 추천도 해주세요.</div>
+        <p class="prompt-hint">체력 조건, 이동 수단, 예산을 추가하면 더 맞춤 일정이 나와요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">5-2</span>
+        <span class="prompt-label">해외 여행</span>
+        <div class="prompt-text">처음 일본 여행을 가는 70대 부부에게 도쿄 3박 4일 여행 코스를 추천해 주세요. 걷기 많지 않은 코스, 대중교통 이용 방법, 꼭 먹어야 할 음식도 알려 주세요.</div>
+        <p class="prompt-hint">언어 걱정이 있다면 "영어·일어 못해도 되는 곳으로"라고 조건을 추가해요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">5-3</span>
+        <span class="prompt-label">준비 체크리스트</span>
+        <div class="prompt-text">해외여행 처음 가는 70대 노인을 위한 준비 체크리스트를 만들어 주세요. 여권, 환전, 보험, 짐 싸기, 건강 준비 등 항목별로 정리해 주세요.</div>
+        <p class="prompt-hint">체크리스트 형식으로 출력하면 여행 전 활용하기 좋아요.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- 6. AI 대화 활용 -->
+  <div class="category c6">
+    <div class="cat-header">
+      <div class="cat-num">6</div>
+      <div>
+        <div class="cat-title">ChatGPT와 대화하기 (심화)</div>
+        <div class="cat-sub">AI를 더 잘 활용하는 고급 프롬프트 기법을 연습해요</div>
+      </div>
+    </div>
+    <div class="prompts">
+
+      <div class="prompt-card">
+        <span class="prompt-num">6-1</span>
+        <span class="prompt-label">역할 주기</span>
+        <div class="prompt-text">당신은 경험 많은 영양사입니다. 당뇨가 있는 70대 여성 환자에게 하루 식단을 추천해 주세요. 칼로리와 탄수화물 양도 함께 알려 주세요.</div>
+        <p class="prompt-hint">"당신은 ~입니다"로 시작하면 전문가처럼 더 질 높은 답변을 받아요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">6-2</span>
+        <span class="prompt-label">쉽게 바꾸기</span>
+        <div class="prompt-text">아래 뉴스 기사를 초등학생도 이해할 수 있는 말로 다시 써 주세요. 어려운 단어는 쉬운 단어로 바꾸고, 핵심만 3문장으로 요약해 주세요. [뉴스 내용을 붙여넣으세요]</div>
+        <p class="prompt-hint">어려운 기사, 공문서, 약관을 붙여넣으면 쉽게 바꿔줘요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">6-3</span>
+        <span class="prompt-label">다시 물어보기</span>
+        <div class="prompt-text">방금 답변이 너무 길어요. 핵심만 3가지로 정리해서 짧게 다시 알려 주세요.</div>
+        <p class="prompt-hint">이렇게 추가 요청을 하면 더 나은 답변을 계속 얻을 수 있어요!</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">6-4</span>
+        <span class="prompt-label">자기소개서</span>
+        <div class="prompt-text">저는 72세 할머니입니다. 경로당 회장 선거에 나가려고 해요. 저를 소개하는 짧은 연설문을 써 주세요. 친근하고 유머 있게, 1분 분량으로요.</div>
+        <p class="prompt-hint">본인의 경력, 특기, 하고 싶은 말을 추가하면 더 개인적인 연설문이 나와요.</p>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-num">6-5</span>
+        <span class="prompt-label">그냥 대화하기</span>
+        <div class="prompt-text">저는 72살인데 요즘 외로움을 많이 느껴요. 편하게 이야기 나눌 수 있을까요? 친구처럼 대화해 주세요.</div>
+        <p class="prompt-hint">ChatGPT는 판단 없이 경청해 줍니다. 힘들 때 가볍게 대화 나눠 보세요.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- 실습 순서 안내 -->
+  <div class="practice-note">
+    <h2>🎓 수업 실습 순서 (강사용 참고)</h2>
+    <ol>
+      <li><strong>준비</strong> — ChatGPT 계정 로그인 확인, 화면 글자 크기 키우기 (Ctrl + 플러스 키)</li>
+      <li><strong>1단계</strong> — 1-3번 (건강 식단) 프롬프트를 함께 따라 입력해보기</li>
+      <li><strong>2단계</strong> — 2-1번 (편지 쓰기) 프롬프트로 개인 맞춤 실습 — 손녀/손자 이름을 직접 넣어보기</li>
+      <li><strong>3단계</strong> — 자유 실습 — 가장 궁금한 카테고리의 프롬프트 1개 선택해서 직접 입력</li>
+      <li><strong>심화</strong> — 6-2번 (쉽게 바꾸기) 로 뉴스 기사 붙여넣기 실습</li>
+    </ol>
+  </div>
+
+</div>
+</body>
+</html>

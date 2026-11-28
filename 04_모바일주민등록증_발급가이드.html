@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>모바일 주민등록증 발급 가이드</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* Layout: hero + sticky nav + tabbed, deep navy/gold for official ID */
+  :root {
+    --bg: #F3F5FA;
+    --surface: #FFFFFF;
+    --fg: #0F1A30;
+    --fg-sub: #374563;
+    --fg-muted: #7888A8;
+    --accent: #1A3F8F;
+    --accent-light: #E8EEFB;
+    --accent-mid: #2F5AC8;
+    --gold: #B07D1A;
+    --gold-light: #FDF4E0;
+    --ok: #0A7A50;
+    --ok-light: #E0F5EE;
+    --warn: #B84D1A;
+    --warn-light: #FEF0E7;
+    --border: #D8DFF0;
+    --shadow: 0 2px 14px rgba(0,15,60,0.09);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0A1020;
+      --surface: #121C30;
+      --fg: #DDE5F5;
+      --fg-sub: #8AAACE;
+      --fg-muted: #48608A;
+      --accent: #5080E0;
+      --accent-light: #071530;
+      --accent-mid: #4070D0;
+      --gold: #E0A830;
+      --gold-light: #1E1400;
+      --ok: #2DBF8A;
+      --ok-light: #052818;
+      --warn: #F5894A;
+      --warn-light: #1E0E00;
+      --border: #1A2840;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0A1020;
+    --surface: #121C30;
+    --fg: #DDE5F5;
+    --fg-sub: #8AAACE;
+    --fg-muted: #48608A;
+    --accent: #5080E0;
+    --accent-light: #071530;
+    --accent-mid: #4070D0;
+    --gold: #E0A830;
+    --gold-light: #1E1400;
+    --ok: #2DBF8A;
+    --ok-light: #052818;
+    --warn: #F5894A;
+    --warn-light: #1E0E00;
+    --border: #1A2840;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(145deg, #0A1E5C 0%, #1A3F8F 55%, #2A5AD0 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(200,210,255,0.06);
+    pointer-events: none;
+  }
+
+  /* ID card decoration */
+  .hero-card-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(8deg);
+    width: 110px;
+    height: 72px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 10px 10px 8px;
+    gap: 5px;
+    z-index: 1;
+  }
+
+  .deco-line { height: 7px; border-radius: 4px; background: rgba(255,255,255,0.3); }
+  .deco-line.w60 { width: 60%; }
+  .deco-line.w80 { width: 80%; }
+  .deco-line.w40 { width: 40%; }
+  .deco-circle { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.2); align-self: flex-end; margin-top: auto; }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .id-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.72;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.82;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ── Nav ── */
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── Content ── */
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  /* ── Section header ── */
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  /* ── Summary box ── */
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  /* ── Feature grid ── */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  /* ── Method blocks ── */
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  /* ── Alerts ── */
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--ok-light);   color: var(--ok); }
+  .a-warn { background: var(--warn-light);  color: var(--warn); }
+  .a-blue { background: var(--accent-light); color: var(--accent); }
+  .a-gold { background: var(--gold-light);  color: var(--gold); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Divider ── */
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  /* ── Use-case grid ── */
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  /* ── Compare table ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 320px; }
+  thead { background: var(--accent); color: #fff; }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  /* ── FAQ ── */
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Chips ── */
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--ok-light);    color: var(--ok); }
+  .co { background: var(--warn-light);   color: var(--warn); }
+  .cb { background: var(--accent-light); color: var(--accent); }
+  .cd { background: var(--gold-light);   color: var(--gold); }
+
+  /* ── Prep list ── */
+  .prep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .prep-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+
+  .prep-emoji { font-size: 22px; flex-shrink: 0; }
+  .prep-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .prep-item p  { font-size: 13px; color: var(--fg-sub); line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-card-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-card-deco" aria-hidden="true">
+    <div class="deco-line w60"></div>
+    <div class="deco-line w80"></div>
+    <div class="deco-line w40"></div>
+    <div class="deco-circle"></div>
+  </div>
+
+  <div class="hero-top">
+    <div class="id-icon">🪪</div>
+    <div>
+      <div class="hero-label">행정안전부 공식 서비스</div>
+      <div class="hero-appname">모바일 주민등록증</div>
+    </div>
+  </div>
+  <h1>지갑 없이도 나를 증명하는<br>디지털 신분증</h1>
+  <p>실물 주민등록증과 동일한 법적 효력을 가진 모바일 신분증을 발급받아 공공기관·은행·병원에서 사용하는 방법을 안내합니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">🔞 17세 이상</span>
+    <span class="hero-tag">📱 대한민국 모바일 신분증 앱</span>
+    <span class="hero-tag">⚖️ 실물과 동일한 법적 효력</span>
+    <span class="hero-tag">🏛 행정안전부</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">소개</button>
+    <button class="nav-tab" role="tab" data-sec="prepare">사전 준비</button>
+    <button class="nav-tab" role="tab" data-sec="issue">발급 방법</button>
+    <button class="nav-tab" role="tab" data-sec="use">사용처</button>
+    <button class="nav-tab" role="tab" data-sec="compare">실물 비교</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- ① 소개 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">🪪 모바일 주민등록증이란?</div>
+      <div class="sb-row"><span class="sb-label">정식 명칭</span><span class="sb-val">모바일 주민등록증 (모바일 신분증)</span></div>
+      <div class="sb-row"><span class="sb-label">주관 기관</span><span class="sb-val">행정안전부</span></div>
+      <div class="sb-row"><span class="sb-label">발급 앱</span><span class="sb-val">「대한민국 모바일 신분증」(iOS · Android)</span></div>
+      <div class="sb-row"><span class="sb-label">발급 대상</span><span class="sb-val">17세 이상 대한민국 국민 (주민등록증 발급 대상자)</span></div>
+      <div class="sb-row"><span class="sb-label">발급 비용</span><span class="sb-val">주민센터 QR 방식 — 무료<br>IC 주민등록증 태그 방식 — IC카드 발급 시 1만원</span></div>
+      <div class="sb-row"><span class="sb-label">법적 효력</span><span class="sb-val">실물 주민등록증과 동일한 법적 효력</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">★</div><h2>모바일 주민등록증의 장점</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">📱</span>
+        <h3>지갑 없이 사용</h3>
+        <p>스마트폰만 있으면 공공기관·은행·병원에서 신분 확인이 가능합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🔐</span>
+        <h3>높은 보안성</h3>
+        <p>QR코드가 주기적으로 갱신되고 화면 캡처가 차단되어 위조·도용이 불가합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🔒</span>
+        <h3>분실 걱정 없음</h3>
+        <p>스마트폰을 분실해도 앱 잠금과 원격 비활성화로 타인이 사용할 수 없습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">📋</span>
+        <h3>선택적 정보 제공</h3>
+        <p>나이 확인 시 생년월일만 보여주는 등 필요한 정보만 선택 공개합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🏛</span>
+        <h3>공공·금융 모두 사용</h3>
+        <p>주민센터, 은행, 병원, 편의점 성인 인증 등 다양한 곳에서 사용 가능합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🌐</span>
+        <h3>온라인 신분 확인</h3>
+        <p>온라인 본인 확인 서비스에서도 모바일 신분증으로 인증할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div>모바일 주민등록증은 <strong>실물 주민등록증을 대체하는 것이 아닙니다.</strong> 별도로 발급받는 디지털 신분증이며, 실물 카드는 그대로 유지됩니다.</div>
+    </div>
+  </section>
+
+  <!-- ② 사전 준비 -->
+  <section id="prepare" hidden>
+    <div class="sh"><div class="sh-icon">📋</div><h2>발급 전 준비사항</h2></div>
+
+    <div class="prep-list">
+      <div class="prep-item">
+        <span class="prep-emoji">📱</span>
+        <div>
+          <h3>스마트폰 조건 확인</h3>
+          <p>iOS 15 이상 또는 Android 8 이상이 필요합니다. IC 태그 방식은 <strong>NFC 기능</strong>이 탑재된 스마트폰이어야 합니다. 구형 기기나 NFC 미지원 모델은 주민센터 QR 방식을 이용합니다.</p>
+        </div>
+      </div>
+
+      <div class="prep-item">
+        <span class="prep-emoji">📲</span>
+        <div>
+          <h3>「대한민국 모바일 신분증」 앱 설치</h3>
+          <p>App Store(iOS) 또는 Google Play(Android)에서 <strong>「대한민국 모바일 신분증」</strong>을 검색해 설치합니다. 개발자가 <strong>행정안전부</strong>인지 반드시 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="prep-item">
+        <span class="prep-emoji">🪪</span>
+        <div>
+          <h3>기존 주민등록증 지참 (주민센터 방문 시)</h3>
+          <p>주민센터 QR 방식은 본인 확인을 위해 <strong>기존 주민등록증</strong>을 지참해야 합니다. IC 태그 방식은 별도로 IC 주민등록증을 발급받아야 합니다.</p>
+        </div>
+      </div>
+
+      <div class="prep-item">
+        <span class="prep-emoji">📸</span>
+        <div>
+          <h3>IC 주민등록증 발급 준비물 (IC 태그 방식 선택 시)</h3>
+          <p>읍·면·동 주민센터에서 IC 주민등록증을 먼저 발급받아야 합니다.<br>
+          준비물: <strong>6개월 이내 촬영한 사진 1장</strong>, 기존 주민등록증, 발급 수수료 <strong>1만원</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-gold">
+      <span class="a-icon">💡</span>
+      <div><strong>어떤 방식을 선택할까요?</strong><br>
+      · NFC 없는 폰 또는 추가 비용 없이 바로 발급받고 싶으면 → <strong>주민센터 QR 방식</strong><br>
+      · 휴대폰 교체 시에도 주민센터 재방문 없이 간편하게 재발급하려면 → <strong>IC 태그 방식</strong></div>
+    </div>
+  </section>
+
+  <!-- ③ 발급 방법 -->
+  <section id="issue" hidden>
+    <div class="sh"><div class="sh-icon">↓</div><h2>발급 방법 2가지</h2></div>
+
+    <!-- 방법 1: 주민센터 QR -->
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>주민센터 QR 방식 — 비용 없음, 당일 발급</h3>
+          <p>가까운 읍·면·동 주민센터를 방문해 QR코드로 발급받는 방법입니다.</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div>
+            <h4>앱 설치 후 실행</h4>
+            <p>「대한민국 모바일 신분증」 앱을 미리 설치하고 실행합니다. 로그인 없이도 발급 화면에 접근할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div>
+            <h4>가까운 주민센터(행정복지센터) 방문</h4>
+            <p>기존 주민등록증을 지참해 가까운 읍·면·동 주민센터를 방문합니다.</p>
+            <div class="ms-tip">💡 방문 전 해당 주민센터에 전화해 운영 여부를 확인하면 편리합니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div>
+            <h4>신청서 작성 및 본인 확인</h4>
+            <p>모바일 주민등록증 발급 신청서를 작성하고, 직원에게 기존 주민등록증을 제시해 본인 확인을 받습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div>
+            <h4>앱에서 1회용 QR코드 화면 표시</h4>
+            <p>앱 → 모바일 주민등록증 발급 → <strong>「QR코드 생성」</strong>을 탭해 1회용 QR코드를 화면에 표시합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">5</div>
+          <div>
+            <h4>직원이 QR 스캔 → 발급 완료</h4>
+            <p>담당 직원이 QR코드를 스캔하면 발급이 완료됩니다. 앱에 모바일 주민등록증이 등록됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-warn" style="margin-bottom: 28px;">
+      <span class="a-icon">⚠️</span>
+      <div><strong>주민센터 QR 방식 주의:</strong> 이 방법으로 발급받으면 <strong>휴대폰 교체 시 주민센터를 다시 방문</strong>해야 재발급받을 수 있습니다.</div>
+    </div>
+
+    <!-- 방법 2: IC 태그 -->
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>IC 주민등록증 태그 방식 — 1만원, 휴대폰 교체 시 편리</h3>
+          <p>IC칩이 내장된 주민등록증을 먼저 발급받고, 스마트폰에 태그해 발급합니다.</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div>
+            <h4>주민센터에서 IC 주민등록증 발급 신청</h4>
+            <p>가까운 주민센터를 방문해 IC 주민등록증 발급을 신청합니다.<br>
+            준비물: 6개월 이내 촬영 사진 1장, 기존 주민등록증, 수수료 <strong>1만원</strong></p>
+            <div class="ms-tip">💡 IC 주민등록증은 발급에 약 2~3주 소요되며 등기우편으로 수령합니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div>
+            <h4>IC 주민등록증 수령 후 앱 실행</h4>
+            <p>등기우편으로 IC 주민등록증을 수령합니다. 「대한민국 모바일 신분증」 앱을 실행하고 <strong>「모바일 주민등록증 발급」</strong>을 탭합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div>
+            <h4>스마트폰 NFC에 IC 주민등록증 태그</h4>
+            <p>앱 안내에 따라 스마트폰 뒷면(NFC 위치)에 IC 주민등록증을 가져다 댑니다. 카드를 인식할 때까지 약 1~3초 유지합니다.</p>
+            <div class="ms-tip">💡 NFC 위치는 기기마다 다릅니다. 삼성은 뒷면 상단, 아이폰은 뒷면 상단 중앙 근처입니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div>
+            <h4>본인 인증 (생체·PIN)</h4>
+            <p>지문, 얼굴 인식, 또는 PIN으로 본인을 인증합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">5</div>
+          <div>
+            <h4>발급 완료</h4>
+            <p>앱에 모바일 주민등록증이 등록됩니다. 이후 휴대폰을 교체해도 IC 주민등록증만 있으면 주민센터 방문 없이 재발급할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div>발급 완료 후 앱을 열면 본인의 사진·이름·주민등록번호가 표시된 디지털 신분증 화면을 확인할 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ④ 사용처 -->
+  <section id="use" hidden>
+    <div class="sh"><div class="sh-icon">🏛</div><h2>사용 가능한 곳</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top"><span class="uc-emoji">🏛</span><h3>공공기관</h3></div>
+        <p>주민센터, 구청 등 행정기관에서 신분 확인 시 사용합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top"><span class="uc-emoji">🏦</span><h3>은행·금융기관</h3></div>
+        <p>계좌 개설, 대출 신청 등 금융 업무 시 신분 확인에 사용합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top"><span class="uc-emoji">🏥</span><h3>병원·의료기관</h3></div>
+        <p>진료 접수 시 신분 확인에 사용합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top"><span class="uc-emoji">🛒</span><h3>편의점·마트</h3></div>
+        <p>주류·담배 등 성인 인증이 필요한 구매 시 나이 확인에 활용합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top"><span class="uc-emoji">🌐</span><h3>온라인 본인 확인</h3></div>
+        <p>온라인 서비스 가입·인증 시 모바일 신분증으로 본인 확인합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top"><span class="uc-emoji">🚉</span><h3>기타 기관</h3></div>
+        <p>신분 확인이 필요한 각종 기관·시설에서 단계적으로 확대 적용 중입니다.</p>
+      </div>
+    </div>
+
+    <div class="sh" style="margin-top: 10px;"><div class="sh-icon">🔒</div><h2>사용 시 보안 기능</h2></div>
+
+    <div class="prep-list">
+      <div class="prep-item">
+        <span class="prep-emoji">🔄</span>
+        <div>
+          <h3>QR코드 자동 갱신</h3>
+          <p>신분 확인에 쓰이는 QR코드는 보안을 위해 짧은 시간마다 자동으로 새로 생성됩니다. 오래된 QR코드는 무효가 됩니다.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🚫</span>
+        <div>
+          <h3>화면 캡처 차단</h3>
+          <p>모바일 주민등록증 화면은 캡처가 차단됩니다. 반드시 실시간 앱 화면을 제시해야 합니다.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">👁️</span>
+        <div>
+          <h3>선택적 정보 공개</h3>
+          <p>나이 확인만 필요한 경우 생년월일만 표시하는 등 상황에 따라 최소 정보만 제공할 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">⚠️</span>
+      <div><strong>미지원 기관:</strong> 아직 모든 기관에서 사용 가능하지 않습니다. 처음 방문하는 기관에서는 실물 신분증을 함께 지참하는 것이 안전합니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑤ 실물 비교 -->
+  <section id="compare" hidden>
+    <div class="sh"><div class="sh-icon">⚖️</div><h2>실물 주민등록증 vs 모바일 주민등록증</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>실물 주민등록증</th>
+            <th>모바일 주민등록증</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>법적 효력</strong></td>
+            <td><span class="chip cg">동일</span></td>
+            <td><span class="chip cg">동일</span></td>
+          </tr>
+          <tr>
+            <td><strong>발급 비용</strong></td>
+            <td>최초 무료 (재발급 5천원)</td>
+            <td>QR 방식 무료<br>IC 태그 방식 1만원</td>
+          </tr>
+          <tr>
+            <td><strong>발급 소요</strong></td>
+            <td>신청 후 2~3주 (등기 수령)</td>
+            <td>주민센터 방문 당일 발급</td>
+          </tr>
+          <tr>
+            <td><strong>분실 위험</strong></td>
+            <td>있음 (재발급 필요)</td>
+            <td>없음 (원격 비활성화 가능)</td>
+          </tr>
+          <tr>
+            <td><strong>위조 가능성</strong></td>
+            <td>상대적으로 높음</td>
+            <td>낮음 (QR 갱신·캡처 차단)</td>
+          </tr>
+          <tr>
+            <td><strong>정보 공개 범위</strong></td>
+            <td>전체 정보 노출</td>
+            <td>필요 정보만 선택 공개 가능</td>
+          </tr>
+          <tr>
+            <td><strong>인터넷 없이 사용</strong></td>
+            <td>항상 가능</td>
+            <td>제한적 (QR 갱신에 연결 필요)</td>
+          </tr>
+          <tr>
+            <td><strong>기기 교체 시</strong></td>
+            <td>영향 없음</td>
+            <td>IC 방식: 앱에서 재발급<br>QR 방식: 주민센터 재방문</td>
+          </tr>
+          <tr>
+            <td><strong>사용 가능 범위</strong></td>
+            <td>전국 모든 기관</td>
+            <td>지원 기관에서만 사용 (확대 중)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-gold">
+      <span class="a-icon">💡</span>
+      <div>모바일 주민등록증은 실물 카드를 대체하는 것이 아니라 <strong>함께 사용하는 디지털 보조 수단</strong>입니다. 처음에는 실물 카드를 함께 지참하다가, 모바일 사용이 익숙해지면 점차 활용 범위를 넓혀가는 것을 권장합니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑥ FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">?</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>주민등록증이 없는 17세도 발급받을 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">모바일 주민등록증은 <strong>주민등록증 발급 대상자</strong>(만 17세 이상)이면 신청할 수 있습니다. 17세가 되어 처음 주민등록증을 만들 때 모바일 버전도 함께 신청할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>스마트폰을 잃어버리면 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">행정안전부 모바일 신분증 홈페이지(mobileid.go.kr) 또는 고객센터(☎ 1588-2188)에 연락해 모바일 주민등록증을 <strong>즉시 비활성화</strong>할 수 있습니다. 비활성화 후에는 분실한 기기에서 절대 사용할 수 없습니다. 새 기기를 받은 뒤 다시 발급받을 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>모바일 주민등록증 화면을 캡처해서 쓸 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">아닙니다. 모바일 주민등록증 화면은 <strong>캡처가 차단</strong>됩니다. QR코드도 주기적으로 갱신되기 때문에 화면 녹화나 캡처로 저장된 이미지는 의미가 없으며, 반드시 실시간 앱 화면을 제시해야 합니다.</div>
+      </details>
+
+      <details>
+        <summary>아이폰(iOS)에서도 사용할 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">가능합니다. 「대한민국 모바일 신분증」 앱은 iOS와 Android 모두 지원합니다. IC 태그 방식은 iPhone 7 이상(iOS 15 이상)에서 NFC 기능으로 사용할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>모바일 주민등록증을 발급받으면 실물 카드는 어떻게 되나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">실물 주민등록증은 그대로 유효합니다. 모바일 주민등록증은 실물 카드를 대체하거나 폐기하는 것이 아니라, 디지털 형태로 추가 발급받는 개념입니다. 두 가지를 모두 사용할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>은행에서 계좌를 개설할 때 모바일 주민등록증만으로 가능한가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">모바일 주민등록증을 지원하는 은행에서는 가능합니다. 다만 은행마다 적용 여부가 다를 수 있으므로, 방문 전에 해당 은행에 미리 확인하거나 실물 신분증을 함께 지참하는 것을 권장합니다.</div>
+      </details>
+
+      <details>
+        <summary>외국인도 모바일 주민등록증을 발급받을 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">모바일 주민등록증은 <strong>대한민국 주민등록증 발급 대상자</strong>인 국민만 신청할 수 있습니다. 외국인 거주자는 별도의 외국인 모바일 신분증(모바일 외국인등록증) 서비스를 이용해야 합니다.</div>
+      </details>
+    </div>
+
+    <div class="alert a-blue" style="margin-top: 20px;">
+      <span class="a-icon">📞</span>
+      <div><strong>문의 및 도움:</strong> 모바일 신분증 고객센터 ☎ 1588-2188 · 공식 홈페이지 mobileid.go.kr</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>

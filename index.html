@@ -1,0 +1,508 @@
+<title>디지털배움터 강의자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --bg: #F5F7FA;
+    --surface: #FFFFFF;
+    --surface2: #EDF1F7;
+    --primary: #2563EB;
+    --primary-soft: #DBEAFE;
+    --primary-dark: #1D4ED8;
+    --fg: #1E293B;
+    --fg2: #475569;
+    --fg3: #94A3B8;
+    --border: #E2E8F0;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.08);
+    --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-ui: 'Inter', 'Noto Sans KR', sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface2: #1A2435;
+      --primary: #60A5FA;
+      --primary-soft: #1E3A5F;
+      --primary-dark: #93BBFD;
+      --fg: #E2E8F0;
+      --fg2: #94A3B8;
+      --fg3: #64748B;
+      --border: #334155;
+      --shadow: 0 1px 3px rgba(0,0,0,0.2);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,0.3);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --surface2: #1A2435;
+    --primary: #60A5FA;
+    --primary-soft: #1E3A5F;
+    --primary-dark: #93BBFD;
+    --fg: #E2E8F0;
+    --fg2: #94A3B8;
+    --fg3: #64748B;
+    --border: #334155;
+    --shadow: 0 1px 3px rgba(0,0,0,0.2);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.3);
+    color-scheme: dark;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    display: flex;
+    flex-direction: column;
+    padding-left: max(0px, env(safe-area-inset-left, 0px));
+    padding-right: max(0px, env(safe-area-inset-right, 0px));
+  }
+
+  /* 상단 헤더 */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    flex-shrink: 0;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+  .header-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--fg);
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .header-title span {
+    color: var(--primary);
+  }
+
+  /* 사이드바 토글 */
+  .sidebar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--fg2);
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  /* 현재 강의 표시 */
+  .current-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-ui);
+  }
+  .current-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .current-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 네비 버튼 */
+  .nav-buttons {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--fg2);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 16px;
+  }
+  .nav-btn:hover:not(:disabled) {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  .nav-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  /* 메인 레이아웃 */
+  .main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* 사이드바 */
+  .sidebar {
+    width: 280px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .sidebar-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-box {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-box::placeholder { color: var(--fg3); }
+  .search-box:focus { border-color: var(--primary); }
+
+  .file-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+  }
+  .file-list::-webkit-scrollbar { width: 4px; }
+  .file-list::-webkit-scrollbar-track { background: transparent; }
+  .file-list::-webkit-scrollbar-thumb { background: var(--fg3); border-radius: 2px; }
+
+  .category-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg3);
+    padding: 12px 8px 4px;
+  }
+
+  .file-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.12s;
+    font-size: 13px;
+    color: var(--fg2);
+    line-height: 1.4;
+    border: 1px solid transparent;
+  }
+  .file-item:hover {
+    background: var(--surface2);
+  }
+  .file-item.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+    border-color: var(--primary);
+  }
+  .file-item .num {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--fg3);
+    min-width: 20px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .file-item.active .num {
+    color: var(--primary);
+  }
+
+  /* 뷰어 */
+  .viewer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+  }
+  .viewer iframe {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #fff;
+  }
+
+  /* 하단 바 */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    font-family: var(--font-ui);
+  }
+  .footer-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .footer-dot.active {
+    background: var(--primary);
+    width: 20px;
+    border-radius: 3px;
+  }
+  .footer-dot:hover:not(.active) {
+    background: var(--fg3);
+  }
+
+  /* 모바일 오버레이 */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 20;
+  }
+
+  @media (max-width: 720px) {
+    .sidebar-toggle { display: flex; }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 30;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      width: 280px;
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .sidebar-overlay.open {
+      display: block;
+    }
+    .current-name { display: block; }
+    .footer { display: none; }
+  }
+
+  /* 빈 상태 */
+  [hidden] { display: none !important; }
+</style>
+
+<div class="header">
+  <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="목록 열기">☰</button>
+  <div class="header-title"><span>디지털배움터</span> 강의자료</div>
+  <div class="current-info">
+    <span class="current-badge" id="counter">0 / 0</span>
+    <span class="current-name" id="currentName"></span>
+  </div>
+  <div class="nav-buttons">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" aria-label="이전">◀</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" aria-label="다음">▶</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <input type="text" class="search-box" id="searchBox" placeholder="강의 검색..." oninput="filterList()">
+    </div>
+    <div class="file-list" id="fileList"></div>
+  </aside>
+  <main class="viewer" id="viewer">
+  </main>
+</div>
+
+<div class="footer" id="footer"></div>
+
+<script>
+const files = [
+  { name: "QR코드 쉽게 배우기", file: "QR코드 쉽게 배우기.html", cat: "기초" },
+  { name: "Wi-Fi 연결 가이드", file: "Wi-Fi 연결 가이드.html", cat: "기초" },
+  { name: "Wi-Fi 연결 가이드 (모션그래픽)", file: "Wi-Fi 연결 가이드(모션그래픽).html", cat: "기초" },
+  { name: "웹브라우저 쉽게 배우기", file: "웹브라우저 쉽게 배우기.html", cat: "기초" },
+  { name: "웹브라우저 쉽게 배우기 (모바일)", file: "웹브라우저 쉽게 배우기(모바일).html", cat: "기초" },
+  { name: "디지털 인증서 쉽게 배우기", file: "디지털 인증서 쉽게 배우기.html", cat: "기초" },
+  { name: "구글 드라이브 쉽게 배우기", file: "구글 드라이브 쉽게 배우기.html", cat: "구글 서비스" },
+  { name: "구글 포토 쉽게 배우기", file: "구글 포토 쉽게 배우기.html", cat: "구글 서비스" },
+  { name: "유튜브 가이드", file: "유튜브 가이드.html", cat: "유튜브" },
+  { name: "시청자를 위한 유튜브 완전 활용법", file: "시청자를 위한 유튜브 완전 활용법.html", cat: "유튜브" },
+  { name: "V스토리 쉽게 배우기", file: "V스토리 쉽게 배우기.html", cat: "유튜브" },
+  { name: "AI 3대장 비교 가이드", file: "AI 3대장 비교 가이드.html", cat: "AI" },
+  { name: "AI활용가이드", file: "AI활용가이드.html", cat: "AI" },
+  { name: "chatGPT 실습 프롬프트 모음", file: "chatGPT 실습 프롬프트 모음.html", cat: "AI" },
+  { name: "AI 이미지 프롬프트", file: "AI 이미지 프롬프트.html", cat: "AI" },
+  { name: "생성형AI 현재 어떻게 쓰이고 있나", file: "생성형AI 현재 어떻게 쓰이고 있나.html", cat: "AI" },
+  { name: "AI 안경 편리함과 위험", file: "AI 안경 편리함과 위험.html", cat: "AI" },
+  { name: "AI안경 활용과 위험성", file: "AI안경_활용과위험성.html", cat: "AI" },
+  { name: "모바일 건강보험증 사용법", file: "01_모바일건강보험증_사용법.html", cat: "생활앱" },
+  { name: "건강보험25시 앱 가이드", file: "02_건강보험25시_앱_가이드.html", cat: "생활앱" },
+  { name: "구글플레이스토어 사용법", file: "03_구글플레이스토어_사용법.html", cat: "생활앱" },
+  { name: "모바일주민등록증 발급가이드", file: "04_모바일주민등록증_발급가이드.html", cat: "생활앱" },
+  { name: "당근 앱 사용법", file: "05_당근_앱_사용법.html", cat: "생활앱" },
+  { name: "카카오택시 사용법", file: "06_카카오택시_사용법.html", cat: "생활앱" },
+  { name: "쿠팡 사용법", file: "07_쿠팡_사용법.html", cat: "생활앱" },
+  { name: "네이버지도 사용법", file: "08_네이버지도_사용법.html", cat: "생활앱" },
+  { name: "브루 AI 영상편집 사용법", file: "09_브루_AI_영상편집_사용법.html", cat: "생활앱" },
+  { name: "구글플로우 사용법", file: "10_구글플로우_사용법.html", cat: "생활앱" },
+  { name: "배달의민족 사용법", file: "11_배달의민족_사용법.html", cat: "생활앱" },
+  { name: "카카오톡 사용법", file: "12_카카오톡_사용법.html", cat: "생활앱" },
+  { name: "vFlat 스캔 사용법", file: "13_vFlat_스캔_사용법.html", cat: "생활앱" },
+  { name: "실비보험 청구방법", file: "14_실비보험_청구방법.html", cat: "생활앱" },
+  { name: "온통대전 사용법", file: "14_온통대전_사용법.html", cat: "생활앱" }
+];
+
+let currentIndex = -1;
+
+function buildList(filter) {
+  const list = document.getElementById("fileList");
+  list.innerHTML = "";
+  let lastCat = "";
+  const q = (filter || "").toLowerCase();
+
+  files.forEach((f, i) => {
+    if (q && !f.name.toLowerCase().includes(q) && !f.cat.toLowerCase().includes(q)) return;
+
+    if (f.cat !== lastCat) {
+      lastCat = f.cat;
+      const label = document.createElement("div");
+      label.className = "category-label";
+      label.textContent = f.cat;
+      list.appendChild(label);
+    }
+
+    const item = document.createElement("div");
+    item.className = "file-item" + (i === currentIndex ? " active" : "");
+    item.innerHTML = '<span class="num">' + (i + 1) + '</span>' + f.name;
+    item.onclick = function() { selectFile(i); };
+    list.appendChild(item);
+  });
+}
+
+function buildDots() {
+  const footer = document.getElementById("footer");
+  footer.innerHTML = "";
+  if (files.length > 40) return;
+  files.forEach(function(_, i) {
+    const dot = document.createElement("div");
+    dot.className = "footer-dot" + (i === currentIndex ? " active" : "");
+    dot.title = files[i].name;
+    dot.onclick = function() { selectFile(i); };
+    footer.appendChild(dot);
+  });
+}
+
+function selectFile(index) {
+  if (index < 0 || index >= files.length) return;
+  currentIndex = index;
+
+  var viewer = document.getElementById("viewer");
+  var existing = viewer.querySelector("iframe");
+
+  if (existing) {
+    existing.src = files[index].file;
+  } else {
+    var iframe = document.createElement("iframe");
+    iframe.src = files[index].file;
+    iframe.title = files[index].name;
+    viewer.appendChild(iframe);
+  }
+
+  document.getElementById("counter").textContent = (index + 1) + " / " + files.length;
+  document.getElementById("currentName").textContent = files[index].name;
+  document.getElementById("prevBtn").disabled = index === 0;
+  document.getElementById("nextBtn").disabled = index === files.length - 1;
+
+  buildList(document.getElementById("searchBox").value);
+  buildDots();
+
+  var active = document.querySelector(".file-item.active");
+  if (active) active.scrollIntoView({ block: "nearest" });
+
+  if (window.innerWidth <= 720) {
+    closeSidebar();
+  }
+}
+
+function navigate(dir) {
+  var next = currentIndex + dir;
+  if (next >= 0 && next < files.length) selectFile(next);
+}
+
+function filterList() {
+  buildList(document.getElementById("searchBox").value);
+}
+
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("open");
+}
+
+function closeSidebar() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("open");
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowLeft") navigate(-1);
+  if (e.key === "ArrowRight") navigate(1);
+});
+
+buildList();
+buildDots();
+selectFile(0);
+</script>

@@ -1,0 +1,1454 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>카카오택시 사용법</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --fg: #1A1710;
+    --fg-sub: #4A4535;
+    --fg-muted: #8A8272;
+    --accent: #FEE500;
+    --accent-fg: #3C1E1E;
+    --accent-light: #FFF9D6;
+    --accent-mid: #F5D800;
+    --accent-deep: #E0C200;
+    --brown: #3C1E1E;
+    --brown-light: #F5EDE6;
+    --green: #0A7A50;
+    --green-light: #E0F5EE;
+    --warn: #C4291C;
+    --warn-light: #FEF0EE;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --border: #E8E2D6;
+    --shadow: 0 2px 14px rgba(40,20,0,0.07);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131210;
+      --surface: #1D1B18;
+      --fg: #E8E2D8;
+      --fg-sub: #B0A898;
+      --fg-muted: #6A6254;
+      --accent: #FEE500;
+      --accent-fg: #1A1400;
+      --accent-light: #261E00;
+      --accent-mid: #FFE620;
+      --accent-deep: #FEE500;
+      --brown: #D4A574;
+      --brown-light: #1E1510;
+      --green: #2DBF8A;
+      --green-light: #052818;
+      --warn: #F56B5E;
+      --warn-light: #200800;
+      --blue: #5B9BFF;
+      --blue-light: #0A1428;
+      --border: #2E2822;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #131210;
+    --surface: #1D1B18;
+    --fg: #E8E2D8;
+    --fg-sub: #B0A898;
+    --fg-muted: #6A6254;
+    --accent: #FEE500;
+    --accent-fg: #1A1400;
+    --accent-light: #261E00;
+    --accent-mid: #FFE620;
+    --accent-deep: #FEE500;
+    --brown: #D4A574;
+    --brown-light: #1E1510;
+    --green: #2DBF8A;
+    --green-light: #052818;
+    --warn: #F56B5E;
+    --warn-light: #200800;
+    --blue: #5B9BFF;
+    --blue-light: #0A1428;
+    --border: #2E2822;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(145deg, #3C1E1E 0%, #5A2D2D 40%, #7A3D3D 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(254,229,0,0.08);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(254,229,0,0.06);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    font-size: 90px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: #FEE500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(254,229,0,0.18);
+    border: 1px solid rgba(254,229,0,0.3);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ── Nav ── */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--brown);
+    border-bottom-color: var(--accent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .nav-tab.active,
+    :root:not([data-theme="light"]) .nav-tab:hover {
+      color: var(--accent);
+    }
+  }
+  :root[data-theme="dark"] .nav-tab.active,
+  :root[data-theme="dark"] .nav-tab:hover {
+    color: var(--accent);
+  }
+
+  /* ── Content ── */
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--brown);
+    color: var(--accent);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sh-icon {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .sh-icon {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  /* ── Summary box ── */
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sb-title { color: var(--accent); }
+  }
+  :root[data-theme="dark"] .sb-title { color: var(--accent); }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  /* ── Feature grid ── */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  /* ── Method blocks ── */
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--brown);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mh-num {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .mh-num {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .ms-n { color: var(--accent); }
+  }
+  :root[data-theme="dark"] .ms-n { color: var(--accent); }
+
+  .ms-body { min-width: 0; }
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--brown);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .ms-tip { color: var(--accent); }
+  }
+  :root[data-theme="dark"] .ms-tip { color: var(--accent); }
+
+  /* ── Alerts ── */
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--green-light); color: var(--green); }
+  .a-warn { background: var(--warn-light);  color: var(--warn); }
+  .a-blue { background: var(--blue-light);  color: var(--blue); }
+  .a-org  { background: var(--accent-light); color: var(--brown); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .a-org { color: var(--accent); }
+  }
+  :root[data-theme="dark"] .a-org { color: var(--accent); }
+
+  /* ── Divider ── */
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  /* ── Use-case grid ── */
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  /* ── Compare table ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+  thead { background: var(--brown); color: var(--accent); }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) thead { background: var(--accent); color: var(--accent-fg); }
+  }
+  :root[data-theme="dark"] thead { background: var(--accent); color: var(--accent-fg); }
+
+  /* ── FAQ ── */
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Chips ── */
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--green-light); color: var(--green); }
+  .co { background: var(--accent-light); color: var(--brown); }
+  .cw { background: var(--warn-light);  color: var(--warn); }
+  .cb { background: var(--blue-light);  color: var(--blue); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .co { color: var(--accent); }
+  }
+  :root[data-theme="dark"] .co { color: var(--accent); }
+
+  /* ── Prep list ── */
+  .prep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .prep-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+
+  .prep-emoji { font-size: 22px; flex-shrink: 0; }
+  .prep-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .prep-item p  { font-size: 13px; color: var(--fg-sub); line-height: 1.6; }
+
+  /* ── Safety card ── */
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .safety-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .safety-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .safety-card p { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-deco" aria-hidden="true">🚕</div>
+
+  <div class="hero-top">
+    <div class="app-icon">🚕</div>
+    <div>
+      <div class="hero-label">교통 &middot; 이동</div>
+      <div class="hero-appname">카카오 T 택시</div>
+    </div>
+  </div>
+  <h1>스마트폰으로 간편하게,<br>카카오택시 호출하기</h1>
+  <p>길에서 손 흔들 필요 없이 앱으로 택시를 부르고, 목적지까지 안전하게 이동하는 방법을 안내합니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📱 앱으로 호출</span>
+    <span class="hero-tag">💳 자동 결제</span>
+    <span class="hero-tag">📍 실시간 위치</span>
+    <span class="hero-tag">🛡 안심 귀가</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">소개</button>
+    <button class="nav-tab" role="tab" data-sec="start">시작하기</button>
+    <button class="nav-tab" role="tab" data-sec="call">택시 호출</button>
+    <button class="nav-tab" role="tab" data-sec="ride">탑승·결제</button>
+    <button class="nav-tab" role="tab" data-sec="features">편리한 기능</button>
+    <button class="nav-tab" role="tab" data-sec="safety">안전·주의</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- ① 소개 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">🚕 카카오택시란?</div>
+      <div class="sb-row"><span class="sb-label">서비스 이름</span><span class="sb-val">카카오 T 택시 (카카오 T 앱 내 택시 호출 기능)</span></div>
+      <div class="sb-row"><span class="sb-label">주요 기능</span><span class="sb-val">택시 호출 · 실시간 위치 확인 · 자동 결제 · 예약 호출</span></div>
+      <div class="sb-row"><span class="sb-label">이용 비용</span><span class="sb-val">앱 설치 무료 / 택시 요금은 미터기 기준 (일반 택시)</span></div>
+      <div class="sb-row"><span class="sb-label">설치 방법</span><span class="sb-val">플레이스토어 또는 앱스토어에서 「카카오 T」 검색</span></div>
+      <div class="sb-row"><span class="sb-label">가입 조건</span><span class="sb-val">카카오 계정 (카카오톡 사용 중이면 바로 로그인 가능)</span></div>
+      <div class="sb-row"><span class="sb-label">결제 방법</span><span class="sb-val">현금 · 카드(차내결제) · 카카오페이 · 등록 카드 자동결제</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">★</div><h2>카카오택시의 주요 특징</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">📱</span>
+        <h3>앱으로 간편 호출</h3>
+        <p>출발지와 목적지를 입력하면 근처 택시가 자동으로 배차됩니다. 길에서 기다릴 필요가 없습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">📍</span>
+        <h3>실시간 위치 확인</h3>
+        <p>택시가 어디쯤 오고 있는지 지도에서 실시간으로 확인할 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">💳</span>
+        <h3>자동 결제</h3>
+        <p>카드나 카카오페이를 등록하면 하차할 때 자동으로 결제됩니다. 현금을 준비할 필요가 없습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🕐</span>
+        <h3>예약 호출</h3>
+        <p>미리 시간을 정해 택시를 예약할 수 있습니다. 새벽 비행기, 병원 예약 등에 유용합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🛡</span>
+        <h3>안심 서비스</h3>
+        <p>탑승 정보를 가족에게 공유하고, 운행 경로 이탈 시 알림을 받을 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">⭐</span>
+        <h3>기사님 평가</h3>
+        <p>하차 후 기사님을 별점으로 평가할 수 있어, 서비스 품질이 유지됩니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-org">
+      <span class="a-icon">💡</span>
+      <div>카카오택시는 <strong>카카오 T 앱</strong> 안에 있는 기능입니다. 택시 외에도 대리운전, 주차, 바이크, 항공 등 다양한 이동 서비스를 이용할 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ② 시작하기 -->
+  <section id="start" hidden>
+    <div class="sh"><div class="sh-icon">📋</div><h2>카카오택시 시작하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>앱 설치하기</h3>
+          <p>스마트폰에 카카오 T 앱을 설치합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱스토어 열기</h4>
+            <p>안드로이드는 <strong>플레이스토어</strong>, 아이폰은 <strong>앱스토어</strong>를 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「카카오 T」 검색</h4>
+            <p>검색창에 <strong>카카오 T</strong> 또는 <strong>카카오택시</strong>라고 입력합니다. 노란색 아이콘의 앱이 나타납니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>설치 버튼 누르기</h4>
+            <p><strong>설치</strong>(안드로이드) 또는 <strong>받기</strong>(아이폰) 버튼을 눌러 설치합니다.</p>
+            <div class="ms-tip">💡 Wi-Fi 환경에서 설치하면 모바일 데이터를 절약할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>로그인하기</h3>
+          <p>카카오 계정으로 간단하게 로그인합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱 실행</h4>
+            <p>설치된 카카오 T 앱을 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>카카오 계정 로그인</h4>
+            <p><strong>「카카오 계정으로 로그인」</strong> 버튼을 누릅니다. 카카오톡을 사용 중이라면 자동으로 계정이 연결됩니다.</p>
+            <div class="ms-tip">💡 카카오톡을 사용하고 있다면 별도 회원가입 없이 바로 로그인됩니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>권한 허용</h4>
+            <p><strong>위치 접근</strong> 권한을 허용합니다. 현재 위치를 기반으로 택시를 호출하려면 반드시 필요합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>결제 수단 등록하기</h3>
+          <p>미리 등록해두면 하차 시 자동 결제됩니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>결제 수단 메뉴 열기</h4>
+            <p>앱 하단 <strong>「전체」</strong> 또는 <strong>메뉴(≡)</strong> → <strong>「결제」</strong>를 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>카드 등록</h4>
+            <p><strong>「카드 추가」</strong>를 누르고 카드 번호, 유효기간, 비밀번호 앞 2자리를 입력합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>또는 카카오페이 연결</h4>
+            <p>카카오페이를 이미 사용 중이라면 자동으로 결제 수단에 표시됩니다.</p>
+            <div class="ms-tip">💡 결제 수단을 등록하지 않아도 현금이나 차내 카드 결제로 이용할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>자주 가는 곳 등록 팁:</strong> 집, 회사 주소를 미리 등록해두면 목적지를 매번 입력할 필요 없이 한 번에 호출할 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ③ 택시 호출 -->
+  <section id="call" hidden>
+    <div class="sh"><div class="sh-icon">🚕</div><h2>택시 호출하는 방법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>일반 호출 (지금 바로 부르기)</h3>
+          <p>가장 기본적인 택시 호출 방법입니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱 열기</h4>
+            <p>카카오 T 앱을 열면 <strong>「택시」</strong> 화면이 표시됩니다. 상단에 현재 위치가 자동으로 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「어디로 갈까요?」 누르기</h4>
+            <p>화면의 <strong>목적지 입력란</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>목적지 입력</h4>
+            <p>가고 싶은 곳의 <strong>이름이나 주소</strong>를 입력합니다. 검색 결과에서 해당 장소를 선택합니다.</p>
+            <div class="ms-tip">💡 예: 「서울역」, 「강남역 2번 출구」, 「삼성서울병원」 등 구체적으로 입력하세요.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>택시 종류 선택</h4>
+            <p>일반, 블루, 벤티, 블랙 등 원하는 택시 종류를 선택합니다. <strong>일반 택시</strong>가 가장 저렴합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">5</div>
+          <div class="ms-body">
+            <h4>「호출하기」 버튼 누르기</h4>
+            <p>예상 요금을 확인한 후 <strong>「호출하기」</strong> 버튼을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">6</div>
+          <div class="ms-body">
+            <h4>배차 대기</h4>
+            <p>근처 택시 기사님이 호출을 수락하면 <strong>차량 번호, 기사님 이름, 도착 예정 시간</strong>이 표시됩니다.</p>
+            <div class="ms-tip">💡 배차가 되면 택시의 실시간 위치를 지도에서 확인할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>예약 호출 (미리 예약하기)</h3>
+          <p>출발 시간을 정해 미리 택시를 예약합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「예약」 선택</h4>
+            <p>호출 화면에서 <strong>「지금」</strong> 대신 <strong>「예약」</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>날짜와 시간 선택</h4>
+            <p>탑승을 원하는 <strong>날짜와 시간</strong>을 선택합니다.</p>
+            <div class="ms-tip">💡 최소 30분 ~ 최대 2일 전까지 예약할 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>출발지·목적지 입력 후 예약</h4>
+            <p>일반 호출과 동일하게 목적지를 입력하고 <strong>「예약하기」</strong> 버튼을 누릅니다.</p>
+            <div class="ms-tip">💡 예약 호출은 추가 요금이 발생할 수 있습니다. 예약 전 요금을 확인하세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🚖</div><h2>택시 종류 비교</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>종류</th>
+            <th>특징</th>
+            <th>요금 수준</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>일반</strong></td>
+            <td>주변 일반 택시 호출, 미터기 요금</td>
+            <td><span class="chip cg">저렴</span></td>
+          </tr>
+          <tr>
+            <td><strong>블루</strong></td>
+            <td>카카오 T 전용 택시, 친절 서비스 보장</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+          <tr>
+            <td><strong>벤티</strong></td>
+            <td>중형·대형 차량, 넓은 공간</td>
+            <td><span class="chip co">보통~높음</span></td>
+          </tr>
+          <tr>
+            <td><strong>블랙</strong></td>
+            <td>고급 차량, 프리미엄 서비스</td>
+            <td><span class="chip cw">높음</span></td>
+          </tr>
+          <tr>
+            <td><strong>펫</strong></td>
+            <td>반려동물 동반 가능 차량</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-org">
+      <span class="a-icon">💡</span>
+      <div><strong>스마트 호출:</strong> 호출이 잘 안 될 때 <strong>스마트 호출</strong>(추가 요금 1,000~5,000원)을 사용하면 배차 확률이 높아집니다. 비 오는 날이나 출퇴근 시간에 유용합니다.</div>
+    </div>
+  </section>
+
+  <!-- ④ 탑승·결제 -->
+  <section id="ride" hidden>
+    <div class="sh"><div class="sh-icon">🚗</div><h2>택시 탑승부터 결제까지</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>택시 탑승하기</h3>
+          <p>배차된 택시를 확인하고 탑승합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>차량 정보 확인</h4>
+            <p>앱에 표시된 <strong>차량 번호</strong>와 <strong>차종</strong>을 확인합니다. 다가오는 택시와 번호가 일치하는지 꼭 확인하세요.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>기사님에게 연락 (필요 시)</h4>
+            <p>앱 화면의 <strong>전화 아이콘(📞)</strong>이나 <strong>메시지 아이콘(💬)</strong>을 눌러 기사님에게 연락할 수 있습니다.</p>
+            <div class="ms-tip">💡 건물 앞이 복잡한 경우, 정확한 탑승 위치를 메시지로 알려주면 좋습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>탑승하기</h4>
+            <p>택시가 도착하면 차량 번호를 한 번 더 확인하고 탑승합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>이동 중 확인 사항</h3>
+          <p>탑승 후에도 앱에서 정보를 확인할 수 있습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">📍</div>
+          <div class="ms-body">
+            <h4>경로 확인</h4>
+            <p>앱의 지도에서 현재 이동 경로를 실시간으로 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">💰</div>
+          <div class="ms-body">
+            <h4>예상 요금</h4>
+            <p>목적지까지의 예상 요금이 표시됩니다. 교통 상황에 따라 실제 요금은 달라질 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">🛡</div>
+          <div class="ms-body">
+            <h4>안심 공유</h4>
+            <p>이동 중 <strong>「안심 공유」</strong> 기능으로 가족에게 현재 탑승 정보를 보낼 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>하차 &amp; 결제하기</h3>
+          <p>목적지에 도착하면 결제합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>목적지 도착</h4>
+            <p>기사님이 목적지에 정차합니다. 짐을 잊지 않았는지 확인합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>결제하기</h4>
+            <p>등록된 결제 수단이 있으면 <strong>자동으로 결제</strong>됩니다. 등록하지 않았다면 현금이나 카드로 차내에서 결제합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>영수증 확인</h4>
+            <p>앱에서 <strong>이용내역</strong>을 확인하면 요금, 경로, 거리가 기록되어 있습니다.</p>
+            <div class="ms-tip">💡 「이용내역」에서 영수증을 이메일로 받을 수도 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>기사님 평가</h4>
+            <p>하차 후 앱에서 <strong>별점</strong>과 간단한 후기를 남길 수 있습니다. 좋은 평가는 기사님에게 큰 힘이 됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">💳</div><h2>결제 방법 비교</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>결제 방법</th>
+            <th>설명</th>
+            <th>편리함</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>앱 자동결제</strong></td>
+            <td>등록된 카드/카카오페이로 하차 시 자동 결제</td>
+            <td><span class="chip cg">가장 편리</span></td>
+          </tr>
+          <tr>
+            <td><strong>카카오페이</strong></td>
+            <td>카카오페이 잔액 또는 연결 계좌에서 결제</td>
+            <td><span class="chip cg">편리</span></td>
+          </tr>
+          <tr>
+            <td><strong>차내 카드결제</strong></td>
+            <td>택시 안에서 카드를 직접 결제</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+          <tr>
+            <td><strong>현금</strong></td>
+            <td>기사님에게 직접 현금으로 지불</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>자동결제 추천:</strong> 카드나 카카오페이를 미리 등록하면 하차할 때 아무것도 하지 않아도 자동으로 결제됩니다. 가장 편리하고 빠른 방법입니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑤ 편리한 기능 -->
+  <section id="features" hidden>
+    <div class="sh"><div class="sh-icon">⚡</div><h2>알아두면 편리한 기능</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🏠</span>
+          <h3>자주 가는 곳 등록</h3>
+        </div>
+        <p>집, 회사 등을 미리 등록하면 한 번의 터치로 목적지를 설정할 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">⏰</span>
+          <h3>예약 호출</h3>
+        </div>
+        <p>출발 30분 전부터 2일 전까지 미리 택시를 예약할 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">👥</span>
+          <h3>동승 호출</h3>
+        </div>
+        <p>같은 방향의 다른 승객과 함께 타면 요금을 나눌 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🧾</span>
+          <h3>이용내역 조회</h3>
+        </div>
+        <p>과거 택시 이용 기록과 요금을 한눈에 확인할 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🎟</span>
+          <h3>쿠폰 &amp; 포인트</h3>
+        </div>
+        <p>이벤트 쿠폰이나 카카오 T 포인트로 택시 요금을 할인받을 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📞</span>
+          <h3>대리 호출</h3>
+        </div>
+        <p>다른 사람 대신 택시를 불러줄 수 있습니다. 부모님이나 아이를 위해 유용합니다.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🏠</div><h2>자주 가는 곳 등록 방법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">📌</div>
+        <div class="mh-info">
+          <h3>집·회사 주소 등록하기</h3>
+          <p>한 번 등록하면 매번 주소를 입력할 필요가 없습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>목적지 입력란 누르기</h4>
+            <p>앱 메인 화면에서 <strong>「어디로 갈까요?」</strong>를 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「집」 또는 「회사」 옆 설정 버튼 누르기</h4>
+            <p>즐겨찾기 영역에 있는 <strong>집/회사 아이콘</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>주소 검색 &amp; 저장</h4>
+            <p>주소를 검색하여 선택한 후 <strong>「저장」</strong>을 누릅니다.</p>
+            <div class="ms-tip">💡 등록 후에는 메인 화면에서 「집」 또는 「회사」를 누르기만 하면 바로 호출 화면으로 이동합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📞</div><h2>대리 호출 방법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">👨‍👩‍👦</div>
+        <div class="mh-info">
+          <h3>다른 사람을 위해 택시 부르기</h3>
+          <p>부모님이나 자녀 대신 택시를 호출합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>출발지 변경</h4>
+            <p>호출 화면에서 <strong>출발지를 탑승할 분의 위치</strong>로 변경합니다. (내 현재 위치가 아님)</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>목적지 입력 &amp; 호출</h4>
+            <p>목적지를 입력하고 호출합니다. 배차되면 <strong>탑승자에게 차량 정보를 전달</strong>합니다.</p>
+            <div class="ms-tip">💡 탑승자에게 카카오톡으로 차량 번호와 기사님 이름을 보내주세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>쿠폰 사용법:</strong> 「전체 → 쿠폰함」에서 보유한 쿠폰을 확인할 수 있습니다. 호출 시 결제 수단 아래에서 적용할 쿠폰을 선택하세요.</div>
+    </div>
+  </section>
+
+  <!-- ⑥ 안전·주의 -->
+  <section id="safety" hidden>
+    <div class="sh"><div class="sh-icon">🛡</div><h2>안전하게 이용하기</h2></div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">⚠️</span>
+      <div>택시에 탑승할 때는 반드시 <strong>앱에 표시된 차량 번호</strong>와 실제 차량 번호가 일치하는지 확인하세요.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">✅</div><h2>카카오택시 안심 서비스</h2></div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <h3>📲 안심 귀가</h3>
+        <p>탑승 정보(차량 번호, 기사 이름, 경로)를 가족이나 친구에게 카카오톡으로 공유할 수 있습니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🚨 경로 이탈 알림</h3>
+        <p>택시가 목적지와 다른 방향으로 이동하면 자동으로 알림이 울립니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🆘 긴급 신고</h3>
+        <p>앱 화면에서 긴급 신고 버튼을 누르면 112에 현재 위치와 차량 정보가 전달됩니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>⭐ 기사님 평가</h3>
+        <p>기사님의 서비스를 별점으로 평가합니다. 불량 기사는 패널티를 받게 됩니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🔒 개인정보 보호</h3>
+        <p>기사님에게는 안심번호(050)가 표시됩니다. 실제 전화번호가 노출되지 않습니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>📋 이용 기록 보관</h3>
+        <p>모든 이용 기록이 앱에 자동 저장됩니다. 분쟁 발생 시 증거가 됩니다.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📌</div><h2>탑승 시 주의사항</h2></div>
+
+    <div class="prep-list">
+      <div class="prep-item">
+        <span class="prep-emoji">🔢</span>
+        <div>
+          <h3>차량 번호 반드시 확인</h3>
+          <p>탑승 전 앱에 표시된 번호와 실제 차량 번호가 같은지 반드시 확인합니다. 번호가 다른 차량에는 절대 타지 마세요.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">📍</span>
+        <div>
+          <h3>출발지를 정확히 설정</h3>
+          <p>GPS가 정확하지 않을 수 있으니, 큰 건물이나 주요 출입구 앞으로 출발지를 설정하세요.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🔋</span>
+        <div>
+          <h3>배터리 여유 확인</h3>
+          <p>택시 호출부터 하차까지 앱을 사용해야 합니다. 휴대폰 배터리가 충분한지 확인하세요.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🌙</span>
+        <div>
+          <h3>야간 탑승 시 안심 공유</h3>
+          <p>밤늦은 시간에는 <strong>안심 공유</strong> 기능으로 가족에게 탑승 정보를 보내세요.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🧳</span>
+        <div>
+          <h3>하차 시 소지품 확인</h3>
+          <p>내리기 전에 짐과 소지품을 반드시 확인합니다. 분실 시 앱의 기사님 연락 기능을 이용하세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">📞</span>
+      <div><strong>분실물 문의:</strong> 하차 후 물건을 두고 내렸다면 「이용내역 → 해당 이용건 → 기사님에게 연락」으로 바로 연락할 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑦ FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">❓</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>호출 후 택시가 안 잡혀요. 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">주변에 택시가 없거나 수요가 많은 시간대(출퇴근, 금요일 밤 등)에는 배차가 어려울 수 있습니다. <strong>「스마트 호출」</strong>을 사용하면 추가 요금이 발생하지만 배차 확률이 높아집니다. 또는 호출을 취소하고 잠시 후 다시 시도해 보세요.</div>
+      </details>
+
+      <details>
+        <summary>호출을 취소하면 취소 수수료가 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">배차 후 일정 시간이 지나면 취소 수수료가 부과될 수 있습니다. 기사님이 출발한 후 취소하면 수수료가 발생합니다. 배차 직후 빠르게 취소하면 수수료가 없는 경우가 많으니, 취소가 필요하면 최대한 빨리 하세요.</div>
+      </details>
+
+      <details>
+        <summary>카카오 T 앱 없이도 택시를 부를 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">카카오톡 안에서도 택시를 호출할 수 있습니다. 카카오톡 하단의 <strong>「더보기(⋯)」→ 「카카오 T」</strong>를 누르면 별도 앱 설치 없이 택시를 부를 수 있습니다. 다만, 전체 기능을 이용하려면 카카오 T 앱 설치를 추천합니다.</div>
+      </details>
+
+      <details>
+        <summary>결제 수단을 변경하고 싶어요. <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">호출 화면에서 결제 수단 영역을 누르면 등록된 카드나 카카오페이 중 원하는 것을 선택할 수 있습니다. 새 카드를 추가하거나 기존 카드를 삭제하려면 <strong>「전체 → 결제」</strong> 메뉴에서 관리합니다.</div>
+      </details>
+
+      <details>
+        <summary>택시 안에 물건을 놓고 내렸어요. <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">앱의 <strong>「이용내역」</strong>에서 해당 이용건을 선택하면 <strong>「기사님에게 전화하기」</strong> 버튼이 있습니다. 안심번호로 연결되므로 개인정보 걱정 없이 연락할 수 있습니다. 하차 직후에 연락하는 것이 가장 좋습니다.</div>
+      </details>
+
+      <details>
+        <summary>예상 요금과 실제 요금이 다를 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">예상 요금은 현재 교통 상황을 기반으로 계산한 <strong>참고 금액</strong>입니다. 실제 요금은 미터기 기준이므로, 교통 체증이나 우회 경로에 따라 달라질 수 있습니다. 블랙 택시는 미터기가 아닌 앱 요금 기준으로 결제됩니다.</div>
+      </details>
+
+      <details>
+        <summary>기사님이 불친절하면 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">하차 후 평가 화면에서 <strong>낮은 별점</strong>을 주고 불만 사항을 선택하면 됩니다. 심각한 경우에는 <strong>「이용내역 → 고객센터 문의」</strong>를 통해 상세히 신고할 수 있습니다. 카카오 T에서 조사 후 해당 기사님에게 조치를 취합니다.</div>
+      </details>
+
+      <details>
+        <summary>심야 할증은 얼마인가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">일반 택시 기준, <strong>밤 10시(22시)부터 새벽 4시까지</strong> 심야 할증이 적용됩니다. 보통 기본요금의 20~40%가 추가됩니다. 지역마다 할증 비율이 다를 수 있으며, 호출 시 예상 요금에 할증이 반영되어 표시됩니다.</div>
+      </details>
+    </div>
+
+    <div class="alert a-blue" style="margin-top: 20px;">
+      <span class="a-icon">📞</span>
+      <div><strong>고객센터:</strong> 카카오 T 앱 내 「전체 → 고객센터」에서 1:1 문의 가능 · 카카오 고객센터 ☎ 1599-9400</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>

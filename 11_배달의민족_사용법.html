@@ -1,0 +1,1505 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>배달의민족 사용법</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg: #F6F9F8;
+    --surface: #FFFFFF;
+    --fg: #121A17;
+    --fg-sub: #35453E;
+    --fg-muted: #728A80;
+    --accent: #2AC1BC;
+    --accent-fg: #FFFFFF;
+    --accent-light: #E6F9F8;
+    --accent-mid: #22A8A4;
+    --accent-deep: #1A908C;
+    --brown: #0A2E2C;
+    --brown-light: #E6F0EF;
+    --green: #0A7A50;
+    --green-light: #E0F5EE;
+    --warn: #C4291C;
+    --warn-light: #FEF0EE;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --border: #D4E6E2;
+    --shadow: 0 2px 14px rgba(0,30,25,0.07);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1211;
+      --surface: #161C1A;
+      --fg: #D6E6DF;
+      --fg-sub: #96B0A6;
+      --fg-muted: #546A60;
+      --accent: #3DD9D4;
+      --accent-fg: #001A18;
+      --accent-light: #082826;
+      --accent-mid: #4AE8E3;
+      --accent-deep: #3DD9D4;
+      --brown: #74C4BF;
+      --brown-light: #101E1C;
+      --green: #2DBF8A;
+      --green-light: #052818;
+      --warn: #F56B5E;
+      --warn-light: #200800;
+      --blue: #5B9BFF;
+      --blue-light: #0A1428;
+      --border: #223430;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0E1211;
+    --surface: #161C1A;
+    --fg: #D6E6DF;
+    --fg-sub: #96B0A6;
+    --fg-muted: #546A60;
+    --accent: #3DD9D4;
+    --accent-fg: #001A18;
+    --accent-light: #082826;
+    --accent-mid: #4AE8E3;
+    --accent-deep: #3DD9D4;
+    --brown: #74C4BF;
+    --brown-light: #101E1C;
+    --green: #2DBF8A;
+    --green-light: #052818;
+    --warn: #F56B5E;
+    --warn-light: #200800;
+    --blue: #5B9BFF;
+    --blue-light: #0A1428;
+    --border: #223430;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, #0A2E2C 0%, #145250 40%, #1A6B68 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(42,193,188,0.12);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(42,193,188,0.08);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    font-size: 90px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(42,193,188,0.2);
+    border: 1px solid rgba(61,217,212,0.35);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--brown);
+    color: var(--accent);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sh-icon {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .sh-icon {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--brown);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mh-num {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .mh-num {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-body { min-width: 0; }
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--green-light); color: var(--green); }
+  .a-warn { background: var(--warn-light);  color: var(--warn); }
+  .a-blue { background: var(--blue-light);  color: var(--blue); }
+  .a-org  { background: var(--accent-light); color: var(--accent); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+  thead { background: var(--brown); color: var(--accent); }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) thead { background: var(--accent); color: var(--accent-fg); }
+  }
+  :root[data-theme="dark"] thead { background: var(--accent); color: var(--accent-fg); }
+
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--green-light); color: var(--green); }
+  .co { background: var(--accent-light); color: var(--accent); }
+  .cw { background: var(--warn-light);  color: var(--warn); }
+  .cb { background: var(--blue-light);  color: var(--blue); }
+
+  .prep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .prep-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+
+  .prep-emoji { font-size: 22px; flex-shrink: 0; }
+  .prep-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .prep-item p  { font-size: 13px; color: var(--fg-sub); line-height: 1.6; }
+
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .safety-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .safety-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .safety-card p { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-deco" aria-hidden="true">🍔</div>
+
+  <div class="hero-top">
+    <div class="app-icon">🛵</div>
+    <div>
+      <div class="hero-label">음식 배달 &middot; 포장</div>
+      <div class="hero-appname">배달의민족</div>
+    </div>
+  </div>
+  <h1>스마트폰으로 간편하게,<br>맛있는 음식 주문하기</h1>
+  <p>음식점 검색부터 주문, 결제, 배달 추적까지 — 집에서 편하게 원하는 음식을 시켜 먹는 방법을 안내합니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">🍕 배달 주문</span>
+    <span class="hero-tag">🥡 포장 주문</span>
+    <span class="hero-tag">🛒 B마트</span>
+    <span class="hero-tag">💳 간편결제</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">소개</button>
+    <button class="nav-tab" role="tab" data-sec="start">시작하기</button>
+    <button class="nav-tab" role="tab" data-sec="order">음식 주문</button>
+    <button class="nav-tab" role="tab" data-sec="pay">결제·배달</button>
+    <button class="nav-tab" role="tab" data-sec="features">편리한 기능</button>
+    <button class="nav-tab" role="tab" data-sec="cancel">취소·환불</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- 1 소개 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">🛵 배달의민족이란?</div>
+      <div class="sb-row"><span class="sb-label">서비스 이름</span><span class="sb-val">배달의민족 (배민) — 대한민국 대표 음식 배달 앱</span></div>
+      <div class="sb-row"><span class="sb-label">주요 기능</span><span class="sb-val">음식 배달 · 포장 주문 · B마트(장보기) · 선물하기</span></div>
+      <div class="sb-row"><span class="sb-label">이용 비용</span><span class="sb-val">앱 설치 무료 / 음식값 + 배달비 결제</span></div>
+      <div class="sb-row"><span class="sb-label">설치 방법</span><span class="sb-val">플레이스토어 또는 앱스토어에서 「배달의민족」 검색</span></div>
+      <div class="sb-row"><span class="sb-label">가입 조건</span><span class="sb-val">휴대폰 번호로 간편 가입 (카카오·네이버 로그인 가능)</span></div>
+      <div class="sb-row"><span class="sb-label">결제 방법</span><span class="sb-val">배민페이 · 신용/체크카드 · 카카오페이 · 네이버페이 · 현금(만나서 결제)</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">★</div><h2>배달의민족의 주요 특징</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">🍕</span>
+        <h3>다양한 음식점</h3>
+        <p>치킨, 피자, 중식, 한식, 분식, 카페 등 내 주변의 수많은 음식점을 한눈에 볼 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🛵</span>
+        <h3>빠른 배달</h3>
+        <p>한집배달과 알뜰배달 중 선택할 수 있습니다. 한집배달은 내 음식만 가져와 더 빠릅니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">⭐</span>
+        <h3>리뷰 &amp; 별점</h3>
+        <p>다른 사람들의 후기와 사진을 보고 맛있는 음식점을 고를 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🥡</span>
+        <h3>포장 주문</h3>
+        <p>직접 가게에 가서 가져오는 포장 주문도 가능합니다. 배달비를 아낄 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🛒</span>
+        <h3>B마트</h3>
+        <p>편의점 상품, 간식, 생필품 등을 30분 내에 배달받을 수 있는 장보기 서비스입니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🎁</span>
+        <h3>선물하기</h3>
+        <p>멀리 있는 가족이나 친구에게 음식을 선물할 수 있습니다. 상대방 주소를 몰라도 가능합니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-org">
+      <span class="a-icon">💡</span>
+      <div><strong>배민 클럽 회원</strong>이 되면 무료배달, 할인쿠폰 등 다양한 혜택을 받을 수 있습니다. 월 이용료가 있으며 첫 달 무료 체험이 가능합니다.</div>
+    </div>
+  </section>
+
+  <!-- 2 시작하기 -->
+  <section id="start" hidden>
+    <div class="sh"><div class="sh-icon">📋</div><h2>배달의민족 시작하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>앱 설치하기</h3>
+          <p>스마트폰에 배달의민족 앱을 설치합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱스토어 열기</h4>
+            <p>안드로이드는 <strong>플레이스토어</strong>, 아이폰은 <strong>앱스토어</strong>를 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「배달의민족」 검색</h4>
+            <p>검색창에 <strong>배달의민족</strong> 또는 <strong>배민</strong>이라고 입력합니다. 하늘색 바탕에 흰 글씨 아이콘의 앱이 나타납니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>설치 버튼 누르기</h4>
+            <p><strong>설치</strong>(안드로이드) 또는 <strong>받기</strong>(아이폰) 버튼을 눌러 설치합니다.</p>
+            <div class="ms-tip">💡 Wi-Fi 환경에서 설치하면 모바일 데이터를 절약할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>회원가입하기</h3>
+          <p>배민 계정을 만들어 로그인합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱 실행</h4>
+            <p>설치된 배달의민족 앱을 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>로그인 방법 선택</h4>
+            <p>처음 실행하면 로그인 화면이 나타납니다. <strong>「휴대폰 번호로 시작하기」</strong>를 누릅니다.</p>
+            <div class="ms-tip">💡 카카오, 네이버, 애플 계정으로도 간편하게 로그인할 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>휴대폰 인증</h4>
+            <p><strong>휴대폰 번호</strong>를 입력하고 <strong>인증번호</strong>를 받아 입력합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>약관 동의</h4>
+            <p>서비스 이용약관에 동의하면 가입이 완료됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>배달 주소 설정하기</h3>
+          <p>음식을 받을 주소를 등록합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>주소 설정 화면 열기</h4>
+            <p>앱 상단의 <strong>주소 표시 부분</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>주소 검색</h4>
+            <p><strong>「주소 검색」</strong>을 눌러 도로명 또는 지번 주소를 검색합니다. 또는 <strong>「현재 위치로 설정」</strong>을 눌러 GPS로 자동 설정할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>상세 주소 입력</h4>
+            <p>아파트 동/호수, 건물명 등 <strong>상세 주소</strong>를 입력합니다.</p>
+            <div class="ms-tip">💡 집, 회사 등 자주 쓰는 주소를 저장해두면 매번 입력할 필요가 없습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>알림 설정 팁:</strong> 앱 알림을 허용하면 주문 접수, 조리 시작, 배달 출발, 도착 소식을 실시간으로 받아볼 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- 3 음식 주문 -->
+  <section id="order" hidden>
+    <div class="sh"><div class="sh-icon">🔍</div><h2>음식 주문하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>음식점 찾기</h3>
+          <p>먹고 싶은 음식이나 가게를 검색합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>카테고리로 찾기</h4>
+            <p>앱 메인 화면에서 <strong>치킨, 피자, 중식, 한식, 분식, 카페·디저트</strong> 등 원하는 음식 종류를 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>검색으로 찾기</h4>
+            <p>상단의 <strong>검색창(🔍)</strong>을 눌러 음식이름이나 가게이름을 직접 입력할 수도 있습니다. 예: <strong>「짜장면」</strong>, <strong>「BBQ치킨」</strong></p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>음식점 목록 확인</h4>
+            <p>내 주소 근처의 음식점이 목록으로 나타납니다. <strong>별점, 리뷰 수, 최소주문금액, 배달비, 배달시간</strong>을 확인할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>정렬 활용</h4>
+            <p><strong>「기본순」</strong>을 눌러 <strong>별점높은순, 주문많은순, 가까운순, 배달비낮은순</strong> 등으로 정렬할 수 있습니다.</p>
+            <div class="ms-tip">💡 「우리동네 맛집」 카테고리를 보면 주변에서 인기 있는 음식점을 쉽게 찾을 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>메뉴 고르기</h3>
+          <p>음식점에서 원하는 메뉴를 선택합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>음식점 누르기</h4>
+            <p>마음에 드는 음식점을 누르면 <strong>가게 상세 페이지</strong>가 열립니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>가게 정보 확인</h4>
+            <p>영업시간, 최소주문금액, 배달비, 배달 예상시간을 확인합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>메뉴 선택</h4>
+            <p>메뉴 목록에서 원하는 음식을 누릅니다. <strong>사진이 있는 메뉴</strong>를 누르면 실제 음식 모습을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>옵션 선택</h4>
+            <p>맵기, 사이즈, 추가 토핑 등 <strong>옵션</strong>을 선택합니다. 수량도 조절할 수 있습니다.</p>
+            <div class="ms-tip">💡 리뷰에서 사진을 보면 실제 양과 모습을 미리 확인할 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">5</div>
+          <div class="ms-body">
+            <h4>「담기」 누르기</h4>
+            <p>메뉴를 확인한 후 <strong>「담기」</strong> 버튼을 누릅니다. 여러 메뉴를 담은 후 한 번에 주문할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>주문하기</h3>
+          <p>장바구니를 확인하고 주문을 넣습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>장바구니 확인</h4>
+            <p>하단의 <strong>「장바구니 보기」</strong> 또는 <strong>「주문하기」</strong> 버튼을 누릅니다. 담긴 메뉴와 금액을 확인합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>배달 방식 선택</h4>
+            <p><strong>한집배달</strong>(내 음식만 배달, 더 빠름)과 <strong>알뜰배달</strong>(다른 주문과 함께, 배달비 저렴)중 선택합니다.</p>
+            <div class="ms-tip">💡 알뜰배달은 배달비가 저렴하지만 배달 시간이 조금 더 걸릴 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>요청사항 입력</h4>
+            <p>가게 사장님께 전할 말(예: <strong>「젓가락 2개 넣어주세요」</strong>)이나 라이더님께 전할 말(예: <strong>「문 앞에 놓아주세요」</strong>)을 입력합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>「주문하기」 누르기</h4>
+            <p>모든 내용을 확인한 후 <strong>「주문하기」</strong> 버튼을 눌러 결제 화면으로 이동합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-org">
+      <span class="a-icon">💡</span>
+      <div><strong>최소주문금액을 확인하세요:</strong> 각 음식점마다 최소주문금액이 있습니다. 이 금액 이상 주문해야 배달이 가능합니다. 메뉴 금액이 부족하면 다른 메뉴를 추가해보세요.</div>
+    </div>
+  </section>
+
+  <!-- 4 결제·배달 -->
+  <section id="pay" hidden>
+    <div class="sh"><div class="sh-icon">💳</div><h2>결제 방법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>결제 진행하기</h3>
+          <p>주문서에서 결제를 완료합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>배달 주소 확인</h4>
+            <p>주문서 화면에서 <strong>배달받을 주소</strong>가 맞는지 확인합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>결제 수단 선택</h4>
+            <p>원하는 결제 수단을 선택합니다. <strong>배민페이, 신용카드, 카카오페이, 네이버페이, 현금(만나서 결제)</strong> 중 선택 가능합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>쿠폰 &amp; 포인트 적용</h4>
+            <p>사용 가능한 <strong>쿠폰</strong>이나 <strong>포인트</strong>가 있으면 적용합니다.</p>
+            <div class="ms-tip">💡 쿠폰은 「쿠폰함」에서 미리 받아두면 주문 시 자동으로 적용됩니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>최종 금액 확인</h4>
+            <p><strong>음식값 + 배달비 - 할인</strong>을 합산한 최종 결제 금액을 확인합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">5</div>
+          <div class="ms-body">
+            <h4>「결제하기」 누르기</h4>
+            <p><strong>「결제하기」</strong> 버튼을 누르고, 비밀번호나 지문 인증을 완료하면 주문이 접수됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">💳</div><h2>결제 수단 비교</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>결제 수단</th>
+            <th>설명</th>
+            <th>편리함</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>배민페이</strong></td>
+            <td>카드 등록 후 비밀번호만으로 간편 결제, 포인트 적립</td>
+            <td><span class="chip cg">가장 편리</span></td>
+          </tr>
+          <tr>
+            <td><strong>카카오페이</strong></td>
+            <td>카카오톡에서 바로 결제 (카카오톡 사용자에게 편리)</td>
+            <td><span class="chip cg">편리</span></td>
+          </tr>
+          <tr>
+            <td><strong>네이버페이</strong></td>
+            <td>네이버 계정으로 간편 결제, 네이버 포인트 적립</td>
+            <td><span class="chip cg">편리</span></td>
+          </tr>
+          <tr>
+            <td><strong>신용/체크카드</strong></td>
+            <td>카드 번호 직접 입력 또는 앱카드 결제</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+          <tr>
+            <td><strong>현금 (만나서 결제)</strong></td>
+            <td>배달 도착 시 라이더에게 현금으로 직접 결제</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🛵</div><h2>배달 추적하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>주문 상태 확인하기</h3>
+          <p>내 음식이 어디쯤 왔는지 실시간으로 확인합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>주문 접수 확인</h4>
+            <p>결제가 완료되면 <strong>「주문이 접수되었습니다」</strong> 화면이 나타납니다. 가게에서 주문을 수락하면 조리가 시작됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>조리 &amp; 배달 상태 확인</h4>
+            <p>주문 상태가 단계별로 표시됩니다: <strong>주문접수 → 조리중 → 배달중 → 배달완료</strong></p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>라이더 위치 확인</h4>
+            <p><strong>배달중</strong> 상태가 되면 지도에서 라이더의 실시간 위치를 확인할 수 있습니다.</p>
+            <div class="ms-tip">💡 배달 출발, 도착 예정 시간도 함께 표시됩니다. 도착 직전에 알림이 옵니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📦</div><h2>배달 방식 비교</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>배달 방식</th>
+            <th>특징</th>
+            <th>배달비</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🛵 한집배달</strong></td>
+            <td>내 주문만 배달, 가장 빠름</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+          <tr>
+            <td><strong>💰 알뜰배달</strong></td>
+            <td>여러 주문 함께 배달, 시간 조금 더 소요</td>
+            <td><span class="chip cg">저렴</span></td>
+          </tr>
+          <tr>
+            <td><strong>🥡 포장</strong></td>
+            <td>직접 가게 방문하여 수령</td>
+            <td><span class="chip cg">무료</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>배달비 절약 팁:</strong> 알뜰배달을 선택하면 배달비가 저렴합니다. 배민 클럽에 가입하면 무료배달 혜택도 받을 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- 5 편리한 기능 -->
+  <section id="features" hidden>
+    <div class="sh"><div class="sh-icon">⚡</div><h2>알아두면 편리한 기능</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🔁</span>
+          <h3>재주문</h3>
+        </div>
+        <p>이전에 주문했던 메뉴를 한 번에 다시 주문할 수 있습니다. 주문 내역에서 「재주문」을 누르세요.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">❤️</span>
+          <h3>찜 목록</h3>
+        </div>
+        <p>마음에 드는 가게에 하트를 눌러 저장하면 나중에 쉽게 찾을 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🛒</span>
+          <h3>B마트</h3>
+        </div>
+        <p>편의점 상품, 과자, 음료, 생필품 등을 30분 내에 배달받을 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🎁</span>
+          <h3>선물하기</h3>
+        </div>
+        <p>가족이나 친구에게 음식을 선물할 수 있습니다. 받는 사람이 직접 주소를 입력합니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🏷</span>
+          <h3>쿠폰함</h3>
+        </div>
+        <p>앱 내 이벤트나 프로모션에서 할인 쿠폰을 받을 수 있습니다. 주문 시 자동 적용됩니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">⭐</span>
+          <h3>리뷰 작성</h3>
+        </div>
+        <p>배달 완료 후 리뷰를 작성하면 포인트를 받을 수 있습니다. 사진 리뷰는 더 많은 포인트!</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🥡</div><h2>포장 주문 이용하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">🥡</div>
+        <div class="mh-info">
+          <h3>포장 주문으로 배달비 절약하기</h3>
+          <p>직접 가게에서 가져오면 배달비가 없습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>「포장/방문」 탭 선택</h4>
+            <p>앱 메인 화면에서 <strong>「포장」</strong> 탭을 누릅니다. 또는 가게 상세 페이지에서 <strong>「포장」</strong>을 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>메뉴 선택 &amp; 주문</h4>
+            <p>원하는 메뉴를 담고 <strong>「포장 주문하기」</strong>를 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>픽업 시간 확인</h4>
+            <p>가게에서 조리가 완료되면 <strong>「조리 완료」</strong> 알림이 옵니다. 가게에 방문하여 음식을 가져옵니다.</p>
+            <div class="ms-tip">💡 포장 주문은 배달비가 없고, 일부 가게에서는 포장 할인도 제공합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🛒</div><h2>B마트 이용하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">🛒</div>
+        <div class="mh-info">
+          <h3>편의점 상품 빠르게 배달받기</h3>
+          <p>간식, 음료, 생필품을 30분 내에 받을 수 있습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>B마트 열기</h4>
+            <p>앱 메인 화면에서 <strong>「B마트」</strong>를 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>상품 담기</h4>
+            <p>카테고리(간식, 음료, 라면, 생필품 등)에서 원하는 상품을 장바구니에 담습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>결제 &amp; 배달</h4>
+            <p>결제를 완료하면 약 <strong>30분 내에</strong> 상품이 배달됩니다.</p>
+            <div class="ms-tip">💡 B마트는 최소주문금액이 있으니 확인 후 주문하세요. 여러 상품을 함께 주문하면 효율적입니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>선물하기 팁:</strong> 멀리 사는 부모님이나 자녀에게 음식을 선물할 수 있습니다. <strong>「선물하기」</strong>를 선택하면 받는 분이 직접 주소를 입력하고 원하는 메뉴를 고를 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- 6 취소·환불 -->
+  <section id="cancel" hidden>
+    <div class="sh"><div class="sh-icon">🔄</div><h2>주문 취소·환불 방법</h2></div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div>가게에서 주문을 수락하기 전이라면 앱에서 <strong>바로 취소</strong>할 수 있습니다. 수락 후에는 가게에 직접 연락해야 합니다.</div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>주문 취소하기</h3>
+          <p>주문을 접수 취소하는 방법입니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>주문 내역 열기</h4>
+            <p>하단 메뉴의 <strong>「주문내역」</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>취소할 주문 선택</h4>
+            <p>취소하고 싶은 주문을 눌러 <strong>주문 상세</strong> 화면으로 이동합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>「주문 취소」 누르기</h4>
+            <p><strong>「주문 취소」</strong> 버튼을 누르고 취소 사유를 선택합니다.</p>
+            <div class="ms-tip">💡 가게가 주문을 수락하기 전에만 직접 취소가 가능합니다. 접수 후에는 가게에 전화해야 합니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>환불 확인</h4>
+            <p>취소가 완료되면 결제한 방법으로 <strong>즉시~3영업일 내</strong>에 환불됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>문제가 있을 때 (음식 불량, 오배달 등)</h3>
+          <p>주문한 음식에 문제가 있을 때 도움을 받는 방법입니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>문제 상황 사진 촬영</h4>
+            <p>음식에 문제가 있으면 <strong>바로 사진을 찍어</strong>두세요. 환불 요청 시 증빙 자료가 됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>「도움 요청」 하기</h4>
+            <p>주문 상세 화면에서 <strong>「도움이 필요해요」</strong> 또는 <strong>「고객센터」</strong>를 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>문제 유형 선택</h4>
+            <p><strong>음식 누락, 음식 불량, 배달 지연, 오배달</strong> 등 해당하는 문제를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>사진 첨부 &amp; 접수</h4>
+            <p>촬영한 사진을 첨부하고 상황을 설명합니다. 배민 고객센터에서 확인 후 보상(환불, 쿠폰 등)을 안내합니다.</p>
+            <div class="ms-tip">💡 가게에 직접 전화할 수도 있습니다. 주문 상세에서 가게 전화번호를 확인하세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📌</div><h2>주문 시 주의사항</h2></div>
+
+    <div class="prep-list">
+      <div class="prep-item">
+        <span class="prep-emoji">📍</span>
+        <div>
+          <h3>배달 주소 정확히 입력</h3>
+          <p>주소가 정확하지 않으면 배달이 늦어지거나 엉뚱한 곳으로 갈 수 있습니다. 상세 주소를 꼭 입력하세요.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">💰</span>
+        <div>
+          <h3>최소주문금액 확인</h3>
+          <p>각 가게마다 최소주문금액이 다릅니다. 주문 전에 확인하세요.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🕐</span>
+        <div>
+          <h3>영업시간 확인</h3>
+          <p>가게마다 영업시간이 다릅니다. 주문 전 영업 중인지 확인하세요. 라스트오더 시간도 확인하면 좋습니다.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">📱</span>
+        <div>
+          <h3>연락처 확인</h3>
+          <p>배달 시 연락이 필요할 수 있으니 전화번호가 정확한지 확인하세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">⚠️</span>
+      <div><strong>조리 시작 후 취소:</strong> 가게에서 이미 조리를 시작했다면 취소가 어려울 수 있습니다. 가능한 빨리 취소 요청을 하시고, 조리 후에는 가게와 직접 협의해야 합니다.</div>
+    </div>
+  </section>
+
+  <!-- 7 FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">❓</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>한집배달과 알뜰배달의 차이가 뭔가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>한집배달</strong>은 라이더가 내 음식만 가져오므로 빠르지만 배달비가 더 높습니다. <strong>알뜰배달</strong>은 여러 주문을 함께 배달하므로 배달비가 저렴하지만, 배달 시간이 조금 더 걸릴 수 있습니다. 급하지 않다면 알뜰배달로 배달비를 절약할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>배달비는 얼마인가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">배달비는 가게마다, 배달 방식마다 다릅니다. 보통 한집배달은 2,000~5,000원, 알뜰배달은 0~2,000원 정도입니다. 주문 전에 화면에 표시되는 배달비를 확인하세요. <strong>배민 클럽</strong>에 가입하면 무료배달 혜택을 받을 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>주문을 취소하고 싶어요. <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>「주문내역」</strong>에서 해당 주문을 선택한 후 <strong>「주문 취소」</strong>를 누릅니다. 가게에서 주문을 수락하기 전에만 직접 취소가 가능합니다. 이미 수락된 경우에는 주문 상세 화면에서 <strong>가게 전화번호</strong>를 확인하고 직접 연락하여 취소를 요청하세요.</div>
+      </details>
+
+      <details>
+        <summary>음식이 늦게 오면 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">주문 상세 화면에서 <strong>배달 예상시간</strong>을 확인하세요. 예상 시간이 지나도 도착하지 않으면 <strong>「도움이 필요해요」</strong>를 눌러 고객센터에 문의하거나, 가게에 직접 전화할 수 있습니다. 주문이 많은 시간대(점심·저녁)나 날씨가 나쁜 날에는 배달이 평소보다 늦어질 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>현금 결제도 가능한가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네, 가능합니다. 결제 수단에서 <strong>「현금 (만나서 결제)」</strong>을 선택하면 배달 도착 시 라이더에게 현금으로 직접 지불합니다. 단, 모든 가게에서 현금 결제를 지원하지는 않으며, 거스름돈이 필요할 수 있으니 미리 준비하세요.</div>
+      </details>
+
+      <details>
+        <summary>리뷰(후기)는 어떻게 쓰나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">배달 완료 후 <strong>「주문내역」</strong>에서 해당 주문을 선택하고 <strong>「리뷰 쓰기」</strong>를 누릅니다. 별점을 선택하고, 음식 사진과 함께 소감을 작성합니다. 리뷰를 작성하면 <strong>포인트</strong>를 받을 수 있고, 사진 리뷰는 더 많은 포인트가 적립됩니다.</div>
+      </details>
+
+      <details>
+        <summary>배민 클럽이 뭔가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>배민 클럽</strong>은 월 구독 멤버십입니다. 가입하면 무료배달, 할인쿠폰 등 다양한 혜택을 받을 수 있습니다. 배달 주문을 자주 하는 분에게 유리합니다. 첫 달 무료 체험이 가능하고, 언제든 해지할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>다른 사람에게 음식을 보낼 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네, <strong>「선물하기」</strong> 기능을 이용하면 됩니다. 주문 시 「선물하기」를 선택하면 받는 분의 연락처만 입력하면 됩니다. 받는 분이 카카오톡 메시지를 통해 직접 배달 주소를 입력하고 원하는 메뉴를 선택할 수 있습니다.</div>
+      </details>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🛡</div><h2>안전하게 이용하기</h2></div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <h3>⭐ 리뷰 확인</h3>
+        <p>주문 전 가게 리뷰를 꼭 확인하세요. 최근 리뷰와 사진 리뷰를 중심으로 살펴보면 실제 음식 품질을 알 수 있습니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🔒 결제 보안</h3>
+        <p>공용 Wi-Fi에서는 결제를 피하세요. 배민페이 비밀번호를 주기적으로 변경하고, 타인에게 알려주지 마세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>📱 공식 앱 사용</h3>
+        <p>반드시 공식 배달의민족 앱에서 주문하세요. 문자나 링크로 온 배민 사칭 사이트에 접속하지 마세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🚫 사기 주의</h3>
+        <p>배민 고객센터를 사칭한 전화에 개인정보를 알려주지 마세요. 배민은 전화로 비밀번호나 카드번호를 묻지 않습니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🏠 현관 비밀번호</h3>
+        <p>「문 앞에 놓아주세요」를 선택할 때 현관 출입 비밀번호를 적지 않는 것이 안전합니다. 직접 문을 열어주세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>📋 주문 내역 확인</h3>
+        <p>주문 후 결제 금액이 맞는지 확인하세요. 본인이 주문하지 않은 내역이 있으면 즉시 고객센터에 연락하세요.</p>
+      </div>
+    </div>
+
+    <div class="alert a-blue" style="margin-top: 20px;">
+      <span class="a-icon">📞</span>
+      <div><strong>고객센터:</strong> 배달의민족 앱 내 「고객센터」에서 채팅 상담 가능 · 전화 ☎ 1600-0987 (매일 06:00~새벽 02:00)</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
