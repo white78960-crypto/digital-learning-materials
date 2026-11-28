@@ -1,0 +1,1633 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Suno AI 사용법 - AI로 나만의 음악 만들기</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg: #F4F6FA;
+    --surface: #FFFFFF;
+    --fg: #141825;
+    --fg-sub: #353B50;
+    --fg-muted: #6B7290;
+    --accent: #4F46E5;
+    --accent-fg: #FFFFFF;
+    --accent-light: #EEF0FF;
+    --accent-mid: #4338CA;
+    --accent-deep: #3730A3;
+    --indigo-dark: #1E1B4B;
+    --indigo-light: #EEF0FF;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --warn: #C4291C;
+    --warn-light: #FEF0EE;
+    --orange: #D97706;
+    --orange-light: #FFF8EB;
+    --teal: #0D9488;
+    --teal-light: #ECFDF5;
+    --border: #D4D8E8;
+    --shadow: 0 2px 14px rgba(20,24,37,0.07);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D0F17;
+      --surface: #161929;
+      --fg: #D6DAE8;
+      --fg-sub: #9EA3BE;
+      --fg-muted: #585E7A;
+      --accent: #818CF8;
+      --accent-fg: #0E0B30;
+      --accent-light: #1A1740;
+      --accent-mid: #93A0FF;
+      --accent-deep: #818CF8;
+      --indigo-dark: #C7CAFE;
+      --indigo-light: #1A1740;
+      --blue: #60A5FA;
+      --blue-light: #0C1A33;
+      --warn: #F56B5E;
+      --warn-light: #200800;
+      --orange: #FBBF24;
+      --orange-light: #1C1504;
+      --teal: #2DD4BF;
+      --teal-light: #042F2E;
+      --border: #262A40;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0D0F17;
+    --surface: #161929;
+    --fg: #D6DAE8;
+    --fg-sub: #9EA3BE;
+    --fg-muted: #585E7A;
+    --accent: #818CF8;
+    --accent-fg: #0E0B30;
+    --accent-light: #1A1740;
+    --accent-mid: #93A0FF;
+    --accent-deep: #818CF8;
+    --indigo-dark: #C7CAFE;
+    --indigo-light: #1A1740;
+    --blue: #60A5FA;
+    --blue-light: #0C1A33;
+    --warn: #F56B5E;
+    --warn-light: #200800;
+    --orange: #FBBF24;
+    --orange-light: #1C1504;
+    --teal: #2DD4BF;
+    --teal-light: #042F2E;
+    --border: #262A40;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, #1E1B4B 0%, #2E2770 40%, #3730A3 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(129,140,248,0.14);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(129,140,248,0.08);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    font-size: 90px;
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(129,140,248,0.22);
+    border: 1px solid rgba(165,180,252,0.35);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--indigo-dark);
+    color: var(--accent);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sh-icon {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .sh-icon {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--indigo-dark);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mh-num {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .mh-num {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-body { min-width: 0; }
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--teal-light); color: var(--teal); }
+  .a-warn { background: var(--warn-light);  color: var(--warn); }
+  .a-blue { background: var(--blue-light);  color: var(--blue); }
+  .a-org  { background: var(--orange-light); color: var(--orange); }
+  .a-purple { background: var(--indigo-light); color: var(--accent); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+  thead { background: var(--indigo-dark); color: var(--accent); }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) thead { background: var(--accent); color: var(--accent-fg); }
+  }
+  :root[data-theme="dark"] thead { background: var(--accent); color: var(--accent-fg); }
+
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--teal-light); color: var(--teal); }
+  .co { background: var(--orange-light); color: var(--orange); }
+  .cw { background: var(--warn-light);  color: var(--warn); }
+  .cb { background: var(--blue-light);  color: var(--blue); }
+  .cp { background: var(--indigo-light); color: var(--accent); }
+
+  .prep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .prep-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+
+  .prep-emoji { font-size: 22px; flex-shrink: 0; }
+  .prep-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .prep-item p  { font-size: 13px; color: var(--fg-sub); line-height: 1.6; }
+
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .safety-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .safety-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .safety-card p { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  .prompt-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .prompt-box h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--teal);
+  }
+
+  .prompt-box .prompt-text {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--fg);
+    line-height: 1.6;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .prompt-box .prompt-desc {
+    font-size: 12.5px;
+    color: var(--fg-muted);
+    line-height: 1.55;
+  }
+
+  .practice-card {
+    background: var(--surface);
+    border: 2px solid var(--teal);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .practice-card .pc-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .practice-card .pc-goal {
+    font-size: 13px;
+    color: var(--fg-sub);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .practice-card .pc-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .practice-card .pc-step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .practice-card .pc-step-n {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .practice-card .pc-step p {
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.6;
+  }
+
+  .practice-card .pc-prompt {
+    background: var(--teal-light);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-deco" aria-hidden="true">🎵</div>
+
+  <div class="hero-top">
+    <div class="app-icon">🎶</div>
+    <div>
+      <div class="hero-label">AI Music Generator</div>
+      <div class="hero-appname">Suno AI (수노 AI)</div>
+    </div>
+  </div>
+  <h1>AI로 나만의 음악을<br>쉽게 만들어 보세요</h1>
+  <p>텍스트로 원하는 노래를 설명하면 AI가 작사, 작곡, 보컬까지 자동으로 만들어 주는 AI 음악 생성 서비스입니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">🎤 AI 작사·작곡</span>
+    <span class="hero-tag">🎹 다양한 장르</span>
+    <span class="hero-tag">🗣 AI 보컬 포함</span>
+    <span class="hero-tag">🆓 무료 체험 가능</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">소개</button>
+    <button class="nav-tab" role="tab" data-sec="start">시작하기</button>
+    <button class="nav-tab" role="tab" data-sec="create">노래 만들기</button>
+    <button class="nav-tab" role="tab" data-sec="custom">커스텀 모드</button>
+    <button class="nav-tab" role="tab" data-sec="practice">실습</button>
+    <button class="nav-tab" role="tab" data-sec="tips">활용 팁</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- 1 소개 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">🎶 Suno AI란?</div>
+      <div class="sb-row"><span class="sb-label">서비스 이름</span><span class="sb-val">Suno AI (수노 AI) — AI 기반 음악 생성 서비스</span></div>
+      <div class="sb-row"><span class="sb-label">주요 기능</span><span class="sb-val">AI 작사 · AI 작곡 · AI 보컬 · 다양한 장르 · 가사 직접 입력 · 커버 생성</span></div>
+      <div class="sb-row"><span class="sb-label">이용 비용</span><span class="sb-val">무료 플랜: 하루 50 크레딧 (약 10곡 생성 가능), 유료 플랜 별도</span></div>
+      <div class="sb-row"><span class="sb-label">접속 방법</span><span class="sb-val">웹 브라우저에서 suno.com 접속 (회원가입 필요)</span></div>
+      <div class="sb-row"><span class="sb-label">지원 환경</span><span class="sb-val">PC 웹 브라우저 (크롬 권장) · 모바일 웹 · iOS/Android 앱</span></div>
+      <div class="sb-row"><span class="sb-label">AI 모델</span><span class="sb-val">Suno v4 (최신) — 최대 4분 길이의 고품질 음악 생성</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">★</div><h2>Suno AI의 주요 특징</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">🎤</span>
+        <h3>AI 작사·작곡</h3>
+        <p>원하는 주제를 텍스트로 설명하면 AI가 가사와 멜로디를 자동으로 만들어 줍니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🗣</span>
+        <h3>AI 보컬 포함</h3>
+        <p>사람이 직접 노래하는 것처럼 AI가 보컬까지 넣어 완성된 곡을 만들어 줍니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🎹</span>
+        <h3>다양한 장르</h3>
+        <p>팝, 발라드, 트로트, 힙합, 재즈, EDM, 클래식 등 거의 모든 장르를 지원합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">📝</span>
+        <h3>가사 직접 입력</h3>
+        <p>커스텀 모드에서 직접 쓴 가사를 넣어 원하는 내용의 노래를 만들 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🌐</span>
+        <h3>한국어 지원</h3>
+        <p>한국어 가사로 노래를 만들 수 있습니다. 한국어 프롬프트도 잘 이해합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🆓</span>
+        <h3>무료 사용 가능</h3>
+        <p>회원가입만 하면 매일 50 크레딧이 주어져 약 10곡을 무료로 만들 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-purple">
+      <span class="a-icon">💡</span>
+      <div><strong>음악 지식이 없어도 OK!</strong> Suno AI는 악기를 다루거나 악보를 읽을 줄 몰라도 누구나 사용할 수 있습니다. 텍스트로 설명만 하면 AI가 알아서 음악을 만들어 줍니다.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📊</div><h2>간단 모드 vs 커스텀 모드</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>🎵 간단 모드</th>
+            <th>🎛 커스텀 모드</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>사용 방식</strong></td>
+            <td>원하는 노래를 텍스트로 설명</td>
+            <td>가사, 장르, 제목을 직접 입력</td>
+          </tr>
+          <tr>
+            <td><strong>가사 작성</strong></td>
+            <td>AI가 자동 작성</td>
+            <td>직접 작성 또는 AI 보조</td>
+          </tr>
+          <tr>
+            <td><strong>장르 선택</strong></td>
+            <td>AI가 자동 판단</td>
+            <td>직접 지정 가능</td>
+          </tr>
+          <tr>
+            <td><strong>난이도</strong></td>
+            <td>매우 쉬움 (초보자 추천)</td>
+            <td>보통 (익숙해진 후 추천)</td>
+          </tr>
+          <tr>
+            <td><strong>추천 상황</strong></td>
+            <td>빠르게 음악을 만들고 싶을 때</td>
+            <td>특정 가사나 스타일로 만들고 싶을 때</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2 시작하기 -->
+  <section id="start" hidden>
+    <div class="sh"><div class="sh-icon">📋</div><h2>Suno AI 시작하기</h2></div>
+
+    <div class="sh"><div class="sh-icon">🔍</div><h2>시작 전 준비물</h2></div>
+
+    <div class="prep-list">
+      <div class="prep-item">
+        <span class="prep-emoji">🌐</span>
+        <div>
+          <h3>인터넷 & 웹 브라우저</h3>
+          <p>인터넷에 연결된 컴퓨터와 <strong>Chrome 브라우저</strong>가 필요합니다. 스마트폰에서도 사용할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">📧</span>
+        <div>
+          <h3>이메일 계정 또는 소셜 계정</h3>
+          <p><strong>Google, Apple, Microsoft 계정</strong> 중 하나가 있으면 간편하게 가입할 수 있습니다. 이메일로도 가입 가능합니다.</p>
+        </div>
+      </div>
+      <div class="prep-item">
+        <span class="prep-emoji">🔊</span>
+        <div>
+          <h3>스피커 또는 이어폰</h3>
+          <p>만든 음악을 들어볼 <strong>스피커나 이어폰</strong>을 준비합니다. 이어폰을 사용하면 음악을 더 잘 감상할 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>Suno AI 접속 & 회원가입</h3>
+          <p>웹 브라우저에서 Suno AI에 접속하고 계정을 만듭니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>크롬 브라우저 열기</h4>
+            <p>컴퓨터에서 <strong>Chrome (크롬) 브라우저</strong>를 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>주소 입력</h4>
+            <p>주소창에 <strong>suno.com</strong>을 입력하고 Enter 키를 누릅니다.</p>
+            <div class="ms-tip">💡 네이버나 구글에서 "Suno AI"를 검색해도 찾을 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>회원가입 / 로그인</h4>
+            <p>화면의 <strong>「Sign Up」</strong> 또는 <strong>「로그인」</strong> 버튼을 클릭합니다. <strong>Google 계정</strong>으로 로그인하면 가장 간편합니다.</p>
+            <div class="ms-tip">💡 "Continue with Google" 버튼을 클릭하면 Gmail 계정으로 바로 로그인됩니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>로그인 완료</h4>
+            <p>로그인이 되면 Suno AI의 메인 화면이 나타납니다. 이제 음악을 만들 준비가 되었습니다!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>화면 구성 이해하기</h3>
+          <p>Suno AI의 기본 화면이 어떻게 되어 있는지 알아봅니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>프롬프트 입력 상자</h4>
+            <p>화면 중앙에 <strong>"무엇에 대한 노래를 만들까요?"</strong>라는 입력 상자가 있습니다. 여기에 만들고 싶은 노래를 설명합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>왼쪽 메뉴</h4>
+            <p>왼쪽에 <strong>「Create (만들기)」</strong>, <strong>「Library (보관함)」</strong>, <strong>「Explore (탐색)」</strong> 메뉴가 있습니다.</p>
+            <div class="ms-tip">💡 Library에서 내가 만든 모든 곡을 다시 들을 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>크레딧 확인</h4>
+            <p>왼쪽 하단 또는 프로필 메뉴에서 <strong>남은 크레딧 수</strong>를 확인할 수 있습니다. 무료 사용자는 하루 50 크레딧이 주어집니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>재생 바</h4>
+            <p>화면 하단에 <strong>음악 재생 바</strong>가 있습니다. 만든 곡이나 다른 사람의 곡을 재생, 일시정지, 건너뛰기 할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>크레딧 안내:</strong> 무료 사용자는 매일 50 크레딧이 충전됩니다. 노래 1곡을 만드는 데 약 5 크레딧이 필요하며, 한 번에 2곡씩 생성되므로 약 10 크레딧이 소모됩니다. 하루에 약 5회(10곡) 만들 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- 3 노래 만들기 (간단 모드) -->
+  <section id="create" hidden>
+    <div class="sh"><div class="sh-icon">🎵</div><h2>간단 모드로 노래 만들기</h2></div>
+
+    <div class="alert a-purple" style="margin-bottom: 24px;">
+      <span class="a-icon">💡</span>
+      <div><strong>간단 모드 추천!</strong> 처음 사용하는 분은 간단 모드부터 시작하세요. 원하는 노래를 한두 문장으로 설명하기만 하면 AI가 가사, 멜로디, 보컬까지 모두 만들어 줍니다.</div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>노래 설명 입력하기</h3>
+          <p>만들고 싶은 노래를 텍스트로 설명합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>Create 페이지 열기</h4>
+            <p>왼쪽 메뉴에서 <strong>「Create」</strong>를 클릭합니다. 메인 화면의 입력 상자를 바로 사용해도 됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>프롬프트 입력</h4>
+            <p>입력 상자에 만들고 싶은 노래를 <strong>한국어로 설명</strong>합니다. 주제, 분위기, 장르를 함께 적으면 더 좋습니다.</p>
+            <div class="ms-tip">💡 예: "가을 단풍을 보며 옛 추억을 떠올리는 감성적인 발라드"</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>Create 버튼 클릭</h4>
+            <p><strong>「Create」</strong> 버튼을 클릭하면 AI가 노래를 만들기 시작합니다. 보통 <strong>30초~1분</strong> 정도 걸립니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>결과 확인</h4>
+            <p>AI가 <strong>2곡</strong>을 만들어 줍니다. 재생 버튼을 눌러 들어보고, 마음에 드는 곡을 선택합니다.</p>
+            <div class="ms-tip">💡 2곡 모두 같은 프롬프트를 기반으로 하지만 멜로디와 편곡이 다릅니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>곡 듣기 & 다운로드</h3>
+          <p>완성된 곡을 듣고 저장합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>곡 재생하기</h4>
+            <p>생성된 곡의 <strong>재생 버튼(▶)</strong>을 클릭하여 음악을 들어봅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>가사 확인하기</h4>
+            <p>곡을 클릭하면 AI가 작성한 <strong>가사 전문</strong>을 볼 수 있습니다. 어떤 내용으로 만들었는지 확인해 보세요.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>다운로드하기</h4>
+            <p>마음에 드는 곡의 <strong>「···」(더보기)</strong> 메뉴를 클릭하고 <strong>「Download」</strong>를 선택합니다. <strong>Audio(음악 파일)</strong> 또는 <strong>Video(영상 파일)</strong>로 저장할 수 있습니다.</p>
+            <div class="ms-tip">💡 Audio는 MP3 파일로, Video는 가사가 표시되는 영상 파일로 저장됩니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>공유하기</h4>
+            <p><strong>「Share」</strong> 버튼을 클릭하면 링크가 복사됩니다. 카카오톡이나 SNS에 붙여넣기하여 다른 사람에게 들려줄 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">✍️</div><h2>좋은 프롬프트 작성법</h2></div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <h3>🎯 주제를 명확하게</h3>
+        <p>"노래 만들어줘" 대신 "봄날 벚꽃길을 걸으며 사랑을 고백하는 노래"처럼 구체적으로 써주세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🎸 장르 지정하기</h3>
+        <p>"발라드", "트로트", "팝", "힙합", "EDM", "재즈" 등 원하는 장르를 명시합니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🎭 분위기 표현하기</h3>
+        <p>"밝고 경쾌한", "슬프고 감성적인", "신나고 에너지 넘치는" 등 분위기를 추가합니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🗣 보컬 스타일</h3>
+        <p>"여성 보컬", "남성 보컬", "듀엣", "합창" 등 원하는 목소리 스타일을 지정할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box">
+      <h4>프롬프트 작성 공식</h4>
+      <div class="prompt-text">[장르] + [분위기] + [주제/내용] + [보컬 스타일(선택)]</div>
+      <div class="prompt-desc">예: "밝고 경쾌한 팝 스타일, 주말 아침 카페에서 커피를 마시며 여유를 즐기는 노래, 여성 보컬"</div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>팁:</strong> 한 번에 완벽한 곡이 나오지 않을 수 있습니다. 같은 프롬프트로 여러 번 생성해 보거나, 프롬프트를 조금씩 바꿔가며 원하는 느낌을 찾아보세요.</div>
+    </div>
+  </section>
+
+  <!-- 4 커스텀 모드 -->
+  <section id="custom" hidden>
+    <div class="sh"><div class="sh-icon">🎛</div><h2>커스텀 모드로 노래 만들기</h2></div>
+
+    <div class="alert a-org" style="margin-bottom: 24px;">
+      <span class="a-icon">🎛</span>
+      <div><strong>커스텀 모드란?</strong> 가사를 직접 입력하고, 장르와 제목까지 세밀하게 지정하여 원하는 노래를 만들 수 있는 고급 모드입니다. 간단 모드에 익숙해진 후 도전해 보세요.</div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>커스텀 모드 켜기</h3>
+          <p>직접 가사를 입력할 수 있는 커스텀 모드로 전환합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>Create 페이지에서 커스텀 모드 전환</h4>
+            <p>Create 화면에서 <strong>「Custom」</strong> 토글을 켭니다. 입력 화면이 바뀌면서 가사, 스타일, 제목 입력란이 나타납니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>가사(Lyrics) 입력하기</h3>
+          <p>직접 쓴 가사를 입력합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>가사 입력란</h4>
+            <p><strong>「Lyrics」</strong> 칸에 노래 가사를 직접 입력합니다. 한국어 가사도 잘 작동합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>구조 태그 사용하기</h4>
+            <p>가사 앞에 <strong>구조 태그</strong>를 붙이면 노래의 구성을 지정할 수 있습니다.</p>
+            <div class="ms-tip">💡 주요 태그: [Intro] 전주 · [Verse] 절 · [Chorus] 후렴 · [Bridge] 브릿지 · [Outro] 아웃트로</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>가사 예시</h4>
+            <p>아래처럼 태그와 함께 가사를 작성합니다:</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prompt-box">
+      <h4>커스텀 가사 예시</h4>
+      <div class="prompt-text">[Verse 1]<br>아침 햇살이 창문을 두드려요<br>커피 향기가 방 안을 채우죠<br>오늘 하루도 좋은 일만 가득할 거야<br><br>[Chorus]<br>좋은 아침 좋은 하루<br>웃음 가득한 오늘이 될 거야<br>좋은 아침 좋은 하루<br>함께라서 행복해요<br><br>[Verse 2]<br>길을 걸으면 바람이 인사해요<br>나뭇잎들이 살랑살랑 춤을 추죠<br>작은 것에도 감사하는 하루가 돼요<br><br>[Chorus]<br>좋은 아침 좋은 하루<br>웃음 가득한 오늘이 될 거야<br>좋은 아침 좋은 하루<br>함께라서 행복해요</div>
+      <div class="prompt-desc">팁: [Verse]는 절(이야기를 전개하는 부분), [Chorus]는 후렴(반복되는 핵심 멜로디) 부분입니다.</div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>스타일 & 제목 설정</h3>
+          <p>장르, 분위기, 제목을 지정합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>Style of Music (음악 스타일)</h4>
+            <p><strong>「Style of Music」</strong> 칸에 원하는 장르와 분위기를 입력합니다.</p>
+            <div class="ms-tip">💡 예: "밝고 경쾌한 어쿠스틱 팝, 여성 보컬" 또는 "acoustic pop, bright, female vocal"</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>Title (제목)</h4>
+            <p><strong>「Title」</strong> 칸에 노래 제목을 입력합니다. 예: "좋은 아침 좋은 하루"</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>Create 버튼 클릭</h4>
+            <p>모든 내용을 입력한 뒤 <strong>「Create」</strong> 버튼을 클릭하면 AI가 입력한 가사에 맞는 음악을 만들어 줍니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🏷</div><h2>자주 쓰는 구조 태그 정리</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>태그</th>
+            <th>의미</th>
+            <th>설명</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>[Intro]</strong></td>
+            <td>전주</td>
+            <td>노래 시작 부분의 연주, 가사 없이 멜로디만</td>
+          </tr>
+          <tr>
+            <td><strong>[Verse]</strong></td>
+            <td>절 (벌스)</td>
+            <td>이야기를 전개하는 부분, 보통 2~3절</td>
+          </tr>
+          <tr>
+            <td><strong>[Pre-Chorus]</strong></td>
+            <td>프리코러스</td>
+            <td>후렴 직전, 분위기를 고조시키는 부분</td>
+          </tr>
+          <tr>
+            <td><strong>[Chorus]</strong></td>
+            <td>후렴 (코러스)</td>
+            <td>핵심 멜로디가 반복되는 가장 인상적인 부분</td>
+          </tr>
+          <tr>
+            <td><strong>[Bridge]</strong></td>
+            <td>브릿지</td>
+            <td>곡의 중반~후반에 분위기를 전환하는 부분</td>
+          </tr>
+          <tr>
+            <td><strong>[Outro]</strong></td>
+            <td>아웃트로</td>
+            <td>노래의 마무리 부분</td>
+          </tr>
+          <tr>
+            <td><strong>[Instrumental]</strong></td>
+            <td>간주</td>
+            <td>보컬 없이 악기 연주만 나오는 부분</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>AI가 가사를 대신 써줄 수도 있어요!</strong> 커스텀 모드에서 가사 입력란 옆의 <strong>「Generate Lyrics」</strong> 버튼을 클릭하면 AI가 주제에 맞는 가사를 자동으로 작성해 줍니다. 이 가사를 수정하여 사용할 수도 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- 5 실습 -->
+  <section id="practice" hidden>
+    <div class="sh"><div class="sh-icon">✏️</div><h2>Suno AI 실습</h2></div>
+
+    <div class="alert a-purple" style="margin-bottom: 24px;">
+      <span class="a-icon">📝</span>
+      <div><strong>실습 안내:</strong> 아래 실습을 순서대로 따라 하면서 Suno AI의 음악 생성 기능을 직접 체험해 봅니다. 각 실습에는 프롬프트 예시가 포함되어 있으니 그대로 입력해 보세요.</div>
+    </div>
+
+    <!-- 실습 1 -->
+    <div class="practice-card">
+      <div class="pc-title">✏️ 실습 1: 간단 모드로 첫 노래 만들기</div>
+      <div class="pc-goal">가장 쉬운 방법으로 AI 음악을 처음 만들어 봅니다.</div>
+      <div class="pc-steps">
+        <div class="pc-step">
+          <div class="pc-step-n">1</div>
+          <p>suno.com에 접속하고 Google 계정으로 로그인합니다.</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">2</div>
+          <p>왼쪽 메뉴에서 <strong>「Create」</strong>를 클릭합니다.</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">3</div>
+          <p>프롬프트 입력 상자에 아래 내용을 입력합니다.</p>
+          <div class="pc-prompt">가을 단풍길을 산책하며 옛 추억을 떠올리는 감성적인 발라드, 여성 보컬</div>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">4</div>
+          <p><strong>「Create」</strong> 버튼을 클릭하고 30초~1분 정도 기다립니다.</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">5</div>
+          <p>만들어진 2곡을 모두 들어보고, 더 마음에 드는 곡을 골라봅니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 실습 2 -->
+    <div class="practice-card">
+      <div class="pc-title">✏️ 실습 2: 신나는 트로트 만들기</div>
+      <div class="pc-goal">한국적인 트로트 음악을 AI로 만들어 봅니다.</div>
+      <div class="pc-steps">
+        <div class="pc-step">
+          <div class="pc-step-n">1</div>
+          <p>Create 화면의 프롬프트 입력 상자에 아래 내용을 입력합니다.</p>
+          <div class="pc-prompt">신나고 흥겨운 트로트, 시장에서 맛있는 음식을 먹으며 즐기는 행복한 하루, 남성 보컬, 경쾌한 리듬</div>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">2</div>
+          <p><strong>「Create」</strong> 버튼을 클릭하고 결과를 기다립니다.</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">3</div>
+          <p>만들어진 곡을 들어봅니다. 트로트 특유의 흥겨운 리듬이 느껴지나요?</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">4</div>
+          <p>곡을 클릭하여 가사를 확인해 봅니다. AI가 어떤 가사를 만들었는지 살펴보세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 실습 3 -->
+    <div class="practice-card">
+      <div class="pc-title">✏️ 실습 3: 커스텀 모드로 가사 넣어 만들기</div>
+      <div class="pc-goal">직접 작성한 가사로 세상에 하나뿐인 나만의 노래를 만듭니다.</div>
+      <div class="pc-steps">
+        <div class="pc-step">
+          <div class="pc-step-n">1</div>
+          <p>Create 화면에서 <strong>「Custom」</strong> 토글을 켭니다.</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">2</div>
+          <p><strong>Lyrics(가사)</strong> 칸에 아래 가사를 입력합니다.</p>
+          <div class="pc-prompt">[Verse 1]<br>오늘도 좋은 하루가 시작됐어요<br>창밖에 햇살이 반짝반짝 빛나요<br>맛있는 아침밥 먹고 기분 좋게<br>오늘 하루도 화이팅 해볼까요<br><br>[Chorus]<br>좋은 하루 좋은 하루<br>웃으면 행복이 찾아와요<br>좋은 하루 좋은 하루<br>오늘도 최고의 하루예요</div>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">3</div>
+          <p><strong>Style of Music</strong> 칸에 <strong>"밝고 경쾌한 팝, 여성 보컬"</strong>을 입력합니다.</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">4</div>
+          <p><strong>Title</strong> 칸에 <strong>"좋은 하루"</strong>를 입력합니다.</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">5</div>
+          <p><strong>「Create」</strong> 버튼을 클릭하고 결과를 들어봅니다. 내가 쓴 가사가 노래로 만들어졌나요?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 실습 4 -->
+    <div class="practice-card">
+      <div class="pc-title">✏️ 실습 4: 자유 주제로 나만의 곡 만들기</div>
+      <div class="pc-goal">직접 주제를 정하고 나만의 음악을 만들어 봅니다.</div>
+      <div class="pc-steps">
+        <div class="pc-step">
+          <div class="pc-step-n">1</div>
+          <p>아래 주제 중 하나를 고르거나 직접 주제를 정합니다.</p>
+          <div class="pc-prompt">주제 아이디어: 고향에 대한 그리움 / 손주에게 보내는 사랑 / 건강한 하루 응원가 / 여행 떠나는 설렘 / 반려동물에게 보내는 노래</div>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">2</div>
+          <p>선택한 주제와 원하는 장르를 조합하여 프롬프트를 작성합니다.</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">3</div>
+          <p>간단 모드 또는 커스텀 모드로 노래를 생성합니다.</p>
+        </div>
+        <div class="pc-step">
+          <div class="pc-step-n">4</div>
+          <p>완성된 곡을 <strong>다운로드</strong>하거나 <strong>공유</strong>하여 가족이나 친구에게 들려주세요!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>실습 팁:</strong> 처음에는 예시 프롬프트를 그대로 사용해 보고, 익숙해지면 단어를 바꿔가며 원하는 느낌을 찾아보세요. 같은 프롬프트라도 생성할 때마다 다른 곡이 나옵니다.</div>
+    </div>
+  </section>
+
+  <!-- 6 활용 팁 -->
+  <section id="tips" hidden>
+    <div class="sh"><div class="sh-icon">💡</div><h2>Suno AI 활용 팁</h2></div>
+
+    <div class="sh"><div class="sh-icon">🎯</div><h2>이런 곳에 활용해 보세요</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🎂</span>
+          <h3>축하 노래</h3>
+        </div>
+        <p>생일, 결혼, 졸업 등 특별한 날에 맞춤 축하 노래를 만들어 선물하세요.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">👨‍👩‍👧</span>
+          <h3>가족 노래</h3>
+        </div>
+        <p>가족의 이름이나 별명을 가사에 넣어 세상에 하나뿐인 가족 노래를 만들어 보세요.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🏫</span>
+          <h3>교육·학습</h3>
+        </div>
+        <p>외우기 어려운 내용을 노래 가사로 만들면 쉽게 기억할 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🏪</span>
+          <h3>가게·행사 음악</h3>
+        </div>
+        <p>가게 홍보 노래나 마을 행사 주제가를 직접 만들어 보세요.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📱</span>
+          <h3>SNS 콘텐츠</h3>
+        </div>
+        <p>유튜브, 인스타그램 릴스 등에 사용할 배경 음악을 만들 수 있습니다.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">😌</span>
+          <h3>힐링·취미</h3>
+        </div>
+        <p>취미로 나만의 음악을 만들고 모아보는 재미를 느껴보세요.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🎸</div><h2>장르별 추천 프롬프트</h2></div>
+
+    <div class="prompt-box">
+      <h4>발라드 (Ballad)</h4>
+      <div class="prompt-text">감성적인 발라드, 비 오는 날 창가에서 옛사랑을 그리워하는 노래, 피아노 반주, 여성 보컬</div>
+      <div class="prompt-desc">부드럽고 감성적인 느낌의 노래가 만들어집니다.</div>
+    </div>
+
+    <div class="prompt-box">
+      <h4>트로트 (Trot)</h4>
+      <div class="prompt-text">흥겨운 트로트, 고향 부모님을 그리워하며 효도하겠다는 내용, 남성 보컬, 전통 트로트 리듬</div>
+      <div class="prompt-desc">한국 전통 트로트 스타일의 흥겨운 곡이 만들어집니다.</div>
+    </div>
+
+    <div class="prompt-box">
+      <h4>팝 (Pop)</h4>
+      <div class="prompt-text">밝고 경쾌한 K-pop, 여름 바다로 떠나는 신나는 여행 노래, 그룹 보컬, 댄스 비트</div>
+      <div class="prompt-desc">신나고 중독성 있는 팝 음악이 만들어집니다.</div>
+    </div>
+
+    <div class="prompt-box">
+      <h4>동요 스타일 (Children's Song)</h4>
+      <div class="prompt-text">귀엽고 밝은 동요 스타일, 숫자 1부터 10까지 세는 교육적인 노래, 아이 목소리, 단순한 멜로디</div>
+      <div class="prompt-desc">아이들이 따라 부를 수 있는 쉬운 동요가 만들어집니다.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">⚠️</div><h2>사용 시 주의사항</h2></div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <h3>⚖️ 저작권 주의</h3>
+        <p>무료 플랜으로 만든 곡은 상업적으로 사용할 수 없습니다. 상업적 사용은 유료 플랜이 필요합니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🚫 타인의 가사 금지</h3>
+        <p>다른 사람이 쓴 가사나 기존 노래 가사를 그대로 넣으면 저작권 문제가 될 수 있습니다.</p>
+      </div>
+      <div class="safety-card">
+        <h3>🔒 개인정보 주의</h3>
+        <p>가사에 본인이나 타인의 개인정보(전화번호, 주소 등)를 넣지 마세요.</p>
+      </div>
+      <div class="safety-card">
+        <h3>💰 크레딧 관리</h3>
+        <p>무료 크레딧은 하루 50개입니다. 아끼려면 프롬프트를 잘 작성한 뒤 생성 버튼을 누르세요.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📊</div><h2>요금제 비교</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>Basic (무료)</th>
+            <th>Pro</th>
+            <th>Premier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>크레딧</strong></td>
+            <td>하루 50</td>
+            <td>월 10,000</td>
+            <td>월 30,000</td>
+          </tr>
+          <tr>
+            <td><strong>곡 생성 수</strong></td>
+            <td>하루 약 10곡</td>
+            <td>월 약 2,000곡</td>
+            <td>월 약 6,000곡</td>
+          </tr>
+          <tr>
+            <td><strong>상업적 사용</strong></td>
+            <td>불가</td>
+            <td>가능</td>
+            <td>가능</td>
+          </tr>
+          <tr>
+            <td><strong>동시 생성</strong></td>
+            <td>2곡</td>
+            <td>10곡</td>
+            <td>10곡</td>
+          </tr>
+          <tr>
+            <td><strong>추천 대상</strong></td>
+            <td>입문자, 취미</td>
+            <td>활발한 콘텐츠 제작</td>
+            <td>전문 크리에이터</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>무료로도 충분!</strong> 취미로 즐기거나 학습 목적이라면 무료 플랜만으로도 하루 10곡을 만들 수 있어 충분합니다. 먼저 무료로 체험해 보고, 필요하면 유료 플랜을 고려하세요.</div>
+    </div>
+  </section>
+
+  <!-- 7 FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">❓</div><h2>자주 묻는 질문 (FAQ)</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>Suno AI는 무료인가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네, 기본적으로 <strong>무료</strong>로 사용할 수 있습니다. 회원가입 후 매일 50 크레딧이 주어지며, 이것으로 하루에 약 10곡을 만들 수 있습니다. 더 많은 곡을 만들거나 상업적으로 사용하려면 유료 플랜(Pro, Premier)에 가입해야 합니다.</div>
+      </details>
+
+      <details>
+        <summary>한국어 노래도 만들 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네! Suno AI는 <strong>한국어를 잘 지원</strong>합니다. 한국어로 프롬프트를 입력해도 되고, 커스텀 모드에서 한국어 가사를 직접 넣을 수도 있습니다. 한국어 발음도 상당히 자연스럽게 처리됩니다.</div>
+      </details>
+
+      <details>
+        <summary>만든 노래를 다운로드할 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네, 가능합니다. 곡의 <strong>「···」(더보기) 메뉴</strong>에서 「Download」를 선택하면 됩니다. <strong>Audio(MP3)</strong>로 음악 파일만 저장하거나, <strong>Video(MP4)</strong>로 가사가 포함된 영상 파일을 저장할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>크레딧이 부족하면 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">무료 크레딧은 <strong>매일 자동으로 충전</strong>됩니다. 오늘 크레딧을 다 써도 내일이 되면 다시 50 크레딧이 주어집니다. 더 많이 사용하고 싶다면 Pro(월 $10) 또는 Premier(월 $30) 플랜에 가입하면 됩니다.</div>
+      </details>
+
+      <details>
+        <summary>AI가 만든 노래의 저작권은 누구에게 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>무료 플랜</strong>으로 만든 곡은 Suno에 귀속되며 상업적 사용이 불가합니다. <strong>유료 플랜(Pro, Premier)</strong>에 가입하면 생성한 곡의 상업적 사용 권리를 얻을 수 있습니다. 개인적으로 듣거나 비상업적 용도로 공유하는 것은 무료 플랜에서도 가능합니다.</div>
+      </details>
+
+      <details>
+        <summary>노래 길이는 얼마나 되나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">Suno v4 기준으로 한 곡당 최대 <strong>약 4분</strong> 길이의 음악을 생성할 수 있습니다. 보통 2~3분 정도의 곡이 만들어지며, 가사 분량에 따라 길이가 달라집니다.</div>
+      </details>
+
+      <details>
+        <summary>마음에 안 드는 곡은 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">같은 프롬프트로 <strong>다시 생성</strong>하면 매번 다른 곡이 나옵니다. 프롬프트를 조금씩 수정하면서 원하는 느낌에 가까워질 때까지 여러 번 시도해 보세요. 마음에 안 드는 곡은 Library에서 삭제할 수도 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>트로트도 잘 만들어지나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네! 프롬프트에 <strong>"트로트"</strong>를 명시하면 트로트 특유의 리듬과 창법이 잘 반영됩니다. "흥겨운 트로트", "애절한 트로트" 등으로 세부 분위기를 지정하면 더 좋은 결과를 얻을 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>스마트폰에서도 사용할 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네, <strong>스마트폰 웹 브라우저</strong>에서 suno.com에 접속하면 사용할 수 있습니다. 또한 <strong>iOS App Store</strong>와 <strong>Google Play Store</strong>에서 Suno 앱을 다운로드하여 더 편리하게 사용할 수도 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>다른 사람의 곡도 들을 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">네! 왼쪽 메뉴의 <strong>「Explore」</strong>를 클릭하면 다른 사용자들이 만든 인기 곡들을 탐색하고 들어볼 수 있습니다. 다른 사람의 프롬프트와 설정을 참고하면 본인의 곡을 만들 때 도움이 됩니다.</div>
+      </details>
+    </div>
+
+    <hr class="div">
+
+    <div class="alert a-blue" style="margin-top: 20px;">
+      <span class="a-icon">📞</span>
+      <div><strong>도움이 필요하면:</strong> Suno 공식 사이트: <strong>suno.com</strong> · Suno 디스코드 커뮤니티 · Suno 고객지원 (사이트 내 Help 메뉴)</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
