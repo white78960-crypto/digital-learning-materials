@@ -1,0 +1,1525 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>허깅페이스(Hugging Face) 사용법</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg: #FFFBF5;
+    --surface: #FFFFFF;
+    --fg: #1A1510;
+    --fg-sub: #3D3528;
+    --fg-muted: #7A7060;
+    --accent: #FF9D00;
+    --accent-fg: #FFFFFF;
+    --accent-light: #FFF8EB;
+    --accent-mid: #E68E00;
+    --accent-deep: #CC7D00;
+    --yellow-dark: #451A00;
+    --yellow-light: #FFF8EB;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --warn: #DC2626;
+    --warn-light: #FEF2F2;
+    --green: #16A34A;
+    --green-light: #F0FDF4;
+    --orange: #EA580C;
+    --orange-light: #FFF7ED;
+    --border: #E8DFD2;
+    --shadow: 0 2px 14px rgba(30,20,10,0.07);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #110F0D;
+      --surface: #1C1916;
+      --fg: #E0DAD2;
+      --fg-sub: #B0A898;
+      --fg-muted: #6A6050;
+      --accent: #FFB840;
+      --accent-fg: #1A0F00;
+      --accent-light: #221A0A;
+      --accent-mid: #FFD080;
+      --accent-deep: #FFB840;
+      --yellow-dark: #FECAAB;
+      --yellow-light: #221A0A;
+      --blue: #5B9BFF;
+      --blue-light: #0A1428;
+      --warn: #EF4444;
+      --warn-light: #220A0A;
+      --green: #4ADE80;
+      --green-light: #052E16;
+      --orange: #FB923C;
+      --orange-light: #1C1004;
+      --border: #2E2820;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #110F0D;
+    --surface: #1C1916;
+    --fg: #E0DAD2;
+    --fg-sub: #B0A898;
+    --fg-muted: #6A6050;
+    --accent: #FFB840;
+    --accent-fg: #1A0F00;
+    --accent-light: #221A0A;
+    --accent-mid: #FFD080;
+    --accent-deep: #FFB840;
+    --yellow-dark: #FECAAB;
+    --yellow-light: #221A0A;
+    --blue: #5B9BFF;
+    --blue-light: #0A1428;
+    --warn: #EF4444;
+    --warn-light: #220A0A;
+    --green: #4ADE80;
+    --green-light: #052E16;
+    --orange: #FB923C;
+    --orange-light: #1C1004;
+    --border: #2E2820;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, #451A00 0%, #7F4A00 40%, #FF9D00 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,157,0,0.15);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,157,0,0.1);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    font-size: 90px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(255,184,64,0.25);
+    border: 1px solid rgba(255,208,128,0.4);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--yellow-dark);
+    color: var(--accent);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sh-icon {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .sh-icon {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--yellow-dark);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mh-num {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .mh-num {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-body { min-width: 0; }
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--green-light); color: var(--green); }
+  .a-warn { background: var(--accent-light);  color: var(--accent); }
+  .a-blue { background: var(--blue-light);  color: var(--blue); }
+  .a-org  { background: var(--warn-light); color: var(--warn); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+  thead { background: var(--yellow-dark); color: var(--accent); }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) thead { background: var(--accent); color: var(--accent-fg); }
+  }
+  :root[data-theme="dark"] thead { background: var(--accent); color: var(--accent-fg); }
+
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--green-light); color: var(--green); }
+  .co { background: var(--orange-light); color: var(--orange); }
+  .cw { background: var(--accent-light);  color: var(--accent); }
+  .cb { background: var(--blue-light);  color: var(--blue); }
+
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .checklist h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cl-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.6;
+  }
+
+  .cl-item:last-child { border-bottom: none; }
+
+  .cl-check {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-deco" aria-hidden="true">🤗</div>
+
+  <div class="hero-top">
+    <div class="app-icon">🤗</div>
+    <div>
+      <div class="hero-label">AI &middot; 플랫폼</div>
+      <div class="hero-appname">허깅페이스 (Hugging Face)</div>
+    </div>
+  </div>
+  <h1>AI 모델을 누구나 쉽게 체험하는 방법</h1>
+  <p>허깅페이스는 전 세계 AI 모델과 데이터를 무료로 체험하고 활용할 수 있는 플랫폼입니다. 복잡한 설치 없이 웹에서 바로 AI를 사용해보세요.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">🤖 AI 모델</span>
+    <span class="hero-tag">🎨 AI 체험</span>
+    <span class="hero-tag">📊 데이터셋</span>
+    <span class="hero-tag">🆓 무료 사용</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">허깅페이스란</button>
+    <button class="nav-tab" role="tab" data-sec="signup">회원가입</button>
+    <button class="nav-tab" role="tab" data-sec="models">모델 사용법</button>
+    <button class="nav-tab" role="tab" data-sec="spaces">Spaces 체험</button>
+    <button class="nav-tab" role="tab" data-sec="tips">활용 팁</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- 1. 허깅페이스란 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">🤗 허깅페이스란?</div>
+      <div class="sb-row"><span class="sb-label">정의</span><span class="sb-val">전 세계 AI 개발자들이 만든 AI 모델, 데이터셋, 앱을 공유하고 체험할 수 있는 오픈 플랫폼</span></div>
+      <div class="sb-row"><span class="sb-label">주소</span><span class="sb-val"><strong>huggingface.co</strong> (웹브라우저에서 접속)</span></div>
+      <div class="sb-row"><span class="sb-label">비용</span><span class="sb-val">기본 사용은 <strong>무료</strong> — 대부분의 모델 체험과 Spaces 앱을 무료로 이용할 수 있습니다</span></div>
+      <div class="sb-row"><span class="sb-label">별명</span><span class="sb-val">「AI계의 GitHub」 — AI 분야의 코드·모델 공유 허브로 불립니다</span></div>
+      <div class="sb-row"><span class="sb-label">핵심 가치</span><span class="sb-val"><strong>누구나 AI를 쉽게 사용할 수 있도록</strong> 하는 것이 목표입니다</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">⭐</div><h2>허깅페이스의 주요 기능</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">🤖</span>
+        <h3>Models (모델)</h3>
+        <p>100만 개 이상의 AI 모델을 검색하고 바로 체험할 수 있습니다. 텍스트, 이미지, 음성 등 다양한 AI가 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">📊</span>
+        <h3>Datasets (데이터셋)</h3>
+        <p>AI 학습에 사용되는 데이터를 무료로 열람할 수 있습니다. 연구와 학습에 활용됩니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🚀</span>
+        <h3>Spaces (스페이스)</h3>
+        <p>AI를 활용한 다양한 웹 앱을 바로 체험할 수 있습니다. 설치 없이 웹에서 바로 사용합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">💬</span>
+        <h3>Chat (채팅)</h3>
+        <p>다양한 AI 챗봇과 대화할 수 있습니다. ChatGPT 외에도 여러 AI를 무료로 체험해볼 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">📝</span>
+        <h3>커뮤니티</h3>
+        <p>전 세계 AI 개발자들이 모여 정보를 공유하고 토론합니다. 최신 AI 소식을 확인할 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🔓</span>
+        <h3>오픈소스</h3>
+        <p>대부분의 모델과 코드가 무료로 공개되어 있어 누구나 자유롭게 사용할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">🎯</div><h2>이런 분께 추천합니다</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🧑‍🎓</span>
+          <h3>AI가 궁금한 분</h3>
+        </div>
+        <p>ChatGPT 외에 다양한 AI를 무료로 체험해보고 싶은 분</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🎨</span>
+          <h3>AI 그림이 궁금한 분</h3>
+        </div>
+        <p>AI로 그림을 그리거나 사진을 편집해보고 싶은 분</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🌐</span>
+          <h3>번역이 필요한 분</h3>
+        </div>
+        <p>AI 번역 모델을 직접 사용해보고 싶은 분</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🎵</span>
+          <h3>AI 음악이 궁금한 분</h3>
+        </div>
+        <p>AI로 음악을 만들거나 음성을 변환해보고 싶은 분</p>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">💡</span>
+      <div><strong>허깅페이스는 프로그래머만 쓰는 곳이 아닙니다!</strong> 복잡한 코딩 없이도 웹 브라우저에서 클릭만으로 다양한 AI를 체험할 수 있습니다. 누구나 환영하는 열린 플랫폼입니다.</div>
+    </div>
+  </section>
+
+  <!-- 2. 회원가입 -->
+  <section id="signup" hidden>
+    <div class="sh"><div class="sh-icon">📝</div><h2>회원가입 방법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>허깅페이스 사이트 접속</h3>
+          <p>웹브라우저에서 허깅페이스에 접속합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>웹브라우저 열기</h4>
+            <p>크롬(Chrome), 엣지(Edge), 사파리(Safari) 등 웹브라우저를 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>주소 입력</h4>
+            <p>주소창에 <strong>huggingface.co</strong>를 입력하고 엔터를 누릅니다.</p>
+            <div class="ms-tip">💡 네이버나 구글에서 「허깅페이스」를 검색해도 됩니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>Sign Up 클릭</h4>
+            <p>오른쪽 상단의 <strong>「Sign Up」</strong> 버튼을 클릭합니다. 이미 계정이 있다면 「Log In」을 클릭하세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>계정 만들기</h3>
+          <p>이메일 또는 소셜 계정으로 가입합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>가입 방법 선택</h4>
+            <p>세 가지 방법 중 하나를 선택할 수 있습니다:</p>
+            <p>① <strong>이메일로 가입</strong> — 이메일 주소와 비밀번호를 입력합니다<br>
+            ② <strong>구글(Google) 계정</strong>으로 가입 — 구글 계정이 있다면 가장 간편합니다<br>
+            ③ <strong>깃허브(GitHub) 계정</strong>으로 가입</p>
+            <div class="ms-tip">💡 구글 계정으로 가입하면 비밀번호를 따로 만들지 않아도 되어 편리합니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>이메일로 가입하는 경우</h4>
+            <p>① <strong>Email</strong> — 사용하는 이메일 주소를 입력합니다<br>
+            ② <strong>Password</strong> — 비밀번호를 만들어 입력합니다 (8자 이상)<br>
+            ③ <strong>「Create Account」</strong> 버튼을 클릭합니다</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>프로필 설정</h4>
+            <p>① <strong>Username</strong> — 사용할 닉네임(영문)을 입력합니다<br>
+            ② <strong>Full Name</strong> — 이름을 입력합니다 (한글 가능)<br>
+            ③ 프로필 사진은 나중에 추가할 수 있습니다</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>이메일 인증</h3>
+          <p>이메일 가입 시 인증이 필요합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>인증 메일 확인</h4>
+            <p>가입 시 입력한 이메일의 <strong>받은편지함</strong>을 확인합니다. Hugging Face에서 보낸 인증 메일이 와 있습니다.</p>
+            <div class="ms-tip">💡 메일이 안 보이면 「스팸함」을 확인해보세요.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>인증 링크 클릭</h4>
+            <p>메일 안에 있는 <strong>인증 링크(Confirm)</strong>를 클릭하면 가입이 완료됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>가입 완료!</h4>
+            <p>이제 허깅페이스의 모든 기능을 사용할 수 있습니다. 로그인하면 모델 체험, Spaces 사용 등이 가능합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>회원가입 없이도</strong> 일부 Spaces와 모델을 체험할 수 있지만, 가입하면 더 많은 기능과 AI 채팅을 무료로 이용할 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- 3. 모델 사용법 -->
+  <section id="models" hidden>
+    <div class="sh"><div class="sh-icon">🤖</div><h2>AI 모델 사용법</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>모델 찾기</h3>
+          <p>원하는 AI 모델을 검색합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>Models 메뉴 클릭</h4>
+            <p>허깅페이스 상단 메뉴에서 <strong>「Models」</strong>를 클릭합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>카테고리로 찾기</h4>
+            <p>왼쪽 필터에서 원하는 종류를 선택합니다:</p>
+            <p>• <strong>Text Generation</strong> — 글쓰기, 대화 AI<br>
+            • <strong>Image-to-Text</strong> — 이미지 설명 AI<br>
+            • <strong>Translation</strong> — 번역 AI<br>
+            • <strong>Text-to-Image</strong> — 그림 그리기 AI<br>
+            • <strong>Automatic Speech Recognition</strong> — 음성 인식 AI<br>
+            • <strong>Text-to-Speech</strong> — 텍스트를 음성으로 변환하는 AI</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>검색으로 찾기</h4>
+            <p>검색창에 원하는 모델 이름이나 키워드를 입력합니다. 예: <strong>「korean translation」</strong>, <strong>「image generation」</strong></p>
+            <div class="ms-tip">💡 인기 모델은 다운로드 수(Downloads)와 좋아요(Likes)가 많습니다. 이를 참고하세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>모델 체험하기</h3>
+          <p>찾은 모델을 웹에서 바로 사용합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>모델 페이지 열기</h4>
+            <p>원하는 모델을 클릭하면 모델 상세 페이지가 열립니다. 모델에 대한 설명과 사용법이 나옵니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>Inference API 사용</h4>
+            <p>많은 모델 페이지 오른쪽에 <strong>체험 영역</strong>이 있습니다. 여기에 텍스트를 입력하거나 이미지를 업로드하면 AI가 바로 결과를 보여줍니다.</p>
+            <div class="ms-tip">💡 오른쪽에 입력 창이 보이면 바로 체험할 수 있는 모델입니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>결과 확인</h4>
+            <p><strong>「Compute」</strong> 또는 <strong>「Submit」</strong> 버튼을 클릭하면 AI가 처리한 결과를 보여줍니다. 텍스트, 이미지, 음성 등 모델에 따라 다양한 결과가 나옵니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>HuggingChat으로 AI와 대화하기</h3>
+          <p>ChatGPT처럼 AI와 대화할 수 있습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>HuggingChat 접속</h4>
+            <p>허깅페이스 상단 메뉴에서 <strong>「Chat」</strong>을 클릭하거나, 주소창에 <strong>huggingface.co/chat</strong>을 입력합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>AI 모델 선택</h4>
+            <p>여러 AI 모델 중 하나를 선택할 수 있습니다. 각 모델마다 특성이 다릅니다:</p>
+            <p>• <strong>Qwen</strong> — 다국어 지원, 한국어 대화 가능<br>
+            • <strong>Llama</strong> — Meta(페이스북)가 만든 AI<br>
+            • <strong>Mistral</strong> — 프랑스 AI 회사의 모델<br>
+            • <strong>DeepSeek</strong> — 코딩과 추론에 강한 AI</p>
+            <div class="ms-tip">💡 한국어를 잘 이해하는 모델을 선택하면 더 좋은 답변을 얻을 수 있습니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>대화 시작</h4>
+            <p>하단 입력창에 질문이나 요청을 한국어로 입력하고 <strong>전송</strong> 버튼을 누릅니다. ChatGPT와 비슷한 방식으로 대화할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>웹 검색 기능 활용</h4>
+            <p>HuggingChat에서 <strong>웹 검색 기능</strong>을 켜면 최신 정보를 포함한 답변을 받을 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📋</div><h2>인기 AI 모델 종류</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>종류</th>
+            <th>하는 일</th>
+            <th>예시 모델</th>
+            <th>난이도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>텍스트 생성</strong></td>
+            <td>글쓰기, 대화, 요약</td>
+            <td>Llama, Qwen, Mistral</td>
+            <td><span class="chip cg">쉬움</span></td>
+          </tr>
+          <tr>
+            <td><strong>이미지 생성</strong></td>
+            <td>텍스트로 그림 만들기</td>
+            <td>Stable Diffusion, FLUX</td>
+            <td><span class="chip cg">쉬움</span></td>
+          </tr>
+          <tr>
+            <td><strong>번역</strong></td>
+            <td>외국어 번역</td>
+            <td>Helsinki-NLP, NLLB</td>
+            <td><span class="chip cg">쉬움</span></td>
+          </tr>
+          <tr>
+            <td><strong>음성 인식</strong></td>
+            <td>말을 텍스트로 변환</td>
+            <td>Whisper</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+          <tr>
+            <td><strong>이미지 분류</strong></td>
+            <td>사진 속 물체 인식</td>
+            <td>ViT, CLIP</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+          <tr>
+            <td><strong>음성 합성</strong></td>
+            <td>텍스트를 음성으로</td>
+            <td>Bark, VITS</td>
+            <td><span class="chip co">보통</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">💡</span>
+      <div><strong>모든 모델을 웹에서 체험할 수 있는 것은 아닙니다.</strong> 오른쪽에 체험 영역이 없는 모델은 별도의 프로그램 설치가 필요합니다. 초보자는 Spaces나 HuggingChat을 먼저 사용해보세요.</div>
+    </div>
+  </section>
+
+  <!-- 4. Spaces 체험 -->
+  <section id="spaces" hidden>
+    <div class="sh"><div class="sh-icon">🚀</div><h2>Spaces (스페이스) 체험하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>Spaces란?</h3>
+          <p>설치 없이 AI를 체험하는 가장 쉬운 방법</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>Spaces = AI 체험 앱</h4>
+            <p>Spaces는 AI 모델을 쉽게 사용할 수 있도록 만든 <strong>웹 앱</strong>입니다. 복잡한 코드 없이 클릭만으로 AI를 체험할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>다양한 AI 체험 가능</h4>
+            <p>AI 그림 그리기, 사진 편집, 음성 변환, 번역, 채팅 등 수만 개의 AI 앱이 무료로 공개되어 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>Spaces 찾아보기</h3>
+          <p>원하는 AI 앱을 검색합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>Spaces 메뉴 클릭</h4>
+            <p>허깅페이스 상단 메뉴에서 <strong>「Spaces」</strong>를 클릭합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>인기 앱 둘러보기</h4>
+            <p><strong>Trending(인기)</strong> 탭에서 현재 가장 인기 있는 AI 앱을 확인할 수 있습니다. 좋아요 수가 많은 앱이 상단에 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>검색하기</h4>
+            <p>검색창에 원하는 기능을 입력합니다. 예:</p>
+            <p>• <strong>「image generation」</strong> — AI 그림 그리기<br>
+            • <strong>「background removal」</strong> — 배경 제거<br>
+            • <strong>「music generation」</strong> — AI 음악 만들기<br>
+            • <strong>「translation」</strong> — 번역</p>
+            <div class="ms-tip">💡 영어로 검색하면 더 많은 결과를 찾을 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>추천 Spaces 체험하기</h3>
+          <p>초보자도 쉽게 사용할 수 있는 인기 앱</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">🎨</div>
+          <div class="ms-body">
+            <h4>AI 이미지 생성</h4>
+            <p><strong>FLUX.1</strong> 등의 이미지 생성 Spaces에서 텍스트를 입력하면 AI가 그림을 그려줍니다. 예: 「a cute cat wearing a hat」을 입력하면 모자 쓴 고양이 그림이 만들어집니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">✂️</div>
+          <div class="ms-body">
+            <h4>배경 제거</h4>
+            <p><strong>BRIA Background Removal</strong> 등의 Spaces에 사진을 올리면 AI가 자동으로 배경을 깔끔하게 제거해줍니다. 증명사진이나 상품 사진에 유용합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">🗣️</div>
+          <div class="ms-body">
+            <h4>음성 인식 (Whisper)</h4>
+            <p><strong>Whisper</strong> Spaces에 음성 파일을 올리면 AI가 말을 텍스트로 변환해줍니다. 한국어도 인식 가능합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">📐</div>
+          <div class="ms-body">
+            <h4>이미지 업스케일링</h4>
+            <p>저해상도 사진을 고해상도로 선명하게 만들어주는 AI 앱입니다. 오래된 사진을 복원할 때 유용합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">🎵</div>
+          <div class="ms-body">
+            <h4>AI 음악 생성</h4>
+            <p>텍스트로 원하는 분위기를 설명하면 AI가 음악을 만들어줍니다. 예: 「calm piano music for studying」</p>
+            <div class="ms-tip">💡 Spaces는 무료이지만 사용자가 많으면 대기 시간이 있을 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">4</div>
+        <div class="mh-info">
+          <h3>Spaces 사용 방법</h3>
+          <p>AI 앱을 실제로 사용하는 과정입니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱 페이지 열기</h4>
+            <p>원하는 Spaces를 클릭하면 AI 앱 화면이 나타납니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>입력하기</h4>
+            <p>앱에 따라 <strong>텍스트 입력</strong>, <strong>이미지 업로드</strong>, <strong>음성 녹음</strong> 등을 합니다. 대부분 직관적인 인터페이스로 되어 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>실행 버튼 클릭</h4>
+            <p><strong>「Generate」</strong>, <strong>「Submit」</strong>, <strong>「Run」</strong> 등의 버튼을 클릭합니다. AI가 처리하는 데 몇 초에서 몇 분이 걸릴 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>결과 확인 및 저장</h4>
+            <p>AI가 만든 결과물을 확인합니다. 이미지나 음성 등의 결과물은 <strong>다운로드 버튼</strong>으로 저장할 수 있습니다.</p>
+            <div class="ms-tip">💡 결과가 마음에 들지 않으면 입력을 바꿔서 다시 시도해보세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">✅</span>
+      <div><strong>Spaces는 초보자에게 가장 추천하는 기능입니다.</strong> 별도의 설치나 코딩 없이 웹에서 바로 AI를 체험할 수 있습니다. 먼저 인기 Spaces를 둘러보며 다양한 AI를 체험해보세요!</div>
+    </div>
+  </section>
+
+  <!-- 5. 활용 팁 -->
+  <section id="tips" hidden>
+    <div class="sh"><div class="sh-icon">💡</div><h2>허깅페이스 활용 팁</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>초보자를 위한 추천 활용법</h3>
+          <p>처음 사용한다면 이렇게 시작하세요</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>HuggingChat으로 시작</h4>
+            <p>가장 쉬운 시작은 <strong>HuggingChat(채팅)</strong>입니다. ChatGPT처럼 AI와 대화하면서 질문하고 답을 얻을 수 있습니다. 무료이고 가입만 하면 바로 사용할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>인기 Spaces 체험</h4>
+            <p>Spaces → Trending에서 인기 AI 앱을 하나씩 체험해보세요. 그림 그리기, 배경 제거 등 재미있는 AI를 발견할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>좋아요와 북마크 활용</h4>
+            <p>마음에 드는 모델이나 Spaces에 <strong>좋아요(♥)</strong>를 누르면 나중에 다시 쉽게 찾을 수 있습니다. 프로필에서 좋아요 목록을 확인할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>실생활 활용 사례</h3>
+          <p>허깅페이스를 일상에서 활용하는 방법</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">📸</div>
+          <div class="ms-body">
+            <h4>오래된 사진 복원</h4>
+            <p>흐릿한 옛날 사진을 AI로 선명하게 복원할 수 있습니다. 이미지 업스케일링 Spaces를 활용하면 소중한 추억을 되살릴 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">✂️</div>
+          <div class="ms-body">
+            <h4>증명사진 배경 제거</h4>
+            <p>배경 제거 AI를 사용하면 사진의 배경을 깔끔하게 없앨 수 있습니다. 증명사진이나 상품 사진 편집에 유용합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">🌐</div>
+          <div class="ms-body">
+            <h4>외국어 번역</h4>
+            <p>번역 모델을 사용하면 다양한 언어를 번역할 수 있습니다. 여행 중 메뉴판이나 안내문을 번역할 때 활용해보세요.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">🎤</div>
+          <div class="ms-body">
+            <h4>녹음 파일 텍스트 변환</h4>
+            <p>Whisper AI로 녹음된 음성을 텍스트로 변환할 수 있습니다. 회의 녹음이나 강의 내용을 글로 정리할 때 편리합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">🎨</div>
+          <div class="ms-body">
+            <h4>AI 아트 만들기</h4>
+            <p>이미지 생성 AI로 창작 작품을 만들어볼 수 있습니다. 카드, 초대장, SNS 이미지 등에 활용할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>알아두면 좋은 팁</h3>
+          <p>허깅페이스를 더 잘 사용하는 방법</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>영어로 입력하면 결과가 더 좋습니다</h4>
+            <p>대부분의 AI 모델은 영어 데이터로 학습되었습니다. 이미지 생성 등에서는 <strong>영어로 입력</strong>하면 더 좋은 결과를 얻을 수 있습니다. 파파고나 구글 번역으로 영어 문장을 만들어 입력해보세요.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>무료 사용 한도가 있습니다</h4>
+            <p>무료 사용자는 하루에 사용할 수 있는 양에 제한이 있을 수 있습니다. 사용량이 초과되면 잠시 후 다시 시도하세요.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>로딩이 오래 걸릴 수 있습니다</h4>
+            <p>Spaces는 사용자가 없으면 「잠자기(Sleep)」 상태가 됩니다. 처음 접속할 때 <strong>깨어나는 데 1~2분</strong> 정도 걸릴 수 있습니다. 조금만 기다려주세요.</p>
+            <div class="ms-tip">💡 「Building」 또는 「Running」이라는 메시지가 나오면 정상입니다. 잠시 기다리면 앱이 실행됩니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>결과물 저작권에 주의하세요</h4>
+            <p>AI가 만든 이미지나 텍스트의 저작권은 아직 법적으로 명확하지 않습니다. <strong>상업적 용도</strong>로 사용할 때는 각 모델의 라이선스(사용 조건)를 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📊</div><h2>허깅페이스 vs 다른 AI 서비스 비교</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>허깅페이스</th>
+            <th>ChatGPT</th>
+            <th>구글 Gemini</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>비용</strong></td>
+            <td>기본 무료</td>
+            <td>기본 무료 (유료 플랜 있음)</td>
+            <td>기본 무료 (유료 플랜 있음)</td>
+          </tr>
+          <tr>
+            <td><strong>AI 모델 수</strong></td>
+            <td>100만 개 이상</td>
+            <td>GPT 시리즈</td>
+            <td>Gemini 시리즈</td>
+          </tr>
+          <tr>
+            <td><strong>특징</strong></td>
+            <td>다양한 모델 체험</td>
+            <td>대화에 특화</td>
+            <td>구글 서비스 연동</td>
+          </tr>
+          <tr>
+            <td><strong>장점</strong></td>
+            <td>오픈소스, 다양성</td>
+            <td>편리한 대화</td>
+            <td>구글 생태계</td>
+          </tr>
+          <tr>
+            <td><strong>추천 용도</strong></td>
+            <td>AI 탐색·체험</td>
+            <td>일상 대화·글쓰기</td>
+            <td>검색·문서 작업</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="checklist">
+      <h3>🤗 허깅페이스 활용 체크리스트</h3>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div><strong>huggingface.co</strong>에 접속하여 회원가입하기</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div><strong>HuggingChat</strong>에서 AI와 대화해보기</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div><strong>Spaces</strong>에서 인기 AI 앱 체험해보기</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div>AI 이미지 생성으로 <strong>그림 만들어보기</strong></div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div>배경 제거 AI로 <strong>사진 편집</strong>해보기</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div>마음에 드는 모델에 <strong>좋아요(♥)</strong> 누르기</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div>Models 메뉴에서 <strong>다양한 AI 모델</strong> 둘러보기</div>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>허깅페이스는 계속 발전하고 있습니다.</strong> 매일 새로운 AI 모델과 앱이 올라오고 있으니, 가끔 방문하여 최신 AI 트렌드를 확인해보세요.</div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">❓</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>허깅페이스는 무료인가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>기본적으로 무료입니다.</strong> 회원가입, AI 모델 체험, Spaces 사용, HuggingChat 등 대부분의 기능을 무료로 이용할 수 있습니다. 다만 대용량 사용이나 빠른 속도가 필요한 경우 유료 플랜(Pro: 월 $9)이 있지만, 일반 사용에는 무료로 충분합니다.</div>
+      </details>
+
+      <details>
+        <summary>프로그래밍을 모르는데 사용할 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>네, 물론입니다!</strong> HuggingChat은 ChatGPT처럼 대화만 하면 되고, Spaces는 웹사이트처럼 클릭만으로 AI를 체험할 수 있습니다. 프로그래밍 지식이 전혀 없어도 충분히 사용할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>한국어를 지원하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">허깅페이스 <strong>웹사이트 자체는 영어</strong>로 되어 있지만, 많은 AI 모델이 한국어를 지원합니다. HuggingChat에서 한국어로 대화할 수 있고, 번역 모델이나 한국어 텍스트 생성 모델도 있습니다. 이미지 생성은 영어 입력이 더 좋은 결과를 줍니다.</div>
+      </details>
+
+      <details>
+        <summary>ChatGPT와 뭐가 다른가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">ChatGPT는 <strong>하나의 AI 서비스</strong>이고, 허깅페이스는 <strong>수많은 AI 모델을 모아놓은 플랫폼</strong>입니다. ChatGPT에서는 OpenAI가 만든 GPT 모델만 사용할 수 있지만, 허깅페이스에서는 Meta, Google, Mistral 등 다양한 회사와 개인이 만든 100만 개 이상의 AI 모델을 체험할 수 있습니다. 쇼핑에 비유하면 ChatGPT는 「브랜드 직영점」, 허깅페이스는 「대형 쇼핑몰」과 같습니다.</div>
+      </details>
+
+      <details>
+        <summary>Spaces 앱이 로딩 중이라고만 뜨는데 어떻게 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">Spaces 앱은 사용자가 없으면 <strong>잠자기(Sleep) 상태</strong>가 됩니다. 처음 접속하면 깨어나는 데 1~2분 정도 걸립니다. 「Building」이나 「Restarting」이라는 메시지가 나오면 정상이니 기다려주세요. 5분 이상 걸리면 페이지를 새로고침하거나 다른 비슷한 Spaces를 찾아보세요.</div>
+      </details>
+
+      <details>
+        <summary>AI가 만든 이미지를 자유롭게 써도 되나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">모델마다 <strong>라이선스(사용 조건)가 다릅니다.</strong> 개인적인 용도(SNS 프로필, 카카오톡 배경 등)로는 대부분 자유롭게 사용할 수 있습니다. 하지만 상업적 용도(판매, 광고 등)로 사용하려면 해당 모델의 라이선스를 확인하세요. 모델 페이지에서 「License」 항목을 보면 됩니다.</div>
+      </details>
+
+      <details>
+        <summary>스마트폰에서도 사용할 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>네, 스마트폰 웹브라우저에서도 사용할 수 있습니다.</strong> 별도의 앱 설치 없이 크롬이나 사파리에서 huggingface.co에 접속하면 됩니다. HuggingChat과 Spaces 모두 스마트폰에서 이용 가능하지만, 화면이 작아 PC에서 사용하는 것이 더 편리합니다.</div>
+      </details>
+
+      <details>
+        <summary>개인정보가 유출될 위험은 없나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">허깅페이스는 신뢰할 수 있는 글로벌 플랫폼이지만, AI에 입력하는 내용은 모델 개선에 활용될 수 있습니다. <strong>주민등록번호, 계좌번호, 비밀번호 등 민감한 개인정보는 AI에 입력하지 마세요.</strong> 일반적인 질문이나 이미지 생성 등은 안전하게 사용할 수 있습니다.</div>
+      </details>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🤗</div><h2>핵심 정리</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🌐</span>
+          <h3>접속 주소</h3>
+        </div>
+        <p><strong>huggingface.co</strong><br>웹브라우저에서 바로 접속</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">💬</span>
+          <h3>AI 채팅</h3>
+        </div>
+        <p><strong>huggingface.co/chat</strong><br>무료 AI 채팅 서비스</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🚀</span>
+          <h3>AI 체험</h3>
+        </div>
+        <p><strong>Spaces</strong> 메뉴에서<br>다양한 AI 앱 체험</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🤖</span>
+          <h3>AI 모델</h3>
+        </div>
+        <p><strong>Models</strong> 메뉴에서<br>100만+ AI 모델 검색</p>
+      </div>
+    </div>
+
+    <div class="alert a-ok" style="margin-top: 20px;">
+      <span class="a-icon">🤗</span>
+      <div><strong>허깅페이스와 함께 AI 세계를 탐험해보세요!</strong> 처음에는 HuggingChat과 인기 Spaces부터 시작하고, 익숙해지면 다양한 AI 모델을 직접 체험해보세요. AI는 어렵지 않습니다!</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
