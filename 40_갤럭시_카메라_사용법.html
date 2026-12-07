@@ -1,0 +1,1382 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>갤럭시 카메라 사용법</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg: #FFFBF5;
+    --surface: #FFFFFF;
+    --fg: #1A1510;
+    --fg-sub: #3D3528;
+    --fg-muted: #7A7060;
+    --accent: #FF9D00;
+    --accent-fg: #FFFFFF;
+    --accent-light: #FFF8EB;
+    --accent-mid: #E68E00;
+    --accent-deep: #CC7D00;
+    --yellow-dark: #451A00;
+    --yellow-light: #FFF8EB;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --warn: #DC2626;
+    --warn-light: #FEF2F2;
+    --green: #16A34A;
+    --green-light: #F0FDF4;
+    --orange: #EA580C;
+    --orange-light: #FFF7ED;
+    --border: #E8DFD2;
+    --shadow: 0 2px 14px rgba(30,20,10,0.07);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #110F0D;
+      --surface: #1C1916;
+      --fg: #E0DAD2;
+      --fg-sub: #B0A898;
+      --fg-muted: #6A6050;
+      --accent: #FFB840;
+      --accent-fg: #1A0F00;
+      --accent-light: #221A0A;
+      --accent-mid: #FFD080;
+      --accent-deep: #FFB840;
+      --yellow-dark: #FECAAB;
+      --yellow-light: #221A0A;
+      --blue: #5B9BFF;
+      --blue-light: #0A1428;
+      --warn: #EF4444;
+      --warn-light: #220A0A;
+      --green: #4ADE80;
+      --green-light: #052E16;
+      --orange: #FB923C;
+      --orange-light: #1C1004;
+      --border: #2E2820;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #110F0D;
+    --surface: #1C1916;
+    --fg: #E0DAD2;
+    --fg-sub: #B0A898;
+    --fg-muted: #6A6050;
+    --accent: #FFB840;
+    --accent-fg: #1A0F00;
+    --accent-light: #221A0A;
+    --accent-mid: #FFD080;
+    --accent-deep: #FFB840;
+    --yellow-dark: #FECAAB;
+    --yellow-light: #221A0A;
+    --blue: #5B9BFF;
+    --blue-light: #0A1428;
+    --warn: #EF4444;
+    --warn-light: #220A0A;
+    --green: #4ADE80;
+    --green-light: #052E16;
+    --orange: #FB923C;
+    --orange-light: #1C1004;
+    --border: #2E2820;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, #1b2a4a 0%, #243454 40%, #3a4a6a 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,157,0,0.12);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,157,0,0.08);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    font-size: 90px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 30px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(255,184,64,0.25);
+    border: 1px solid rgba(255,208,128,0.4);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--yellow-dark);
+    color: var(--accent);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sh-icon {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .sh-icon {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--yellow-dark);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mh-num {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .mh-num {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-body { min-width: 0; }
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--green-light); color: var(--green); }
+  .a-warn { background: var(--accent-light);  color: var(--accent); }
+  .a-blue { background: var(--blue-light);  color: var(--blue); }
+  .a-org  { background: var(--warn-light); color: var(--warn); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+  thead { background: var(--yellow-dark); color: var(--accent); }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) thead { background: var(--accent); color: var(--accent-fg); }
+  }
+  :root[data-theme="dark"] thead { background: var(--accent); color: var(--accent-fg); }
+
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--green-light); color: var(--green); }
+  .co { background: var(--orange-light); color: var(--orange); }
+  .cw { background: var(--accent-light);  color: var(--accent); }
+  .cb { background: var(--blue-light);  color: var(--blue); }
+
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .checklist h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cl-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.6;
+  }
+
+  .cl-item:last-child { border-bottom: none; }
+
+  .cl-check {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-deco" aria-hidden="true">📷</div>
+
+  <div class="hero-top">
+    <div class="app-icon">📸</div>
+    <div>
+      <div class="hero-label">스마트폰 · 카메라</div>
+      <div class="hero-appname">갤럭시 카메라</div>
+    </div>
+  </div>
+  <h1>사진을 더 잘 찍고 싶을 때 꼭 알아야 할 기능</h1>
+  <p>갤럭시 스마트폰 카메라의 기본 사용법부터 AI 편집까지, 설정 몇 가지만 바꿔도 사진이 확 달라집니다. 복잡한 기술 없이 누구나 따라 할 수 있습니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📷 사진 촬영</span>
+    <span class="hero-tag">🤖 AI 편집</span>
+    <span class="hero-tag">⚙️ 카메라 설정</span>
+    <span class="hero-tag">🌙 야간 모드</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">카메라 소개</button>
+    <button class="nav-tab" role="tab" data-sec="open">카메라 열기</button>
+    <button class="nav-tab" role="tab" data-sec="settings">기본 설정</button>
+    <button class="nav-tab" role="tab" data-sec="modes">촬영 모드</button>
+    <button class="nav-tab" role="tab" data-sec="ai">AI 편집</button>
+    <button class="nav-tab" role="tab" data-sec="tips">촬영 팁</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- 1. 카메라 소개 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">📷 갤럭시 카메라란?</div>
+      <div class="sb-row"><span class="sb-label">앱 이름</span><span class="sb-val"><strong>카메라</strong> — 갤럭시 스마트폰에 기본 설치된 촬영 앱</span></div>
+      <div class="sb-row"><span class="sb-label">주요 기능</span><span class="sb-val">사진 촬영, 동영상 녹화, 인물사진, 야간 촬영, AI 편집</span></div>
+      <div class="sb-row"><span class="sb-label">촬영 모드</span><span class="sb-val">사진, 동영상, 인물사진, 야간, 프로, 음식, 파노라마 등 <strong>13가지</strong></span></div>
+      <div class="sb-row"><span class="sb-label">AI 기능</span><span class="sb-val">장면 최적화, AI 지우개, 포토 어시스트(자연어 편집), Nightography</span></div>
+      <div class="sb-row"><span class="sb-label">핵심 포인트</span><span class="sb-val"><strong>사진 모드 하나만 써도 AI가 자동으로 최적 설정 적용</strong></span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">⭐</div><h2>갤럭시 카메라의 핵심 특징</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">🤖</span>
+        <h3>AI 장면 인식</h3>
+        <p>음식, 풍경, 인물 등 30가지 이상의 장면을 AI가 자동 인식하여 색감과 밝기를 최적화합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🌙</span>
+        <h3>야간 촬영</h3>
+        <p>플래시 없이도 어두운 곳에서 밝고 선명한 사진을 찍을 수 있는 Nightography 기능을 제공합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">👤</span>
+        <h3>인물사진 모드</h3>
+        <p>배경을 자연스럽게 흐리게 만들어 인물이 돋보이게 합니다. 블러 강도는 촬영 후에도 조절 가능합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">✨</span>
+        <h3>AI 편집</h3>
+        <p>촬영 후 갤러리에서 AI 지우개, 포토 어시스트 등으로 사진을 쉽게 보정할 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🔊</span>
+        <h3>음성 촬영</h3>
+        <p>「찍어」, 「웃어」, 「치즈」 등 음성 명령으로 셔터를 작동할 수 있어 단체 사진에 편리합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🔍</span>
+        <h3>줌 촬영</h3>
+        <p>0.5배 초광각부터 최대 100배 줌까지 다양한 화각으로 촬영할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">💡</span>
+      <div><strong>복잡한 설정은 몰라도 됩니다!</strong> 갤럭시 카메라는 AI가 장면을 자동으로 인식해서 최적 설정을 적용합니다. 사진 모드에서 셔터 버튼만 누르면 좋은 사진이 나옵니다. 이 강의에서는 사진을 더 잘 찍기 위한 간단한 설정과 팁을 알려드립니다.</div>
+    </div>
+  </section>
+
+  <!-- 2. 카메라 열기 -->
+  <section id="open" hidden>
+    <div class="sh"><div class="sh-icon">📱</div><h2>카메라 앱 여는 방법 4가지</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>홈 화면에서 열기</h3>
+          <p>가장 기본적인 방법입니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>카메라 아이콘 찾기</h4>
+            <p>홈 화면에서 <strong>카메라 아이콘</strong>을 찾습니다. 카메라 모양의 아이콘입니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>아이콘 톡 누르기</h4>
+            <p>카메라 아이콘을 한 번 톡 누르면 카메라 앱이 열립니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>잠금 화면에서 열기</h3>
+          <p>잠금을 풀지 않아도 바로 촬영할 수 있습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>잠금 화면 확인</h4>
+            <p>잠금 화면 오른쪽 아래에 <strong>카메라 아이콘</strong>이 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>위로 쓸어 올리기</h4>
+            <p>카메라 아이콘을 <strong>위로 쓸어 올리면</strong> 카메라가 바로 켜집니다.</p>
+            <div class="ms-tip">💡 잠금을 풀지 않고 촬영한 사진도 갤러리에 저장됩니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>측면 버튼으로 열기 (가장 빠름)</h3>
+          <p>어떤 화면에서든 바로 열 수 있습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>기능 활성화 (최초 1회)</h4>
+            <p><strong>설정</strong> 앱 → <strong>고급 기능</strong> → <strong>측면 버튼</strong> → 「두 번 누르기」에서 <strong>「카메라 빠른 실행」</strong>을 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>측면 버튼 두 번 누르기</h4>
+            <p>스마트폰 옆면의 <strong>측면 버튼을 빠르게 두 번</strong> 누르면 카메라가 바로 켜집니다.</p>
+            <div class="ms-tip">💡 가장 빠른 방법입니다! 주머니에서 꺼내자마자 촬영할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">4</div>
+        <div class="mh-info">
+          <h3>음성으로 열기</h3>
+          <p>손을 쓰기 어려울 때 편리합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>빅스비 호출</h4>
+            <p><strong>「하이 빅스비, 카메라 열어줘」</strong>라고 말하면 카메라가 열립니다.</p>
+            <div class="ms-tip">💡 빅스비 음성 호출 기능이 켜져 있어야 합니다. (설정 → 빅스비)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">⚡</span>
+      <div><strong>추천: 측면 버튼 두 번 누르기!</strong> 한 번 설정해두면 어떤 상황에서든 가장 빠르게 카메라를 열 수 있습니다. 순간을 놓치지 않는 가장 좋은 방법입니다.</div>
+    </div>
+  </section>
+
+  <!-- 3. 기본 설정 -->
+  <section id="settings" hidden>
+    <div class="sh"><div class="sh-icon">⚙️</div><h2>처음 한 번만 바꿔두면 되는 설정</h2></div>
+
+    <p style="font-size:14px;color:var(--fg-sub);margin-bottom:20px;line-height:1.65">카메라 앱 → 왼쪽 위 <strong>톱니바퀴(⚙️) 아이콘</strong>을 누르면 설정 화면이 열립니다. 아래 항목만 바꿔두면 됩니다.</p>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>격자선 켜기 <span class="chip cg">필수</span></h3>
+          <p>구도를 잡고 수평을 맞추는 데 도움을 줍니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>설정 경로</h4>
+            <p>카메라 설정 → <strong>촬영 가이드</strong> → <strong>격자선 ON</strong></p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>효과</h4>
+            <p>화면에 가로 2줄, 세로 2줄이 나타납니다. <strong>줄이 만나는 교차점</strong>에 찍고 싶은 대상을 놓으면 안정적인 구도가 됩니다.</p>
+            <div class="ms-tip">💡 수직/수평 안내선도 함께 켜두면 사진이 기울어지는 것을 방지할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>장면 최적화 켜기 <span class="chip cg">필수</span></h3>
+          <p>AI가 장면을 자동으로 인식하여 색감을 조절합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>설정 경로</h4>
+            <p>카메라 설정 → <strong>장면 최적화 ON</strong></p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>효과</h4>
+            <p>음식, 꽃, 풍경, 인물 등 <strong>30가지 이상의 장면</strong>을 AI가 구분해서 색감과 밝기를 자동으로 맞춰줍니다. 한 번 켜두면 계속 작동합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>볼륨 버튼 촬영 활성화</h3>
+          <p>화면을 누르지 않아도 촬영할 수 있습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>설정 경로</h4>
+            <p>카메라 설정 → <strong>촬영 방법</strong> → <strong>볼륨 버튼으로 촬영</strong> 활성화</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>효과</h4>
+            <p>스마트폰 옆면의 <strong>볼륨 버튼</strong>을 눌러 촬영할 수 있습니다. 화면 셔터 버튼을 누를 때보다 <strong>손떨림이 적어</strong> 더 선명한 사진을 찍을 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📐</div><h2>추천 촬영 설정값</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>설정 항목</th><th>추천 값</th><th>이유</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>사진 비율</strong></td><td>3:4 (기본)</td><td>센서 최적 비율, 화질 손실 없음</td></tr>
+          <tr><td><strong>해상도</strong></td><td>12MP</td><td>가장 빠르고 실용적, 저장 공간 절약</td></tr>
+          <tr><td><strong>자동 HDR</strong></td><td>ON</td><td>역광에서 밝고 어두운 부분 모두 살림</td></tr>
+          <tr><td><strong>대상 추적 AF</strong></td><td>ON</td><td>움직이는 대상을 자동으로 초점 추적</td></tr>
+          <tr><td><strong>설정 유지</strong></td><td>ON</td><td>앱을 껐다 켜도 마지막 설정이 유지됨</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>50MP, 200MP 고해상도는 언제 쓰나요?</strong> 사진을 크게 인쇄하거나 세밀한 부분을 확대하고 싶을 때 사용합니다. 일상 촬영에는 12MP로 충분하고, 고해상도는 저장 공간을 많이 차지합니다.</div>
+    </div>
+  </section>
+
+  <!-- 4. 촬영 모드 -->
+  <section id="modes" hidden>
+    <div class="sh"><div class="sh-icon">📸</div><h2>카메라 모드 사용법</h2></div>
+
+    <p style="font-size:14px;color:var(--fg-sub);margin-bottom:20px;line-height:1.65">카메라 화면 아래쪽에서 좌우로 스와이프하면 모드를 바꿀 수 있습니다. <strong>「더보기」</strong>를 누르면 추가 모드가 나타납니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>모드</th><th>설명</th><th>위치</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>사진</strong></td><td>AI가 장면을 자동 인식하여 최적 설정 적용. 가장 많이 사용하는 기본 모드</td><td>기본 탭</td></tr>
+          <tr><td><strong>동영상</strong></td><td>동영상 녹화. 녹화 중 사진 캡처도 가능</td><td>기본 탭</td></tr>
+          <tr><td><strong>인물사진</strong></td><td>배경을 흐리게(보케) 처리하여 인물을 돋보이게 함</td><td>기본 탭</td></tr>
+          <tr><td><strong>야간</strong></td><td>플래시 없이 어두운 곳에서 밝은 사진 촬영</td><td>더보기</td></tr>
+          <tr><td><strong>음식</strong></td><td>원형 프레임으로 음식에 초점, 색온도 조절 가능</td><td>더보기</td></tr>
+          <tr><td><strong>파노라마</strong></td><td>넓은 풍경을 한 장으로 촬영</td><td>더보기</td></tr>
+          <tr><td><strong>프로</strong></td><td>ISO, 셔터 속도, 초점 등 수동 조절</td><td>더보기</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">👤</div><h2>인물사진 모드</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">📷</div>
+        <div class="mh-info">
+          <h3>인물사진 찍는 방법</h3>
+          <p>배경을 흐리게 만들어 인물이 돋보이는 사진을 찍습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>인물사진 모드 선택</h4>
+            <p>카메라 하단에서 <strong>「인물사진」</strong>을 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>얼굴 터치로 초점 맞추기</h4>
+            <p>화면에서 <strong>인물의 얼굴을 한 번 톡 터치</strong>하면 초점이 맞춰집니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>블러 강도 조절 (선택)</h4>
+            <p>화면의 블러 조절 바를 움직여 <strong>배경 흐림 정도</strong>를 조절합니다. 촬영 후 갤러리에서도 변경 가능합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>셔터 버튼 누르기</h4>
+            <p>셔터 버튼을 눌러 촬영합니다.</p>
+            <div class="ms-tip">💡 조명이 충분한 환경에서 가장 좋은 결과가 나옵니다. 역광은 피하세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🍽️</div><h2>음식 모드</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">🍔</div>
+        <div class="mh-info">
+          <h3>음식 맛있게 찍는 방법</h3>
+          <p>음식에 초점을 맞추고 따뜻한 색감으로 촬영합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>음식 모드 선택</h4>
+            <p>카메라 → <strong>더보기</strong> → <strong>「음식」</strong> 모드를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>원형 프레임 위치 조절</h4>
+            <p>화면에 나타나는 <strong>원형 프레임</strong>을 음식 위에 맞춥니다. 프레임 안쪽은 선명하고 바깥은 흐려집니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>색온도 조절</h4>
+            <p>화면의 <strong>색온도 슬라이더</strong>를 따뜻한 쪽으로 살짝 올리면 음식이 더 맛있어 보입니다.</p>
+            <div class="ms-tip">💡 2배 줌을 살짝 쓰면 더 자연스러운 원근감이 나옵니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🌙</div><h2>야간 모드</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">🌃</div>
+        <div class="mh-info">
+          <h3>어두운 곳에서 밝게 찍는 방법</h3>
+          <p>플래시 없이도 선명한 야간 사진을 촬영합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>야간 모드 활성화</h4>
+            <p>사진 모드에서 화면 위쪽의 <strong>달 모양 아이콘(🌙)</strong>을 누르면 야간 모드가 켜집니다. 또는 더보기 → 야간 모드를 선택합니다.</p>
+            <div class="ms-tip">💡 최신 갤럭시(S26)에서는 어두운 곳을 감지하면 자동으로 야간 모드를 제안합니다.</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>흔들리지 않게 잡기</h4>
+            <p>야간 촬영은 <strong>노출 시간이 길어</strong>서 흔들림에 민감합니다. 양손으로 꽉 잡고 팔꿈치를 몸에 붙여 고정합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>셔터 누르고 기다리기</h4>
+            <p>셔터를 누른 뒤 <strong>촬영이 끝날 때까지 움직이지 않고</strong> 기다립니다. 카메라가 여러 장을 합성하여 밝고 선명한 사진을 만들어 줍니다.</p>
+            <div class="ms-tip">💡 플래시는 OFF가 더 자연스러운 결과를 만듭니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AI 편집 -->
+  <section id="ai" hidden>
+    <div class="sh"><div class="sh-icon">✨</div><h2>갤러리 앱에서 사진 편집하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>자동 보정 (가장 쉬운 방법)</h3>
+          <p>버튼 하나로 AI가 밝기와 색감을 보정합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>갤러리에서 사진 열기</h4>
+            <p><strong>갤러리</strong> 앱에서 편집하고 싶은 사진을 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>편집 아이콘 누르기</h4>
+            <p>화면 아래쪽의 <strong>연필 모양 아이콘(✏️)</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>자동 조정 누르기</h4>
+            <p><strong>「자동 조정」</strong> 버튼을 누르면 AI가 밝기, 대비, 채도를 한꺼번에 보정합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>저장</h4>
+            <p><strong>저장</strong> 버튼을 눌러 완료합니다.</p>
+            <div class="ms-tip">💡 원본은 그대로 보존됩니다. 마음에 안 들면 편집을 되돌릴 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🧹</div><h2>AI 지우개 — 불필요한 물체 지우기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>사진에서 사물이나 사람 지우기</h3>
+          <p>AI가 빈자리를 자연스럽게 채워줍니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>편집 화면 열기</h4>
+            <p>갤러리에서 사진 → <strong>연필 아이콘</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>AI 지우개 선택</h4>
+            <p>편집 도구에서 <strong>「AI 지우개」</strong>를 선택합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>지울 대상 표시</h4>
+            <p>지우고 싶은 대상을 <strong>손가락으로 동그라미</strong> 치거나 터치합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>결과 확인 및 저장</h4>
+            <p>AI가 주변 배경과 어울리게 빈자리를 채워줍니다. 만족스러우면 <strong>저장</strong>합니다.</p>
+            <div class="ms-tip">💡 배경의 행인, 거슬리는 물체, 그림자 등을 깔끔하게 제거할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">💬</div><h2>포토 어시스트 — 말로 편집하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>자연어로 사진 편집하기</h3>
+          <p>갤럭시 S24 이후 모델에서 사용 가능합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>포토 어시스트 열기</h4>
+            <p>갤러리에서 사진 → <strong>포토 어시스트 아이콘</strong>을 누릅니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>원하는 편집 내용 입력</h4>
+            <p>원하는 작업을 <strong>글자로 입력하거나 음성으로 말합니다.</strong></p>
+            <p>예시: 「배경을 바꿔줘」, 「여기 사람 지워줘」, 「하늘을 더 파랗게」</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>결과 확인 및 저장</h4>
+            <p>AI가 편집한 결과를 확인하고 마음에 들면 <strong>저장</strong>합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">💡</span>
+      <div><strong>편집 값 복사 붙여넣기!</strong> 한 사진에 적용한 밝기, 대비 등의 편집 값을 다른 사진에 그대로 붙여넣을 수 있습니다. 같은 장소에서 찍은 사진 여러 장을 한꺼번에 보정할 때 편리합니다.</div>
+    </div>
+  </section>
+
+  <!-- 6. 촬영 팁 -->
+  <section id="tips" hidden>
+    <div class="sh"><div class="sh-icon">🎯</div><h2>사진이 잘 나오는 습관</h2></div>
+
+    <div class="checklist">
+      <h3>📱 카메라 잡는 자세</h3>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div><strong>양손 사용:</strong> 양손으로 스마트폰을 감싸 쥐고 팔꿈치를 몸에 붙여 흔들림을 최소화합니다.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div><strong>가로 촬영:</strong> 오른손 검지와 새끼손가락으로 위아래를 감싸고, 왼손으로 아래를 받칩니다.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div><strong>세로 촬영:</strong> 왼손으로 하단을, 오른손은 측면을 잡아 안정적으로 고정합니다.</div>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <h3>📷 촬영 전 체크리스트</h3>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div><strong>렌즈 닦기:</strong> 촬영 전에 후면 카메라 렌즈를 부드러운 천으로 한 번 닦아줍니다. 지문이 묻으면 사진이 뿌옇게 나옵니다.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div><strong>초점 맞추기:</strong> 찍고 싶은 대상을 화면에서 한 번 톡 터치하면 초점이 맞춰집니다.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">✓</div>
+        <div><strong>밝기 조절:</strong> 초점을 맞춘 후 화면의 해(☀) 아이콘을 위아래로 드래그하면 밝기를 조절할 수 있습니다.</div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📌</div><h2>알아두면 좋은 촬영 팁</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">🔊</span>
+        <h3>음성 명령 촬영</h3>
+        <p>「찍어」, 「웃어」, 「치즈」로 셔터를 작동할 수 있습니다. 단체 사진에 유용합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🔘</span>
+        <h3>플로팅 셔터</h3>
+        <p>셔터 버튼을 화면에서 원하는 위치로 이동할 수 있습니다. 편한 곳에 놓고 촬영하세요.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🔍</span>
+        <h3>줌은 3배까지만</h3>
+        <p>10배 이상 줌은 화질이 급격히 떨어집니다. 가능하면 직접 가까이 다가가서 찍으세요.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">💾</span>
+        <h3>12MP로 충분</h3>
+        <p>일상 사진은 12MP가 가장 빠르고 실용적입니다. 고해상도는 저장 공간을 많이 차지합니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-org">
+      <span class="a-icon">⚠️</span>
+      <div><strong>플래시 주의:</strong> 실내에서 플래시를 사용하면 얼굴이 하얗게 나올 수 있습니다. 플래시는 자동(AUTO) 또는 OFF로 설정해 두세요. 야간 모드가 플래시보다 자연스러운 사진을 만들어 줍니다.</div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">❓</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>카메라 모드가 너무 많은데, 어떤 걸 써야 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>「사진」 모드 하나면 충분합니다.</strong> AI 장면 최적화가 켜져 있으면 음식, 풍경, 인물 등을 자동으로 인식하여 색감과 밝기를 맞춰줍니다. 배경을 흐리게 하고 싶을 때만 「인물사진」 모드, 어두운 곳에서는 「야간」 모드를 사용하면 됩니다.</div>
+      </details>
+
+      <details>
+        <summary>사진이 흐릿하게 나오는 이유가 뭔가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">가장 흔한 원인은 세 가지입니다.<br><br>
+        <strong>1. 손떨림</strong> — 양손으로 잡고 팔꿈치를 몸에 붙이세요. 볼륨 버튼으로 촬영하면 흔들림이 줄어듭니다.<br>
+        <strong>2. 렌즈 오염</strong> — 후면 카메라 렌즈에 지문이 묻어 있으면 사진이 뿌옇게 나옵니다. 부드러운 천으로 닦아주세요.<br>
+        <strong>3. 초점 미맞춤</strong> — 찍고 싶은 대상을 화면에서 한 번 톡 터치해 초점을 맞추세요.</div>
+      </details>
+
+      <details>
+        <summary>볼륨 버튼으로 촬영하는 방법은? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">카메라 앱 → 설정(톱니바퀴) → <strong>촬영 방법</strong> → <strong>「볼륨 버튼으로 촬영」</strong>을 켜면 됩니다. 이후 카메라 앱에서 옆면의 볼륨 버튼을 누르면 사진이 찍힙니다. 화면을 터치할 때보다 손떨림이 적어 더 선명한 사진을 얻을 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>AI 지우개는 어디서 사용하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>갤러리</strong> 앱에서 사진을 열고 → 아래쪽 <strong>연필 아이콘(편집)</strong>을 누른 뒤 → <strong>「AI 지우개」</strong> 도구를 선택합니다. 지우고 싶은 대상을 손가락으로 동그라미 치면 AI가 자연스럽게 제거하고 빈자리를 채워줍니다.</div>
+      </details>
+
+      <details>
+        <summary>포토 어시스트가 뭔가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>자연어(말)로 사진을 편집하는 AI 기능</strong>입니다. 갤럭시 S24 이후 모델에서 사용할 수 있습니다. 갤러리에서 사진을 열고 포토 어시스트 아이콘을 누른 뒤, 「배경을 바꿔줘」, 「이 사람 지워줘」 같은 말을 입력하면 AI가 편집해 줍니다.</div>
+      </details>
+
+      <details>
+        <summary>사진 해상도는 뭘로 설정해야 하나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>12MP를 추천합니다.</strong> 일상 촬영에 가장 빠르고 실용적이며, 카카오톡이나 인스타그램에 올리기에 충분한 화질입니다. 50MP나 200MP는 사진 한 장에 수십 MB씩 차지해서 저장 공간이 빠르게 줄어들고, 연사 속도도 느려집니다.</div>
+      </details>
+
+      <details>
+        <summary>음성으로 사진을 찍을 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>네, 가능합니다!</strong> 카메라 앱에서 <strong>「찍어」, 「웃어」, 「치즈」</strong> 중 하나를 말하면 셔터가 작동합니다. 단체 사진을 찍을 때 타이머 대신 사용하면 편리합니다. 카메라 설정 → 촬영 방법에서 음성 명령을 활성화해 두세요.</div>
+      </details>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📷</div><h2>핵심 정리</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📸</span>
+          <h3>기본 촬영</h3>
+        </div>
+        <p><strong>사진 모드</strong><br>AI가 자동으로 최적 설정</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">⚙️</span>
+          <h3>필수 설정</h3>
+        </div>
+        <p><strong>격자선 + 장면 최적화</strong><br>이 두 가지만 켜두세요</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🌙</span>
+          <h3>야간 촬영</h3>
+        </div>
+        <p><strong>달 아이콘 탭</strong><br>플래시 없이 밝은 사진</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">✨</span>
+          <h3>AI 편집</h3>
+        </div>
+        <p><strong>갤러리 → 연필 아이콘</strong><br>자동 보정 또는 AI 지우개</p>
+      </div>
+    </div>
+
+    <div class="alert a-ok" style="margin-top: 20px;">
+      <span class="a-icon">📷</span>
+      <div><strong>갤럭시 카메라로 소중한 순간을 담아보세요!</strong> 사진 모드에서 셔터 버튼 하나만 누르면 AI가 나머지를 알아서 해줍니다. 격자선을 켜고, 렌즈를 닦고, 대상을 터치해서 초점을 맞추는 것. 이 세 가지만 기억하시면 됩니다.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
