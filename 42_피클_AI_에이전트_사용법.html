@@ -1,0 +1,1259 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>피클 AI 에이전트 사용법</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg: #FFFBF5;
+    --surface: #FFFFFF;
+    --fg: #1A1510;
+    --fg-sub: #3D3528;
+    --fg-muted: #7A7060;
+    --accent: #FF9D00;
+    --accent-fg: #FFFFFF;
+    --accent-light: #FFF8EB;
+    --accent-mid: #E68E00;
+    --accent-deep: #CC7D00;
+    --yellow-dark: #451A00;
+    --yellow-light: #FFF8EB;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --warn: #DC2626;
+    --warn-light: #FEF2F2;
+    --green: #16A34A;
+    --green-light: #F0FDF4;
+    --orange: #EA580C;
+    --orange-light: #FFF7ED;
+    --border: #E8DFD2;
+    --shadow: 0 2px 14px rgba(30,20,10,0.07);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #110F0D;
+      --surface: #1C1916;
+      --fg: #E0DAD2;
+      --fg-sub: #B0A898;
+      --fg-muted: #6A6050;
+      --accent: #FFB840;
+      --accent-fg: #1A0F00;
+      --accent-light: #221A0A;
+      --accent-mid: #FFD080;
+      --accent-deep: #FFB840;
+      --yellow-dark: #FECAAB;
+      --yellow-light: #221A0A;
+      --blue: #5B9BFF;
+      --blue-light: #0A1428;
+      --warn: #EF4444;
+      --warn-light: #220A0A;
+      --green: #4ADE80;
+      --green-light: #052E16;
+      --orange: #FB923C;
+      --orange-light: #1C1004;
+      --border: #2E2820;
+      --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #110F0D;
+    --surface: #1C1916;
+    --fg: #E0DAD2;
+    --fg-sub: #B0A898;
+    --fg-muted: #6A6050;
+    --accent: #FFB840;
+    --accent-fg: #1A0F00;
+    --accent-light: #221A0A;
+    --accent-mid: #FFD080;
+    --accent-deep: #FFB840;
+    --yellow-dark: #FECAAB;
+    --yellow-light: #221A0A;
+    --blue: #5B9BFF;
+    --blue-light: #0A1428;
+    --warn: #EF4444;
+    --warn-light: #220A0A;
+    --green: #4ADE80;
+    --green-light: #052E16;
+    --orange: #FB923C;
+    --orange-light: #1C1004;
+    --border: #2E2820;
+    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, #1b2a4a 0%, #243556 40%, #2d4068 70%, #1b2a4a 100%);
+    color: #fff;
+    padding: 52px max(28px, env(safe-area-inset-left, 0px)) 44px;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -50px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,157,0,0.12);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,157,0,0.08);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: max(28px, env(safe-area-inset-right, 16px));
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    font-size: 90px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-icon {
+    width: 58px; height: 58px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 30px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .hero-appname {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(255,184,64,0.25);
+    border: 1px solid rgba(255,208,128,0.4);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--surface);
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 13px 15px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .content {
+    padding-block: 30px 60px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  section { margin-bottom: 40px; }
+  section[hidden] { display: none !important; }
+
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .sh-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--yellow-dark);
+    color: var(--accent);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sh-icon {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .sh-icon {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .sh h2 { font-size: 17px; font-weight: 700; }
+
+  .summary-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sb-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 12px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .sb-label {
+    color: var(--fg-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding-top: 2px;
+  }
+
+  .sb-val { color: var(--fg-sub); line-height: 1.6; }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .fc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .fc-emoji { font-size: 24px; margin-bottom: 10px; display: block; }
+  .fc h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .fc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.6; }
+
+  .method-block { margin-bottom: 32px; }
+
+  .method-head {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid var(--accent);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .mh-num {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--yellow-dark);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mh-num {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  :root[data-theme="dark"] .mh-num {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .mh-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .mh-info p  { font-size: 13px; color: var(--fg-sub); line-height: 1.5; }
+
+  .method-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ms {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ms-n {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-body { min-width: 0; }
+  .ms h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .ms p  { font-size: 13.5px; color: var(--fg-sub); line-height: 1.6; }
+  .ms-tip {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .alert {
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .a-ok   { background: var(--green-light); color: var(--green); }
+  .a-warn { background: var(--accent-light);  color: var(--accent); }
+  .a-blue { background: var(--blue-light);  color: var(--blue); }
+  .a-org  { background: var(--warn-light); color: var(--warn); }
+  .a-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .uc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .uc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uc-emoji { font-size: 20px; }
+  .uc h3 { font-size: 13.5px; font-weight: 700; }
+  .uc p  { font-size: 12.5px; color: var(--fg-sub); line-height: 1.55; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+  thead { background: var(--yellow-dark); color: var(--accent); }
+  th { padding: 11px 15px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 15px; border-top: 1px solid var(--border); color: var(--fg-sub); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) thead { background: var(--accent); color: var(--accent-fg); }
+  }
+  :root[data-theme="dark"] thead { background: var(--accent); color: var(--accent-fg); }
+
+  .faq { display: flex; flex-direction: column; gap: 9px; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    padding: 14px 17px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--fg);
+    gap: 10px;
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .s-ic { font-size: 11px; color: var(--fg-muted); flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .s-ic { transform: rotate(180deg); }
+
+  .fq-ans {
+    padding: 12px 17px 15px;
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.72;
+    border-top: 1px solid var(--border);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .cg { background: var(--green-light); color: var(--green); }
+  .co { background: var(--orange-light); color: var(--orange); }
+  .cw { background: var(--accent-light);  color: var(--accent); }
+  .cb { background: var(--blue-light);  color: var(--blue); }
+
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .checklist h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cl-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--fg-sub);
+    line-height: 1.6;
+  }
+
+  .cl-item:last-child { border-bottom: none; }
+
+  .cl-check {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 480px) {
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .use-grid  { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 40px 18px 36px; }
+    .hero-deco { display: none; }
+    .sb-row { grid-template-columns: 80px 1fr; }
+  }
+
+  @media (max-width: 360px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .use-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-deco" aria-hidden="true">🥒</div>
+
+  <div class="hero-top">
+    <div class="app-icon">🥒</div>
+    <div>
+      <div class="hero-label">AI 에이전트 · 생활 도구</div>
+      <div class="hero-appname">피클(Pickle) AI</div>
+    </div>
+  </div>
+  <h1>피클 AI 에이전트 — 전화·예약·주문을 대신하는 AI 비서</h1>
+  <p>채팅으로 부탁하면 식당에 전화를 걸고, 쇼핑몰에서 주문하고, KTX를 예매하는 AI 에이전트 앱입니다. 설치부터 사용법, 주의사항까지 알아봅니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📞 전화 대행</span>
+    <span class="hero-tag">🛒 쇼핑 주문</span>
+    <span class="hero-tag">🚄 예약·예매</span>
+    <span class="hero-tag">🧩 미니앱</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav-wrap">
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" role="tab" data-sec="intro">피클이란</button>
+    <button class="nav-tab" role="tab" data-sec="install">설치·가입</button>
+    <button class="nav-tab" role="tab" data-sec="usage">사용법</button>
+    <button class="nav-tab" role="tab" data-sec="pricing">요금제</button>
+    <button class="nav-tab" role="tab" data-sec="caution">주의사항</button>
+    <button class="nav-tab" role="tab" data-sec="faq">FAQ</button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- 1. 피클이란 -->
+  <section id="intro">
+    <div class="summary-box">
+      <div class="sb-title">🥒 피클(Pickle) AI 에이전트란?</div>
+      <div class="sb-row"><span class="sb-label">한줄 요약</span><span class="sb-val">채팅으로 부탁하면 <strong>전화, 예약, 주문, 검색</strong>을 사용자 대신 처리하는 AI 비서 앱</span></div>
+      <div class="sb-row"><span class="sb-label">개발사</span><span class="sb-val">Pickle, Inc. (미국 실리콘밸리, 2024년 9월 창업)</span></div>
+      <div class="sb-row"><span class="sb-label">대표</span><span class="sb-val">박채근 — 경희대 의대 출신, Y Combinator 투자 유치</span></div>
+      <div class="sb-row"><span class="sb-label">설치 환경</span><span class="sb-val"><strong>모바일 전용</strong> (iPhone iOS 17+, Android) · PC 버전 없음</span></div>
+      <div class="sb-row"><span class="sb-label">가격</span><span class="sb-val"><strong>한국 계정 무료</strong> (일일 사용 한도 있음)</span></div>
+      <div class="sb-row"><span class="sb-label">사용자 수</span><span class="sb-val">주간 117만 명, MAU 70만+ (2026년 12월 기준)</span></div>
+    </div>
+
+    <div class="sh"><div class="sh-icon">🤖</div><h2>기존 AI와 무엇이 다른가요?</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">💬</span>
+        <h3>기존 AI (ChatGPT 등)</h3>
+        <p>질문하면 <strong>답변(정보)</strong>을 알려줍니다. 직접 행동하지는 않습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🥒</span>
+        <h3>피클 AI 에이전트</h3>
+        <p>부탁하면 <strong>직접 전화를 걸고, 사이트에 접속해 클릭하고, 주문까지</strong> 처리합니다.</p>
+      </div>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div><strong>작동 원리:</strong> 피클은 가상 브라우저에서 사람처럼 화면을 보고 클릭하는 '컴퓨터 유즈(Computer Use)' 방식으로 작동합니다. 이용자별로 별도의 브라우저 환경이 격리되어 운영됩니다.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">⚡</div><h2>피클이 대신 해주는 일</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">📞</span>
+        <h3>전화 대행</h3>
+        <p>식당 예약, 병원 접수, 유치원 문의 등 직접 전화를 걸어 처리합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🛒</span>
+        <h3>쇼핑 · 주문</h3>
+        <p>쇼핑몰에 접속해 가격 비교, 장바구니 담기, 결제까지 처리합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🚄</span>
+        <h3>예약 · 예매</h3>
+        <p>KTX 예매, 호텔 예약, 식당 예약 등을 대신합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">📅</span>
+        <h3>일정 관리</h3>
+        <p>캘린더와 연동하여 약속을 관리합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">📧</span>
+        <h3>이메일 정리</h3>
+        <p>수신 이메일을 요약하고 정리합니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🧩</span>
+        <h3>미니앱 제작</h3>
+        <p>"가계부 만들어줘"라고 말하면 앱 안에서 쓸 수 있는 미니앱을 만들어 줍니다. (2026.12 신기능)</p>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">💡</span>
+      <div><strong>핵심 차이:</strong> 기존 AI는 "이 식당 번호가 02-XXX-XXXX입니다"라고 알려주지만, 피클은 직접 전화를 걸어 "내일 저녁 7시 2명 예약"을 잡아줍니다.</div>
+    </div>
+  </section>
+
+  <!-- 2. 설치·가입 -->
+  <section id="install" hidden>
+    <div class="sh"><div class="sh-icon">📲</div><h2>앱 설치하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">1</div>
+        <div class="mh-info">
+          <h3>앱스토어에서 검색하기</h3>
+          <p>정확한 앱을 찾아 설치합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱스토어 열기</h4>
+            <p>아이폰은 <strong>App Store</strong>, 안드로이드는 <strong>Google Play 스토어</strong>를 엽니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>'피클' 검색</h4>
+            <p>검색창에 <strong>「피클」</strong> 또는 <strong>「Pickle」</strong>을 입력합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>정확한 앱 확인</h4>
+            <p>앱 이름이 <strong>「피클: 나만의 AI 에이전트」</strong>이고, 제공자가 <strong>Pickle, Inc.</strong>인지 반드시 확인합니다.</p>
+            <div class="ms-tip">⚠️ 비슷한 이름의 다른 앱이 있으니 제공자명을 꼭 확인하세요!</div>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>설치 버튼 누르기</h4>
+            <p><strong>「설치」</strong> 또는 <strong>「받기」</strong> 버튼을 눌러 설치합니다.</p>
+            <div class="ms-tip">💡 아이폰은 iOS 17 이상이 필요합니다. 오래된 기종은 업데이트가 필요할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🔑</div><h2>가입하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">2</div>
+        <div class="mh-info">
+          <h3>계정 만들기</h3>
+          <p>4가지 방법 중 하나를 선택합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>앱 열기</h4>
+            <p>설치한 피클 앱을 실행합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>가입 방법 선택</h4>
+            <p>아래 4가지 중 편한 방법을 선택합니다.</p>
+            <p>① <strong>애플 계정</strong>으로 가입<br>② <strong>구글 계정</strong>으로 가입<br>③ <strong>카카오 계정</strong>으로 가입<br>④ <strong>휴대폰 번호</strong>로 가입</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>초대 링크 사용 (있는 경우)</h4>
+            <p>기존 사용자의 <strong>초대 링크</strong>가 있으면 바로 가입이 됩니다. 없으면 대기 명단에 등록됩니다.</p>
+            <div class="ms-tip">⚠️ 초대 링크를 받을 때 주소가 pickle.com 도메인인지 반드시 확인하세요. 피싱 사이트 주의!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🔗</div><h2>처음 설정하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">3</div>
+        <div class="mh-info">
+          <h3>서비스 연결하기</h3>
+          <p>피클이 대신 일할 수 있도록 서비스를 연동합니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>계정 정보 확인</h4>
+            <p><strong>「나의 피클」</strong> 탭에서 이름과 피클 ID를 확인합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>서비스 1~2개 먼저 연결</h4>
+            <p>캘린더 등 <strong>1~2개 서비스만 먼저</strong> 연결해 봅니다. 한 번에 여러 계정을 연결하는 것은 비추천합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>로그인 카드 등록</h4>
+            <p>연동할 서비스의 로그인 정보를 <strong>「로그인 카드」</strong>에 등록합니다.</p>
+            <div class="ms-tip">💡 비밀번호는 휴대폰에서 암호화되어 저장된다고 앱 측은 안내하고 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">⚡</span>
+      <div><strong>PC 버전은 없습니다!</strong> 2026년 12월 기준 피클은 모바일(스마트폰) 전용 앱입니다. 컴퓨터에서는 사용할 수 없습니다.</div>
+    </div>
+  </section>
+
+  <!-- 3. 사용법 -->
+  <section id="usage" hidden>
+    <div class="sh"><div class="sh-icon">💬</div><h2>기본 사용법 — 채팅으로 부탁하기</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">📱</div>
+        <div class="mh-info">
+          <h3>피클에게 일 시키는 방법</h3>
+          <p>채팅창에 원하는 일을 말하면 됩니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>채팅창 열기</h4>
+            <p>피클 앱을 열면 바로 보이는 <strong>채팅창</strong>에 원하는 일을 입력합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>자연어로 요청하기</h4>
+            <p>평소 말하듯이 자연스럽게 적으면 됩니다.</p>
+            <p>예시: <strong>"내일 강남역 근처 이탈리안 레스토랑 2명 저녁 7시 예약해줘"</strong></p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>처리 과정 보기</h4>
+            <p>피클이 가상 브라우저에서 <strong>작업하는 과정을 화면으로 보여줍니다</strong>. 실제로 사이트에 접속하고 클릭하는 모습을 확인할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>결과 확인</h4>
+            <p>작업이 끝나면 <strong>알림</strong>이 옵니다. 예약 완료, 주문 완료 등 결과를 확인합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📋</div><h2>이렇게 부탁해 보세요 — 실제 사용 예시</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📞</span>
+          <h3>식당 예약</h3>
+        </div>
+        <p>"○○ 식당 내일 저녁 7시<br>2명 예약해줘"</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🛒</span>
+          <h3>쇼핑 재주문</h3>
+        </div>
+        <p>"지난번에 산 세제<br>다시 주문해줘"</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🚄</span>
+          <h3>KTX 예매</h3>
+        </div>
+        <p>"금요일 오후 서울→부산<br>KTX 예매해줘"</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🏥</span>
+          <h3>병원 접수</h3>
+        </div>
+        <p>"○○ 병원 내과<br>내일 오전 접수 가능한지 확인해줘"</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">💰</span>
+          <h3>가격 비교</h3>
+        </div>
+        <p>"에어팟 프로 최저가<br>찾아줘"</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🧩</span>
+          <h3>미니앱</h3>
+        </div>
+        <p>"가계부 앱 만들어줘"<br>"영어 단어장 만들어줘"</p>
+      </div>
+    </div>
+
+    <div class="alert a-ok">
+      <span class="a-icon">💡</span>
+      <div><strong>요청은 구체적으로!</strong> "식당 예약해줘"보다 "내일 저녁 7시, 강남역 근처, 이탈리안, 2명"처럼 날짜·시간·장소·인원을 구체적으로 적으면 성공률이 높아집니다.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🧩</div><h2>미니앱 만들기 (2026년 12월 신기능)</h2></div>
+
+    <div class="method-block">
+      <div class="method-head">
+        <div class="mh-num">🧩</div>
+        <div class="mh-info">
+          <h3>나만의 미니앱 만들기</h3>
+          <p>코딩 없이 대화만으로 앱을 만들 수 있습니다</p>
+        </div>
+      </div>
+      <div class="method-steps">
+        <div class="ms">
+          <div class="ms-n">1</div>
+          <div class="ms-body">
+            <h4>채팅창에 원하는 앱 설명</h4>
+            <p>"가계부 앱 만들어줘", "영어 단어장 만들어줘"처럼 <strong>만들고 싶은 앱을 설명</strong>합니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">2</div>
+          <div class="ms-body">
+            <h4>피클이 앱 생성</h4>
+            <p>피클이 설명을 이해하고 <strong>앱 안에서 바로 쓸 수 있는 미니앱</strong>을 만들어 줍니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">3</div>
+          <div class="ms-body">
+            <h4>하단 메뉴에 추가</h4>
+            <p>만든 미니앱은 <strong>하단 메뉴에 최대 5개</strong>까지 배치할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ms">
+          <div class="ms-n">4</div>
+          <div class="ms-body">
+            <h4>공유하기</h4>
+            <p>만든 미니앱을 <strong>친구·가족과 공유</strong>할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 요금제 -->
+  <section id="pricing" hidden>
+    <div class="sh"><div class="sh-icon">💰</div><h2>요금 안내 (한국 계정 기준)</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>항목</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>기본 요금</strong></td><td><strong>무료</strong> (별도 유료 요금제 없음)</td></tr>
+          <tr><td><strong>일일 한도</strong></td><td>무료 사용 한도 존재 (정확한 횟수 미공개)</td></tr>
+          <tr><td><strong>한도 초기화</strong></td><td>매일 <strong>새벽 4시(KST)</strong>에 자동 초기화</td></tr>
+          <tr><td><strong>절반 초기화 티켓</strong></td><td>약 <strong>2,900원</strong> (앱스토어 기준)</td></tr>
+          <tr><td><strong>전체 초기화 티켓</strong></td><td>약 <strong>4,600~5,800원</strong> (시점에 따라 변동)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-warn">
+      <span class="a-icon">⚠️</span>
+      <div><strong>가격은 변동될 수 있습니다!</strong> 티켓 가격은 시점과 프로모션에 따라 달라집니다. 구매 전 앱스토어에서 직접 확인하세요.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🌍</div><h2>참고: 미국 계정 요금제</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>플랜</th><th>월 요금</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Plus</td><td>$20</td><td>주간 한도 있음</td></tr>
+          <tr><td>Pro</td><td>$50</td><td>주간 한도 있음</td></tr>
+          <tr><td>Max</td><td>$100</td><td>주간 한도 있음</td></tr>
+          <tr><td>Ultra</td><td>$200</td><td>주간 한도 있음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">ℹ️</span>
+      <div>미국 요금제는 <strong>한국 사용자에게 해당되지 않습니다</strong>. 한국 계정은 무료 사용이 기본입니다.</div>
+    </div>
+  </section>
+
+  <!-- 5. 주의사항 -->
+  <section id="caution" hidden>
+    <div class="sh"><div class="sh-icon">⚠️</div><h2>플랫폼 차단 현황 (2026년 12월 기준)</h2></div>
+
+    <p style="font-size:14px;color:var(--fg-sub);margin-bottom:20px;line-height:1.65">피클이 빠르게 성장하면서 주요 플랫폼들이 AI 에이전트의 접근을 차단하기 시작했습니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>플랫폼</th><th>시점</th><th>조치 내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>무신사</strong></td><td>11월 말</td><td>자동화 서비스를 통한 대리 활동 제한 선언</td></tr>
+          <tr><td><strong>네이버</strong></td><td>12월 2일</td><td>피클을 통한 네이버 계정 로그인 차단</td></tr>
+          <tr><td><strong>쿠팡</strong></td><td>12월 4일</td><td>사전 서면 승인 없는 외부 AI 접근 제한</td></tr>
+          <tr><td><strong>코레일</strong></td><td>12월~</td><td>일부 기능 제한</td></tr>
+          <tr><td><strong>통신 3사</strong></td><td>12월~</td><td>AI의 고객센터 대리 상담 제한</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert a-org">
+      <span class="a-icon">⚠️</span>
+      <div><strong>차단 상황은 수시로 변합니다.</strong> 특정 서비스를 피클로 이용하려면 먼저 해당 플랫폼이 현재도 접근을 허용하는지 확인해 보세요.</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🔒</div><h2>보안 주의사항</h2></div>
+
+    <div class="checklist">
+      <h3>🔐 로그인 정보를 맡기기 전에 확인하세요</h3>
+      <div class="cl-item">
+        <div class="cl-check">1</div>
+        <div><strong>앱 측 안내:</strong> 비밀번호와 카드 번호는 휴대폰에서 암호화되어 저장되며 AI에게는 전달되지 않는다고 안내하고 있습니다.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">2</div>
+        <div><strong>독립 보안 감사 미공개:</strong> 위 안내는 앱 측의 설명입니다. 외부 보안 전문 기관의 독립적인 감사 결과는 아직 공개되지 않았습니다.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">3</div>
+        <div><strong>중요 계정은 신중하게:</strong> 금융 계정, 주요 이메일 등 중요한 로그인 정보는 연동 전에 한 번 더 생각해 보세요.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-check">4</div>
+        <div><strong>2단계 인증 활용:</strong> 연동하는 서비스에 2단계 인증(2FA)을 설정해 두면 추가 보안층이 생깁니다.</div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📱</div><h2>알려진 한계와 주의점</h2></div>
+
+    <div class="feat-grid">
+      <div class="fc">
+        <span class="fc-emoji">❌</span>
+        <h3>복잡한 작업 실패 가능</h3>
+        <p>KTX 예매처럼 로그인·좌석 확인이 겹치는 작업에서 실패 사례가 보고되고 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">🐢</span>
+        <h3>속도가 느릴 수 있음</h3>
+        <p>가상 브라우저 기반이라 사람이 직접 하는 것보다 시간이 더 걸릴 수 있습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">📱</span>
+        <h3>모바일 전용</h3>
+        <p>PC에서는 사용할 수 없습니다. 웹 버전도 아직 없습니다.</p>
+      </div>
+      <div class="fc">
+        <span class="fc-emoji">📞</span>
+        <h3>무단 전화 주의</h3>
+        <p>2026년 10월, 사용자 의도와 무관하게 전화가 걸린 사례 보고. 이후 발신 전 확인 절차 강화됨.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">🏛️</div><h2>정부 대응</h2></div>
+
+    <div class="alert a-blue">
+      <span class="a-icon">🏛️</span>
+      <div>과기정통부는 2026년 12월 4일 OpenAI, 구글, 피클, 네이버, 카카오 등이 참석하는 간담회를 개최했습니다. AI 에이전트의 <strong>신원 확인·책임 소재에 대한 공통 기준</strong> 마련을 논의 중이며, AI 기본법 개정을 통해 AI 에이전트의 법적 정의와 규율 방안도 검토하고 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq" hidden>
+    <div class="sh"><div class="sh-icon">❓</div><h2>자주 묻는 질문</h2></div>
+
+    <div class="faq">
+      <details>
+        <summary>피클은 무료인가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>한국 계정은 기본 무료입니다.</strong> 일일 사용 한도가 있고, 한도를 넘기면 초기화 티켓(약 2,900~5,800원)을 구매할 수 있습니다. 한도는 매일 새벽 4시에 자동 초기화됩니다.</div>
+      </details>
+
+      <details>
+        <summary>PC에서도 쓸 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>아니요, 모바일 전용입니다.</strong> 2026년 12월 기준 PC 버전이나 웹 버전은 없습니다. 아이폰(iOS 17 이상) 또는 안드로이드 스마트폰에서만 사용할 수 있습니다.</div>
+      </details>
+
+      <details>
+        <summary>초대 링크가 없어도 가입할 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">초대 링크 없이도 가입 신청은 할 수 있습니다. 다만 <strong>대기 명단(웨이팅리스트)</strong>에 등록되어 순서를 기다려야 합니다. 기존 사용자의 초대 링크가 있으면 바로 가입이 가능합니다.</div>
+      </details>
+
+      <details>
+        <summary>로그인 정보를 맡겨도 안전한가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">피클은 비밀번호가 휴대폰에서 암호화되어 저장되며 AI에게 전달되지 않는다고 안내합니다. 하지만 이것은 <strong>앱 측의 설명</strong>이며, 외부 보안 전문 기관의 독립적인 감사 결과는 아직 공개되지 않았습니다. 중요한 금융 계정 등은 신중하게 판단하시기 바랍니다.</div>
+      </details>
+
+      <details>
+        <summary>네이버/쿠팡에서 피클을 쓸 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">2026년 12월 기준, <strong>네이버는 피클을 통한 로그인을 차단</strong>했고, <strong>쿠팡도 외부 AI 접근을 제한</strong>했습니다. 무신사, 코레일, 통신 3사도 각각 제한 조치를 취하고 있습니다. 차단 상황은 수시로 바뀔 수 있으므로 사용 전 확인이 필요합니다.</div>
+      </details>
+
+      <details>
+        <summary>피클이 대신 전화를 걸면 상대방이 알 수 있나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">피클이 전화를 걸 때 <strong>AI임을 밝히는지에 대한 명확한 안내는 아직 없습니다</strong>. 이 부분은 정부(과기정통부)에서 AI 에이전트의 신원 확인에 대한 기준을 논의 중입니다.</div>
+      </details>
+
+      <details>
+        <summary>ChatGPT와 뭐가 다른가요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans"><strong>ChatGPT</strong>는 질문에 답하고 정보를 알려주는 대화형 AI입니다. <strong>피클</strong>은 실제로 전화를 걸고, 사이트에 접속해서 주문하는 등 <strong>행동을 대신하는 AI 에이전트</strong>입니다. 한마디로 ChatGPT는 "알려주는 AI", 피클은 "해주는 AI"입니다.</div>
+      </details>
+
+      <details>
+        <summary>미니앱은 어떻게 만드나요? <span class="s-ic">▼</span></summary>
+        <div class="fq-ans">채팅창에 <strong>"가계부 앱 만들어줘"</strong>, <strong>"영어 단어장 만들어줘"</strong>처럼 원하는 앱을 설명하면 피클이 앱 안에서 바로 쓸 수 있는 미니앱을 만들어 줍니다. 프로그래밍 지식이 필요 없으며, 만든 앱은 친구·가족과 공유할 수 있습니다. 하단 메뉴에 최대 5개까지 배치할 수 있습니다.</div>
+      </details>
+    </div>
+
+    <hr class="div">
+
+    <div class="sh"><div class="sh-icon">📌</div><h2>핵심 정리</h2></div>
+
+    <div class="use-grid">
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🥒</span>
+          <h3>피클이란</h3>
+        </div>
+        <p>전화·예약·주문을<br><strong>대신 처리하는 AI 비서</strong></p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">📲</span>
+          <h3>설치</h3>
+        </div>
+        <p>App Store / Play 스토어<br><strong>모바일 전용</strong></p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">💬</span>
+          <h3>사용법</h3>
+        </div>
+        <p>채팅창에 자연어로<br><strong>원하는 일을 말하기</strong></p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">💰</span>
+          <h3>가격</h3>
+        </div>
+        <p>한국 <strong>무료</strong><br>일일 한도 초과 시 티켓 구매</p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">⚠️</span>
+          <h3>주의</h3>
+        </div>
+        <p>플랫폼 차단 상황 확인<br><strong>보안 신중히 판단</strong></p>
+      </div>
+      <div class="uc">
+        <div class="uc-top">
+          <span class="uc-emoji">🧩</span>
+          <h3>미니앱</h3>
+        </div>
+        <p>코딩 없이 나만의 앱<br><strong>대화로 제작·공유</strong></p>
+      </div>
+    </div>
+
+    <div class="alert a-ok" style="margin-top: 20px;">
+      <span class="a-icon">🥒</span>
+      <div><strong>피클을 잘 활용하려면:</strong> ① 간단한 요청(식당 예약, 가격 비교)부터 시작하세요 ② 요청은 구체적으로 적으세요(날짜·시간·장소) ③ 중요한 로그인 정보는 신중하게 판단하세요 ④ 플랫폼 차단 현황을 수시로 확인하세요</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const secs = document.querySelectorAll('main section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sec;
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      secs.forEach(s => { s.hidden = s.id !== target; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
